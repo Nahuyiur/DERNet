@@ -9,6 +9,7 @@
 \usepackage{booktabs} % for professional tables
 \usepackage[table]{xcolor}
 \usepackage{multirow}
+\usepackage{array}
 
 % hyperref makes hyperlinks in the resulting PDF.
 % If your build breaks (sometimes temporarily if a hyperlink spans a page)
@@ -19,7 +20,9 @@
 
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
-\newcommand{\mapcell}[2]{\makebox[5.2em][l]{#1\if\relax\detokenize{#2}\relax\else\hspace{0.25em}{\fontsize{3.2pt}{3.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
+\newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{3.6pt}{3.6pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
+\newcommand{\vheader}[1]{\shortstack[c]{\fontsize{4.2pt}{3.2pt}\selectfont\ttfamily\mdseries #1}}
+\newcommand{\vh}[1]{{\fontsize{4.2pt}{3.2pt}\selectfont\bfseries #1}}
 
 % Use the following line for the initial blind version submitted for review:
 \usepackage{icml2026}
@@ -421,28 +424,23 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 %------消融表格------
 \begin{table}[t]
 \centering
-Top three performances per metric are highlighted from
-\colorbox[HTML]{FFB366}{Dark} (best) to \colorbox[HTML]{FFE5CC}{Light} (third).
+
 \setlength\tabcolsep{2pt}
-\renewcommand{\arraystretch}{0.8}
-\fontsize{6pt}{7.5pt}\selectfont
-\resizebox{1\columnwidth}{!}{
-\begin{tabular}{@{}cccc *{6}{c} *{4}{c}@{}}
+\renewcommand{\arraystretch}{1.1}
+\fontsize{7.5pt}{9pt}\selectfont
+\resizebox{1.02\columnwidth}{!}{
+\begin{tabular}{@{}>{\centering\arraybackslash}p{1.10em} >{\centering\arraybackslash}p{1.10em} >{\centering\arraybackslash}p{1.10em} >{\centering\arraybackslash}p{1.10em} @{\hspace{2.0pt}}*{6}{c}*{4}{c}@{}}
 \toprule
-\multirow{3}{*}{\tiny\textbf{P2 head}}
-& \multirow{3}{*}{\tiny\textbf{WDG}}
-& \multirow{3}{*}{\tiny\textbf{LGE}}
-& \multirow{3}{*}{\tiny\textbf{FDHead}}
-& \multicolumn{6}{c}{\tiny\textbf{Performance}}
-& \multicolumn{4}{c}{\tiny\textbf{Efficiency}} \\
+\vh{P} & \vh{W} & \vh{L} & \vh{F}
+ & \multicolumn{6}{c}{\scriptsize\textbf{Performance}}
+ & \multicolumn{4}{c}{\scriptsize\textbf{Efficiency}} \\[-2.2pt]
 \cmidrule(lr){5-10}\cmidrule(lr){11-14}
-& & & & \multicolumn{3}{c}{\tiny\textbf{Val}} & \multicolumn{3}{c}{\tiny\textbf{Test}} & & & & \\
+\vh{2} & \vh{D} & \vh{G} & \vh{D} & \multicolumn{3}{c}{\scriptsize\textbf{Val}} & \multicolumn{3}{c}{\scriptsize\textbf{Test}} & & & & \\[-2.2pt]
 \cmidrule(lr){5-7}\cmidrule(lr){8-10}
-\rowcolor{blue!5}
-& & & &
-\tiny\textbf{P} & \tiny\textbf{R} & \tiny\textbf{mAP50}
-& \tiny\textbf{P} & \tiny\textbf{R} & \tiny\textbf{mAP50}
-& \tiny\textbf{Params/M} & \tiny\textbf{GFLOPs} & \tiny\textbf{FPS} & \tiny\textbf{Model size/MB} \\
+\vh{H} & \vh{G} & \vh{E} & \vh{H} &
+\cellcolor{blue!5}\tiny\textbf{P} & \cellcolor{blue!5}\tiny\textbf{R} & \cellcolor{blue!5}\tiny\textbf{mAP50}
+& \cellcolor{blue!5}\tiny\textbf{P} & \cellcolor{blue!5}\tiny\textbf{R} & \cellcolor{blue!5}\tiny\textbf{mAP50}
+& \cellcolor{blue!5}\tiny\textbf{Params/M} & \cellcolor{blue!5}\tiny\textbf{GFLOPs} & \cellcolor{blue!5}\tiny\textbf{FPS} & \cellcolor{blue!5}\tiny\textbf{Model size/MB} \\
 \midrule
 $\times$ & $\times$ & $\times$ & $\times$
 & 0.496 & 0.377 & \mapcell{0.384}{} & 0.421 & 0.337 & \mapcell{0.311}{} & 9.4 & 21.6 & -- & 18.3 \\
@@ -475,6 +473,7 @@ $\times$ & $\times$ & $\times$ & $\times$
 %-------------------
 
 \subsection{Across-architecture Study}
+
 
 \subsection{Comparison with State-of-the-art}
 
