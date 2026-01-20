@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  20 JAN 2026 01:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  20 JAN 2026 21:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -650,7 +650,7 @@ File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
 \c@@todonotes@numberoftodonotes=\count345
 )
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 72.
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 93.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
@@ -660,38 +660,38 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 ) (./paper.aux)
 \openout1 = `paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Info: Redefining \microtypecontext on input line 72.
-Package microtype Info: Applying patch `item' on input line 72.
-Package microtype Info: Applying patch `toc' on input line 72.
-Package microtype Info: Applying patch `eqnum' on input line 72.
-Package microtype Info: Applying patch `footnote' on input line 72.
-Package microtype Info: Applying patch `verbatim' on input line 72.
-LaTeX Info: Redefining \microtypesetup on input line 72.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Info: Redefining \microtypecontext on input line 93.
+Package microtype Info: Applying patch `item' on input line 93.
+Package microtype Info: Applying patch `toc' on input line 93.
+Package microtype Info: Applying patch `eqnum' on input line 93.
+Package microtype Info: Applying patch `footnote' on input line 93.
+Package microtype Info: Applying patch `verbatim' on input line 93.
+LaTeX Info: Redefining \microtypesetup on input line 93.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 72.
+LaTeX Info: Redefining \showhyphens on input line 93.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -720,7 +720,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 72.
+Package hyperref Info: Link coloring ON on input line 93.
  (./paper.out) (./paper.out)
 \@outlinefile=\write4
 \openout4 = `paper.out'.
@@ -729,46 +729,55 @@ Package hyperref Info: Link coloring ON on input line 72.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 119.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 140.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 119.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 140.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 
-Package hyperref Warning: Ignoring empty anchor on input line 131.
+Package hyperref Warning: Ignoring empty anchor on input line 152.
 
-LaTeX Font Info:    Trying to load font information for OML+ptm on input line 131.
+LaTeX Font Info:    Trying to load font information for OML+ptm on input line 152.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/omlptm.fd
 File: omlptm.fd 
 )
 LaTeX Font Info:    Font shape `OML/ptm/m/n' in size <9> not available
-(Font)              Font shape `OML/cmm/m/it' tried instead on input line 131.
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 152.
 <../images/frequency.pdf, id=6, 1178.4025pt x 590.205pt>
 File: ../images/frequency.pdf Graphic file (type pdf)
 <use ../images/frequency.pdf>
-Package pdftex.def Info: ../images/frequency.pdf  used on input line 151.
+Package pdftex.def Info: ../images/frequency.pdf  used on input line 172.
 (pdftex.def)             Requested size: 234.8775pt x 117.63364pt.
 
-Overfull \hbox (0.87093pt too wide) in paragraph at lines 156--157
+Overfull \hbox (0.87093pt too wide) in paragraph at lines 177--178
 \OT1/ptm/m/n/10 (-20) proach, en-cap-su-lated in the \OT1/ptm/b/n/10 (-20) Frequency-guided Decompose--
  []
 
 
 
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 164.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 185.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-Underfull \hbox (badness 1163) in paragraph at lines 164--165
+Underfull \hbox (badness 1163) in paragraph at lines 185--186
 []\OT1/ptm/m/n/10 (+20) We pro-pose the DER op-er-a-tor, which in-te-grates
  []
+
+
+Package natbib Warning: Citation `yolov10' on page 1 undefined on input line 199.
+
+
+Package natbib Warning: Citation `yolov11' on page 1 undefined on input line 199.
+
+
+Package natbib Warning: Citation `fbrt-yolo' on page 1 undefined on input line 199.
 
 
 
@@ -778,7 +787,37 @@ Underfull \hbox (badness 1163) in paragraph at lines 164--165
 
  <../images/frequency.pdf>]
 
-Package natbib Warning: Citation `fcanet' on page 2 undefined on input line 190.
+Package natbib Warning: Citation `detr' on page 2 undefined on input line 201.
+
+
+Package natbib Warning: Citation `rt-detr' on page 2 undefined on input line 201.
+
+
+Package natbib Warning: Citation `dino' on page 2 undefined on input line 201.
+
+
+Package natbib Warning: Citation `fasterrcnn' on page 2 undefined on input line 205.
+
+
+Package natbib Warning: Citation `ssd' on page 2 undefined on input line 205.
+
+
+Package natbib Warning: Citation `fpn' on page 2 undefined on input line 205.
+
+
+Package natbib Warning: Citation `hs-fpn' on page 2 undefined on input line 207.
+
+
+Package natbib Warning: Citation `lsnet' on page 2 undefined on input line 207.
+
+
+Package natbib Warning: Citation `fbrt-yolo' on page 2 undefined on input line 207.
+
+
+Package natbib Warning: Citation `gfnet' on page 2 undefined on input line 211.
+
+
+Package natbib Warning: Citation `fcanet' on page 2 undefined on input line 211.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -786,65 +825,79 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-Package natbib Warning: Citation `freqfusion' on page 2 undefined on input line 192.
+Package natbib Warning: Citation `fdconv' on page 2 undefined on input line 213.
 
-<../images/framework.pdf, id=115, 551.1792pt x 398.4486pt>
+
+Package natbib Warning: Citation `freqfusion' on page 2 undefined on input line 213.
+
+
+Package natbib Warning: Citation `wtconv' on page 2 undefined on input line 213.
+
+<../images/framework.pdf, id=85, 542.98856pt x 317.26529pt>
 File: ../images/framework.pdf Graphic file (type pdf)
 <use ../images/framework.pdf>
-Package pdftex.def Info: ../images/framework.pdf  used on input line 203.
-(pdftex.def)             Requested size: 234.8775pt x 169.79135pt.
+Package pdftex.def Info: ../images/framework.pdf  used on input line 224.
+(pdftex.def)             Requested size: 234.8775pt x 137.23471pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1681) has occurred while \output is active []
 
 
 
-[2]
-
-<../images/WDG.pdf, id=140, 1098.1025pt x 301.125pt>
+[2 <../images/framework.pdf>]
+<../images/WDG.pdf, id=225, 1030.85126pt x 301.125pt>
 File: ../images/WDG.pdf Graphic file (type pdf)
 <use ../images/WDG.pdf>
-Package pdftex.def Info: ../images/WDG.pdf  used on input line 245.
-(pdftex.def)             Requested size: 487.8225pt x 133.77275pt.
+Package pdftex.def Info: ../images/WDG.pdf  used on input line 266.
+(pdftex.def)             Requested size: 487.8225pt x 142.49826pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 250--251
+Underfull \hbox (badness 10000) in paragraph at lines 271--272
 []\OT1/ptm/m/n/10 (+20) We in-tro-duce Wavelet-Difference Gate (WDG), a
  []
 
 
-Underfull \hbox (badness 2495) in paragraph at lines 260--263
+Underfull \vbox (badness 4595) has occurred while \output is active []
+
+
+
+
+Underfull \hbox (badness 2495) in paragraph at lines 281--284
 \OT1/ptm/m/n/10 (+20) Here $\OT1/cmr/bx/n/10 x[]$ \OT1/ptm/m/n/10 (+20) is the low-frequency ap-prox-i-ma-tion, and
  []
 
 
-Underfull \hbox (badness 3019) in paragraph at lines 260--263
+Underfull \hbox (badness 3019) in paragraph at lines 281--284
 \OMS/cmsy/m/n/10 f\OT1/cmr/bx/n/10 x[]\OML/cmm/m/it/10 ; \OT1/cmr/bx/n/10 x[]\OML/cmm/m/it/10 ; \OT1/cmr/bx/n/10 x[]\OMS/cmsy/m/n/10 g$ \OT1/ptm/m/n/10 (+20) cap-ture hor-i-zon-tal/vertical/diagonal
  []
 
 
 
-[3 <../images/framework.pdf>]
-
-<../images/LGE-W.pdf, id=293, 648.4225pt x 331.2375pt>
+[3]
+<../images/LGE-W.pdf, id=248, 616.3025pt x 331.2375pt>
 File: ../images/LGE-W.pdf Graphic file (type pdf)
 <use ../images/LGE-W.pdf>
-Package pdftex.def Info: ../images/LGE-W.pdf  used on input line 325.
-(pdftex.def)             Requested size: 234.8775pt x 119.98332pt.
+Package pdftex.def Info: ../images/LGE-W.pdf  used on input line 346.
+(pdftex.def)             Requested size: 234.8775pt x 126.23546pt.
 
-Overfull \hbox (6.41963pt too wide) detected at line 347
+Underfull \vbox (badness 3439) has occurred while \output is active []
+
+
+
+
+Overfull \hbox (6.41963pt too wide) detected at line 368
 [][][][][][]
  []
 
 
-Underfull \vbox (badness 1454) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 [4 <../images/WDG.pdf> <../images/LGE-W.pdf>]
-Underfull \hbox (badness 1199) in paragraph at lines 350--352
+Underfull \hbox (badness 1199) in paragraph at lines 371--373
 \OT1/ptm/m/n/10 (+20) LGE ag-gre-gates the sub-bands with learn-able ori-en-ta-
  []
 
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 364.
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 385.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
@@ -852,72 +905,97 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<../images/FDHead.pdf, id=671, 1140.26pt x 276.03125pt>
+<../images/FDHead.pdf, id=622, 1066.98625pt x 276.03125pt>
 File: ../images/FDHead.pdf Graphic file (type pdf)
 <use ../images/FDHead.pdf>
-Package pdftex.def Info: ../images/FDHead.pdf  used on input line 375.
-(pdftex.def)             Requested size: 487.8225pt x 118.0888pt.
+Package pdftex.def Info: ../images/FDHead.pdf  used on input line 396.
+(pdftex.def)             Requested size: 487.8225pt x 126.20091pt.
 
 
 
-Overfull \hbox (28.43594pt too wide) detected at line 405
+Overfull \hbox (28.43594pt too wide) detected at line 426
 [][][][][][]
  []
 
 
+Package natbib Warning: Citation `du2019visdrone' on page 5 undefined on input line 442.
+
+
+Package natbib Warning: Citation `yu2020scale' on page 5 undefined on input line 442.
+
+
+Package natbib Warning: Citation `du2018unmanned' on page 5 undefined on input line 442.
+
+
+Package natbib Warning: Citation `xia2018dota' on page 5 undefined on input line 442.
+
+
 
 [5]
-LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 505.
+LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 526.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <7.5> not available
-(Font)              size <7> substituted on input line 505.
+(Font)              size <7> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <3.75> not available
-(Font)              size <5> substituted on input line 505.
+(Font)              size <5> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <7.5> not available
-(Font)              size <7> substituted on input line 505.
+(Font)              size <7> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.75> not available
-(Font)              size <5> substituted on input line 505.
+(Font)              size <5> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <7.5> not available
-(Font)              size <7> substituted on input line 505.
+(Font)              size <7> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.75> not available
-(Font)              size <5> substituted on input line 505.
+(Font)              size <5> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <7.5> not available
-(Font)              size <7> substituted on input line 505.
+(Font)              size <7> substituted on input line 526.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <3.75> not available
-(Font)              size <5> substituted on input line 505.
+(Font)              size <5> substituted on input line 526.
 
 
-Overfull \hbox (4.70697pt too wide) in paragraph at lines 470--506
+Overfull \hbox (4.70697pt too wide) in paragraph at lines 491--527
  [][] 
  []
 
-(./paper.bbl
+LaTeX Font Info:    Calculating math sizes for size <7.2> on input line 630.
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <3.59999> not available
+(Font)              size <5> substituted on input line 630.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.59999> not available
+(Font)              size <5> substituted on input line 630.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.59999> not available
+(Font)              size <5> substituted on input line 630.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <3.59999> not available
+(Font)              size <5> substituted on input line 630.
+
+(./paper.bbl)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 
 
-[6 <../images/FDHead.pdf>]
-
-)
-
-[7]
+[6 <../images/FDHead.pdf>] [7]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
@@ -938,23 +1016,23 @@ L3 programming layer <2025-01-18>
 
 
 LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 1.25pt have occurred.
+(Font)              up to 1.40001pt have occurred.
 
 Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 28661 strings out of 473190
- 531359 string characters out of 5715799
- 960545 words of memory out of 5000000
- 51044 multiletter control sequences out of 15000+600000
- 611237 words of font info for 308 fonts, out of 8000000 for 9000
+ 28684 strings out of 473190
+ 531837 string characters out of 5715799
+ 978106 words of memory out of 5000000
+ 51049 multiletter control sequences out of 15000+600000
+ 619812 words of font info for 342 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,16n,101p,1133b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (8 pages, 42191939 bytes).
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on paper.pdf (8 pages, 42170195 bytes).
 PDF statistics:
- 1007 PDF objects out of 1200 (max. 8388607)
- 73 named destinations out of 1000 (max. 500000)
- 84006 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 949 PDF objects out of 1000 (max. 8388607)
+ 55 named destinations out of 1000 (max. 500000)
+ 99366 words of extra memory for PDF output out of 106986 (max. 10000000)
 
