@@ -711,7 +711,6 @@ PPL640 Base/Improved & 8.34/7.29 & 2.86/2.28 & 0.13/0.15 & 0.01/0.01 & 1.62/1.75
 
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-Small object detection heavily relies on the model's ability to process and retain high-frequency information, which is crucial for capturing fine-grained details, edges, and textures of tiny objects. To evaluate our proposed model's efficacy in this regard, we employ a spectral diagnostic approach, quantifying the preservation of high-frequency components across different layers of the detection network.
 
 \begin{figure}[t]
 \centering
@@ -720,29 +719,9 @@ Small object detection heavily relies on the model's ability to process and reta
 \label{fig:frequency_ratio}
 \end{figure}
 
-Spectral diagnostic experiments capture feature maps across backbone, neck, and detection head to observe high-frequency information preservation throughout the network.
+We analyze high-frequency preservation across network layers on VisDrone val (Left) and TinyPerson val (Right) datasets. Feature maps from backbone, neck, and head layers are transformed via 2D FFT to frequency domain, where spectral magnitude is computed and averaged across channels. Frequency bands are partitioned with thresholds at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius, and the high-frequency energy ratio (high-frequency energy / total energy) quantifies detail retention capability.
 
-The core of high-frequency analysis is implemented as follows:
-
-\textbf{Fast Fourier Transform (FFT)}: A 2D FFT transforms feature maps from spatial to frequency domain.
-
-\textbf{Spectral Magnitude Calculation}: The magnitude spectrum is computed, typically averaged across channels, to represent frequency component intensity.
-
-\textbf{Frequency Band Energy Partition}: Low, mid, and high-frequency masks quantify energy within each band; thresholds are set at a low ratio of \textbf{1/6.0} and a high ratio of \textbf{1/3.0} relative to the maximum frequency radius.
-
-\textbf{High-Frequency Energy Ratio}: This critical metric, calculated as high-frequency energy proportion to total energy, assesses the feature map's capacity to preserve high-frequency information.
-
-As depicted in Figure \ref{fig:frequency_ratio}, the Y-axis represents the high-frequency energy ratio within feature maps, indicating greater detail retention. The X-axis delineates network layers (Backbone-P3 through Neck to Head (P3/P2)), illustrating high-frequency energy evolution. Analysis covers VisDrone and TinyPerson validation sets.
-
-Experimental results demonstrate our improved model's superior high-frequency preservation:
-
-% \textbf{Severe High-Frequency Attenuation in Baseline Models}: Baseline models (dashed lines) show a drastic drop in high-frequency energy ratio after Backbone-P5, indicating significant loss of critical details in deeper network structures.
-
-% \textbf{Enhanced High-Frequency Preservation in Improved Models}: Our improved models (solid lines, e.g., RTMDet-R2-T+ and YOLOv11-S+) exhibit marked advantages:
-At Backbone-P5, improved models demonstrate an average increase of approximately \textbf{0.05} in high-frequency energy ratio compared to baselines, mitigating detail loss in deeper layers.
-In Neck and Head layers, improved models sustain a high-frequency energy ratio between \textbf{0.85-1.0}, signifying effective recovery and utilization of fine-grained high-frequency details for enhanced detection predictions.
-
-This spectral diagnostic experiment validates our improved model's superior high-frequency handling. It demonstrates more effective preservation of high-frequency details throughout the network, particularly in layers crucial for small object detection. Furthermore, it empirically verifies the effectiveness of our optimized designs on Backbone, Neck and Head layers in fusing multi-scale features and reducing high-frequency information loss.
+Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to Head P3/P2). The metric reflects the model's capacity to preserve fine-grained details essential for small object detection. Our improved models maintain approximately \textbf{0.05} higher high-frequency energy ratio at Backbone-P5 compared to baselines, and sustain ratios between \textbf{0.85-1.0} in Neck and Head layers, demonstrating superior high-frequency preservation and validating the effectiveness of our frequency-guided modules.
 
 
 %----------------------
@@ -765,16 +744,81 @@ This spectral diagnostic experiment validates our improved model's superior high
 \newpage
 \appendix
 \onecolumn
-\section{You \emph{can} have an appendix here.}
 
-You can have as much text here as you want. The main body must be at most $8$
-pages long. For the final version, one more page can be added. If you want, you
-can use an appendix like this one.
+\section{Appendix A Title}
+% Content to be added
 
-The $\mathtt{\backslash onecolumn}$ command above can be kept in place if you
-prefer a one-column appendix, or can be removed if you prefer a two-column
-appendix.  Apart from this possible change, the style (font size, spacing,
-margins, page numbering, etc.) should be kept the same as the main body.
+\section{Appendix B Title}
+% Content to be added
+
+\section{Implementation Details}
+
+The proposed frequency-guided modules are designed with plug-and-play compatibility, enabling seamless integration into existing architectures through configuration switches without requiring source code modifications. This design philosophy ensures reproducibility and facilitates controlled ablation studies.
+
+\subsection{Insertion Points and Configuration for RTMDet}
+
+For the RTMDet-R2 architecture, our method introduces frequency-aware enhancements at three strategic insertion points: (i) \textbf{Backbone}: replacing \textbf{CSPNeXtBlock} with WDG-enhanced blocks in \textbf{CSPLayer2} at stages C4 and C5; (ii) \textbf{Neck}: injecting LGE modules at upsampling nodes (P5→P4, P4→P3) of the \textbf{CSPNeXtEPPAFPN}; and (iii) \textbf{Head}: applying FDHead with P2 high-frequency gating in the \textbf{RotatedRTMDetTIDSepBNHead}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\cellcolor{blue!5}\textbf{Component} & \cellcolor{blue!5}\textbf{Insertion Point} & \cellcolor{blue!5}\textbf{Key Parameters} \\
+\midrule
+Backbone & CSPLayer2 (C4, C5) & use\_wdc\_block=True, \\
+         &                    & stage\_widen\_factors=[1.0,1.0,0.75,0.75] \\
+Neck     & Upsampling nodes (P5→P4, P4→P3) & in\_channels=[48,96,144,288], \\
+         &                    & out\_channels=88 \\
+Head     & RotatedRTMDetTIDSepBNHead & use\_lsdecd=True, \\
+         &                    & strides=[4,8], freq\_ratio=0.25 \\
+\bottomrule
+\end{tabular}
+\caption{Insertion points and key configuration parameters for RTMDet-R2.}
+\label{tab:rtmdet_insertion}
+\end{table}
+
+The baseline and improved configurations are shown below. All modifications are controlled via configuration flags, allowing direct comparisons between baseline and enhanced variants:
+
+\begin{verbatim}
+# Baseline: RTMDet-R2
+model = dict(
+    backbone=dict(
+        type='mmdet.CSPNeXt2',
+        deepen_factor=0.167, widen_factor=0.375),
+    neck=dict(
+        type='mmdet.CSPNeXtEPPAFPN',
+        in_channels=[48, 96, 192, 384],
+        out_channels=96),
+    bbox_head=dict(
+        type='RotatedRTMDetTIDSepBNHead',
+        in_channels=96, feat_channels=96))
+
+# Improved: RTMDet-R2-all-light
+model = dict(
+    backbone=dict(
+        type='mmdet.CSPNeXt2',
+        deepen_factor=0.167, widen_factor=0.375,
+        stage_widen_factors=[1.0, 1.0, 0.75, 0.75],
+        depthwise_start_stage=4,
+        use_wdc_block=True),
+    neck=dict(
+        type='mmdet.CSPNeXtEPPAFPN',
+        in_channels=[48, 96, 144, 288],
+        out_channels=88),
+    bbox_head=dict(
+        type='RotatedRTMDetTIDSepBNHead',
+        in_channels=88, feat_channels=88,
+        anchor_generator=dict(strides=[4, 8]),
+        use_lsdecd=True, freq_ratio=0.25, gate_reduction=8))
+\end{verbatim}
+
+Migration requires only configuration changes: enabling frequency-aware modules in the backbone, adjusting channel dimensions in the neck, and activating enhanced head settings. The baseline can be restored by disabling enhancement flags, ensuring reproducible comparisons.
+
+% The $\mathtt{\backslash onecolumn}$ command above can be kept in place if you
+% prefer a one-column appendix, or can be removed if you prefer a two-column
+% appendix.  Apart from this possible change, the style (font size, spacing,
+% margins, page numbering, etc.) should be kept the same as the main body.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
