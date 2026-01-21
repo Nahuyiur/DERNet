@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper"] 1768930779.45509 "paper.aux" "paper.bbl" "paper" 1768930794.81619 0
-  "./example_paper.bib" 1768573522.76539 10388 01b9c5ee7f508d6f8623de0e576cfc5c ""
+["bibtex paper"] 1769011358.07109 "paper.aux" "paper.bbl" "paper" 1769011658.08848 0
+  "./example_paper.bib" 1769004808.88254 11039 2da2ad0f3008a5e54f3d6e7c76fef37c ""
   "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
-  "paper.aux" 1768930794.41355 6214 841764cd4a84be137ddbb227fa2a8248 "pdflatex"
+  "paper.aux" 1769011657.8637 6404 f99708d6c51042a757168c7861f98c3b "pdflatex"
   (generated)
   "paper.bbl"
   "paper.blg"
   (rewritten before read)
-["pdflatex"] 1768930791.87718 "/Users/ruiyuhan/Desktop/Frequency-Guided-Representation-Learning-for-Small-Object-Detection-Across-Detector-Architectures/icml2026/paper.tex" "paper.pdf" "paper" 1768930794.81633 0
+["pdflatex"] 1769011655.42616 "/Users/ruiyuhan/Desktop/Frequency-Guided-Representation-Learning-for-Small-Object-Detection-Across-Detector-Architectures/icml2026/paper.tex" "paper.pdf" "paper" 1769011658.08861 0
   "../images/FDHead.pdf" 1768913676.90725 651715 bf641a9a02ca2b32acbb9b318d98c763 ""
   "../images/LGE-W.pdf" 1768912812.06782 664980 d801e76cc6178438660477c078f44438 ""
   "../images/WDG.pdf" 1768913296.86985 830170 f95449f87683eec35a37d962015640d1 ""
@@ -15,7 +15,7 @@
   "../images/framework.pdf" 1768905613.63879 4912185 6d402992ce5e1afc0ff0a8fbcfaa61e1 ""
   "../images/frequency.pdf" 1768664381.62904 2623853 f0bdd5697ca76e55702664e22c672272 ""
   "../images/frequency_ratio.png" 1768927043.20405 97548 ce94318612e00a4f86382c3c3a160bcc ""
-  "/Users/ruiyuhan/Desktop/Frequency-Guided-Representation-Learning-for-Small-Object-Detection-Across-Detector-Architectures/icml2026/paper.tex" 1768930791.69738 49068 8e5cd09c9e6a443fb58b9d0b28a23d92 ""
+  "/Users/ruiyuhan/Desktop/Frequency-Guided-Representation-Learning-for-Small-Object-Detection-Across-Detector-Architectures/icml2026/paper.tex" 1769011655.22679 52645 04305241b255d011b02ef7756e9d528a ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1136768653 960 379cc0019370a9e0208a0a3f949f847a ""
@@ -243,10 +243,10 @@
   "algorithmic.sty" 1762533924 7414 ce084815cf0aab483787dbc4bf2ace9c ""
   "fancyhdr.sty" 1762533924 31715 19e60610b63819fe670dfa1cd84a4e94 ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
-  "paper.aux" 1768930794.41355 6214 841764cd4a84be137ddbb227fa2a8248 "pdflatex"
-  "paper.bbl" 1768930779.54166 6007 ef5752473c4b741fddfd0f2ce202e1a5 "bibtex paper"
-  "paper.out" 1768930792.357 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "paper.tex" 1768930791.69738 49068 8e5cd09c9e6a443fb58b9d0b28a23d92 ""
+  "paper.aux" 1769011657.8637 6404 f99708d6c51042a757168c7861f98c3b "pdflatex"
+  "paper.bbl" 1769011358.14702 6654 940fb62554d92741841298a2eaf86033 "bibtex paper"
+  "paper.out" 1769011655.89273 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "paper.tex" 1769011655.22679 52645 04305241b255d011b02ef7756e9d528a ""
   (generated)
   "paper.aux"
   "paper.log"

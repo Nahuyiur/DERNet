@@ -102,7 +102,7 @@
 \begin{document}
 
 \twocolumn[
-  \icmltitle{From Spatial to Spectral: An Efficient, Frequency-Guided Representation Learner for Small Object Detection}
+  \icmltitle{From Spatial to Spectral: An Efficient, Frequency-Guided Feature Representation Learner for Small Object Detection}
 
   % It is OKAY to include author information, even for blind submissions: the
   % style file will automatically remove it for you unless you've provided
@@ -170,8 +170,8 @@
   % Abstracts must be a single paragraph, ideally between 4--6 sentences long.
   % Gross violations will trigger corrections at the camera-ready phase.
 
-%以下是大致写一个草稿,这个不符合haoqi老师的期望
-Efficient small object detection is critical for resource-constrained applications but remains hindered by the inherent scarcity of spatial features. Existing detectors, relying predominantly on spatial-domain downsampling and fusion, inevitably suppress high-frequency cues—such as fine edges and textures—that are vital for localizing tiny targets. To overcome this limitation, we propose a novel **Frequency-Guided Representation Learning** framework that shifts the paradigm from spatial to spectral feature processing. We introduce the **Decompose–Enhance–Reconstruct (DER)** operator, a unified mechanism instantiated via three plug-and-play modules—Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Driven Head (FDHead)—to systematically recover discriminative spectral components across the backbone, neck, and head. Extensive evaluations on VisDrone2019, UAVDT, TinyPerson, and DOTA v1 demonstrate that our approach yields significant accuracy gains across diverse architectures (YOLO, RTMDet, RT-DETR) with minimal computational overhead, establishing a new state-of-the-art for efficient small object detection.
+Efficient small object detection is bottlenecked by the inherent feature scarcity of tiny targets, which is further aggravated by operations of spatial-domain detectors that indiscriminately discard critical high-frequency details. Recovering these fragile cues within the spatial domain is notoriously difficult, as it often requires computationally expensive architectural upscaling that inadvertently amplifies background noise. To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral} feature processing, introducing a holistic solution with the following novelty: (1) A versatile \textbf{Frequency-Guided Feature Representation framework} that generalizes across diverse detector architectures (both CNN and Transformer-based), offering a robust alternative to spatial-only feature extraction; (2) The \textbf{Decompose--Enhance--Reconstruct (DER)} operator, instantiated via three \textbf{lightweight, plug-and-play} modules---Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Difference Head (FDHead)---to systematically inject frequency-aware modulation into the backbone, neck, and head. Crucially, this mechanism decouples feature modeling from resolution reduction, capturing discriminative high-frequency components to enable accurate localization with significantly reduced parameter redundancy; (3) Extensive validation on multi-domain benchmarks (VisDrone, UAVDT, TinyPerson, DOTA v1) demonstrating consistent gains. Notably, our proposed \textbf{DERNet} series outperforms YOLOv11 models under the same scale while requiring \textbf{only 1/6 of the parameters}, backed by rigorous spectral diagnostics and error decomposition analysis.
+
 \end{abstract}
 
 %---------------------

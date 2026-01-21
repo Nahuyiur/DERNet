@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  21 JAN 2026 01:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  22 JAN 2026 00:07
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -751,9 +751,7 @@ File: omlptm.fd
 LaTeX Font Info:    Font shape `OML/ptm/m/n' in size <9> not available
 (Font)              Font shape `OML/cmm/m/it' tried instead on input line 161.
 
-Underfull \hbox (badness 2591) in paragraph at lines 174--175
-\OT1/ptm/m/n/10 (+20) lo-cal-iz-ing tiny tar-gets. To over-come this
- []
+Underfull \vbox (badness 1237) has occurred while \output is active []
 
 
 
@@ -767,13 +765,8 @@ Overfull \hbox (0.87093pt too wide) in paragraph at lines 190--191
 \OT1/ptm/m/n/10 (-20) proach, en-cap-su-lated in the \OT1/ptm/b/n/10 (-20) Frequency-guided Decompose--
  []
 
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 198.
-(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
-File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-Underfull \hbox (badness 1163) in paragraph at lines 198--199
-[]\OT1/ptm/m/n/10 (+20) We pro-pose the DER op-er-a-tor, which in-te-grates
- []
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
@@ -782,6 +775,14 @@ Underfull \hbox (badness 1163) in paragraph at lines 198--199
 
 
  <../images/frequency.pdf>]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 198.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+Underfull \hbox (badness 1163) in paragraph at lines 198--199
+[]\OT1/ptm/m/n/10 (+20) We pro-pose the DER op-er-a-tor, which in-te-grates
+ []
+
 <../images/comparison.png, id=83, 936.444pt x 509.832pt>
 File: ../images/comparison.png Graphic file (type png)
 <use ../images/comparison.png>
@@ -790,18 +791,12 @@ Package pdftex.def Info: ../images/comparison.png  used on input line 206.
 
 
 
-Package natbib Warning: Citation `fcanet' on page 2 undefined on input line 230.
-
-
-Package natbib Warning: Citation `freqfusion' on page 2 undefined on input line 232.
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 [2 <../images/comparison.png>]
-<../images/framework.pdf, id=140, 542.98856pt x 317.26529pt>
+<../images/framework.pdf, id=144, 542.98856pt x 317.26529pt>
 File: ../images/framework.pdf Graphic file (type pdf)
 <use ../images/framework.pdf>
 Package pdftex.def Info: ../images/framework.pdf  used on input line 243.
@@ -811,7 +806,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-<../images/WDG.pdf, id=141, 1030.85126pt x 301.125pt>
+<../images/WDG.pdf, id=145, 1030.85126pt x 301.125pt>
 File: ../images/WDG.pdf Graphic file (type pdf)
 <use ../images/WDG.pdf>
 Package pdftex.def Info: ../images/WDG.pdf  used on input line 285.
@@ -822,6 +817,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 290--291
  []
 
 
+
+[3 <../images/framework.pdf>]
 Underfull \hbox (badness 2495) in paragraph at lines 300--303
 \OT1/ptm/m/n/10 (+20) Here $\OT1/cmr/bx/n/10 x[]$ \OT1/ptm/m/n/10 (+20) is the low-frequency ap-prox-i-ma-tion, and
  []
@@ -833,16 +830,15 @@ Underfull \hbox (badness 3019) in paragraph at lines 300--303
 
 
 
-[3 <../images/framework.pdf>]
 
-<../images/LGE-W.pdf, id=293, 616.3025pt x 331.2375pt>
+
+[4 <../images/WDG.pdf>]
+<../images/LGE-W.pdf, id=505, 616.3025pt x 331.2375pt>
 File: ../images/LGE-W.pdf Graphic file (type pdf)
 <use ../images/LGE-W.pdf>
 Package pdftex.def Info: ../images/LGE-W.pdf  used on input line 365.
 (pdftex.def)             Requested size: 234.8775pt x 126.23546pt.
 
-
-[4 <../images/WDG.pdf>]
 Overfull \hbox (6.41963pt too wide) detected at line 387
 [][][][][][]
  []
@@ -862,19 +858,19 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<../images/FDHead.pdf, id=503, 1066.98625pt x 276.03125pt>
+<../images/FDHead.pdf, id=508, 1066.98625pt x 276.03125pt>
 File: ../images/FDHead.pdf Graphic file (type pdf)
 <use ../images/FDHead.pdf>
 Package pdftex.def Info: ../images/FDHead.pdf  used on input line 415.
 (pdftex.def)             Requested size: 487.8225pt x 126.20091pt.
 
+
+[5 <../images/LGE-W.pdf>]
 Overfull \hbox (28.43594pt too wide) detected at line 445
 [][][][][][]
  []
 
 
-
-[5 <../images/LGE-W.pdf>]
 
 LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 545.
 
@@ -984,31 +980,39 @@ LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <4.47997> not available
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <3.2> not available
 (Font)              size <5> substituted on input line 704.
 
-<../images/frequency_ratio.png, id=892, 875.52094pt x 281.55188pt>
+<../images/frequency_ratio.png, id=898, 875.52094pt x 281.55188pt>
 File: ../images/frequency_ratio.png Graphic file (type png)
 <use ../images/frequency_ratio.png>
-Package pdftex.def Info: ../images/frequency_ratio.png  used on input line 717.
+Package pdftex.def Info: ../images/frequency_ratio.png  used on input line 718.
 (pdftex.def)             Requested size: 234.8775pt x 75.53026pt.
+
+Underfull \vbox (badness 1360) has occurred while \output is active []
+
+
+
 (./paper.bbl
+Underfull \vbox (badness 5637) has occurred while \output is active []
 
 
 
 [7 <../images/frequency_ratio.png>]
 
-)
 
-[8]
+
+[8])
+
+
+
+[9
+
+]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
 
-Package natbib Warning: There were undefined citations.
-
-
-
-[9
+[10
 
 ] (./paper.aux)
  ***********
@@ -1024,17 +1028,17 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 28958 strings out of 473190
- 536685 string characters out of 5715799
- 997577 words of memory out of 5000000
- 51265 multiletter control sequences out of 15000+600000
- 627858 words of font info for 373 fonts, out of 8000000 for 9000
+ 28991 strings out of 473190
+ 537027 string characters out of 5715799
+ 994988 words of memory out of 5000000
+ 51271 multiletter control sequences out of 15000+600000
+ 628962 words of font info for 389 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 79i,16n,80p,1317b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,16n,80p,1868b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (9 pages, 43472386 bytes).
+Output written on paper.pdf (10 pages, 43477167 bytes).
 PDF statistics:
- 1038 PDF objects out of 1200 (max. 8388607)
- 80 named destinations out of 1000 (max. 500000)
+ 1049 PDF objects out of 1200 (max. 8388607)
+ 83 named destinations out of 1000 (max. 500000)
  111664 words of extra memory for PDF output out of 128383 (max. 10000000)
 

@@ -3,47 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: paper.aux
 The style file: icml2026.bst
 Database file #1: example_paper.bib
-Warning--I didn't find a database entry for "fcanet"
-Warning--I didn't find a database entry for "freqfusion"
-You've used 18 entries,
+You've used 20 entries,
             2773 wiz_defined-function locations,
-            695 strings with 9139 characters,
-and the built_in function-call counts, 12270 in all, are:
-= -- 995
-> -- 1099
-< -- 9
-+ -- 366
-- -- 348
-* -- 1097
-:= -- 1918
-add.period$ -- 58
-call.type$ -- 18
-change.case$ -- 167
-chr.to.int$ -- 18
-cite$ -- 36
-duplicate$ -- 459
-empty$ -- 752
-format.name$ -- 368
-if$ -- 2531
+            705 strings with 9582 characters,
+and the built_in function-call counts, 13528 in all, are:
+= -- 1104
+> -- 1195
+< -- 10
++ -- 398
+- -- 378
+* -- 1203
+:= -- 2109
+add.period$ -- 66
+call.type$ -- 20
+change.case$ -- 183
+chr.to.int$ -- 20
+cite$ -- 40
+duplicate$ -- 512
+empty$ -- 837
+format.name$ -- 400
+if$ -- 2797
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 18
-newline$ -- 100
-num.names$ -- 74
-pop$ -- 355
+missing$ -- 20
+newline$ -- 112
+num.names$ -- 82
+pop$ -- 388
 preamble$ -- 1
-purify$ -- 149
+purify$ -- 163
 quote$ -- 0
-skip$ -- 421
+skip$ -- 468
 stack$ -- 0
-substring$ -- 297
-swap$ -- 91
-text.length$ -- 8
+substring$ -- 333
+swap$ -- 103
+text.length$ -- 9
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 198
+type$ -- 220
 warning$ -- 0
-while$ -- 78
+while$ -- 87
 width$ -- 0
-write$ -- 239
-(There were 2 warnings)
+write$ -- 268
