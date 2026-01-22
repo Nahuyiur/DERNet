@@ -723,9 +723,40 @@ We analyze high-frequency preservation across network layers on VisDrone val (Le
 
 Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to Head P3/P2). The metric reflects the model's capacity to preserve fine-grained details essential for small object detection. Our improved models maintain approximately \textbf{0.05} higher high-frequency energy ratio at Backbone-P5 compared to baselines, and sustain ratios between \textbf{0.85-1.0} in Neck and Head layers, demonstrating superior high-frequency preservation and validating the effectiveness of our frequency-guided modules.
 
+\section{Conclusion}
 
 %----------------------
-\section{Conclusion}
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{0}
+\fontsize{5pt}{6pt}\selectfont
+\begin{tabular}{@{}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{}}
+\textbf{GT} & \textbf{Heatmaps (Baseline)} & \textbf{Heatmaps (DERNet)} & \textbf{Feature (Baseline)} & \textbf{Feature (DERNet)} & \textbf{Spectrum (Baseline)} & \textbf{Spectrum (DERNet)} & \textbf{Results (Baseline)} & \textbf{Results (DERNet)} \\
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/gt_vis_clip.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_vis_baseline.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_vis_improved.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_vis.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/f_feature_deep_vis.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_vis.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_vis.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_vis_baseline_clip.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_vis_improved_clip.png} \\
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/gt_tp_clip.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_tp_baseline.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_tp_improved.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_tp.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/f_feature_deep_tp.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_tp.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_tp.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_tp_baseline_clip.png} & 
+\includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_tp_improved_clip.png} \\
+\end{tabular}
+\caption{Visualization comparison between baseline and improved models on VisDrone (top row) and TinyPerson (bottom row).}
+\label{fig:visualization}
+\end{figure*}
+
+
 
 % ... (rest of the document remains the same)
 
