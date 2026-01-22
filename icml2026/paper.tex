@@ -252,11 +252,11 @@ To address these challenges, we propose a frequency-domain solution based on the
 \noindent\textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) Operator.}  
 Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, we decompose it into low- and high-frequency components using $\mathcal{D}$, enhance the components via $\mathcal{E}_{L}$ and $\mathcal{E}_{H}$, and finally reconstruct the enhanced features through $\mathcal{R}$:
 \begin{equation}
-\begin{aligned}
-(\mathbf{X}_{L}, \mathbf{X}_{H}) &= \mathcal{D}(\mathbf{X}), \\
-\mathbf{X}_{L}^{+} &= \mathcal{E}_{L}(\mathbf{X}_{L}), \quad \mathbf{X}_{H}^{+} = \mathcal{E}_{H}(\mathbf{X}_{H}), \\
-\mathbf{X}^{+} &= \mathcal{R}(\mathbf{X}_{L}^{+}, \mathbf{X}_{H}^{+}).
-\end{aligned}
+\begin{gathered}
+(\mathbf{X}_{L}, \mathbf{X}_{H}) = \mathcal{D}(\mathbf{X}), \\
+\mathbf{X}_{L}^{+} = \mathcal{E}_{L}(\mathbf{X}_{L}), \qquad \mathbf{X}_{H}^{+} = \mathcal{E}_{H}(\mathbf{X}_{H}), \\
+\mathbf{X}^{+} = \mathcal{R}(\mathbf{X}_{L}^{+}, \mathbf{X}_{H}^{+}).
+\end{gathered}
 \end{equation}
 Here $\mathcal{D}$ extracts low-/high-frequency components (e.g., via wavelet transforms), $\mathcal{E}_L$ and $\mathcal{E}_H$ are lightweight enhancement functions, and $\mathcal{R}$ reconstructs the enhanced signal back into the feature stream.
 
@@ -266,14 +266,16 @@ We instantiate DER at three locations with complementary roles: WDG in the backb
 \noindent\textbf{Pipeline Overview.}  
 Given a baseline detector with backbone $\mathcal{B}$, neck $\mathcal{N}$, and head $\mathcal{H}$, our framework applies the DER operators as follows:
 \begin{equation}
-\begin{aligned}
-\{\mathbf{C}_\ell\} &= \mathcal{B}(\mathbf{I}), \quad \mathbf{C}'_\ell = \begin{cases} 
-\mathcal{W}(\mathbf{C}_\ell), & \ell \in \mathcal{S}_\mathcal{B}, \\
-\mathbf{C}_\ell, & \text{otherwise},
-\end{cases}\\
-\{\mathbf{P}_\ell\} &= \mathcal{N}(\{\mathbf{C}'_\ell\}), \quad \mathbf{P}'_\ell = \mathcal{E}(\mathbf{P}_\ell), \\
-\widehat{\mathbf{Y}} &= \mathcal{H}_{\mathrm{FD}}(\{\mathbf{P}'_\ell\}).
-\end{aligned}
+\begin{gathered}
+\left\{\mathbf{C}'_\ell\right\} = \begin{cases}
+\mathcal{W}(\mathcal{B}(\mathbf{I})), & \ell \in \mathcal{S}_{\mathcal{B}}, \\
+\mathcal{B}(\mathbf{I}), & \text{otherwise},
+\end{cases}
+\\
+\left\{\mathbf{P}'_\ell\right\} = \mathcal{E}(\mathcal{N}(\{\mathbf{C}'_\ell\})),
+\\
+\widehat{\mathbf{Y}} = \mathcal{H}_{\mathrm{FD}}(\{\mathbf{P}'_\ell\}).
+\end{gathered}
 \end{equation}
 Where $\mathcal{W}$, $\mathcal{E}$, and $\mathcal{H}_{\mathrm{FD}}$ represent the concrete DER instantiations for the backbone, neck, and head, respectively, and $\mathcal{S}_\mathcal{B}$ denotes the set of backbone stages where WDG is applied.
 
@@ -293,32 +295,20 @@ We introduce Wavelet-Difference Gate (WDG), a lightweight plug-and-play bottlene
 We first project $\mathbf{x}$ to a hidden space and decompose it into Haar subbands:
 \begin{equation}
 \label{eq:wdg_proj}
-\begin{aligned}
-\mathbf{x}' &= f_{1\times 1}(\mathbf{x}),\\
-\bigl(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\bigr) &= \mathrm{DWT}(\mathbf{x}').
-\end{aligned}
+\bigl(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\bigr) = \mathrm{DWT}(f_{1\times 1}(\mathbf{x})).
 \end{equation}
 Here $\mathbf{x}_{LL}$ is the low-frequency approximation, and $\{\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\}$ capture horizontal/vertical/diagonal high-frequency details.
 This decomposition explicitly separates coarse structures from fine details, enabling targeted refinement for small objects.
 
-For Haar DWT/IDWT, each spatial $2\times 2$ block is transformed by a $2\times 2$ Haar matrix. For each channel $c$ and location $(u,v)$, define the local block
-\begin{equation}
-\label{eq:haar_block}
-\mathbf{X}^{(c)}_{u,v} = \begin{pmatrix}
-\mathbf{x}'^{(c)}_{2u,2v} & \mathbf{x}'^{(c)}_{2u,2v+1}\\
-\mathbf{x}'^{(c)}_{2u+1,2v} & \mathbf{x}'^{(c)}_{2u+1,2v+1}
-\end{pmatrix}.
-\end{equation}
-Then Haar DWT and IDWT are given by
+For Haar DWT/IDWT, each spatial $2\times 2$ block is transformed by a $2\times 2$ Haar matrix $\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix}$. For each channel $c$ and location $(u,v)$, Haar DWT and IDWT are given by
 \begin{equation}
 \label{eq:haar_dwt_idwt}
 \begin{aligned}
 \mathbf{S}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2\,\mathbf{X}^{(c)}_{u,v}\,\mathbf{H}_2^{\top},\\
-\mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2,\qquad
-\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix},
+\mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2,
 \end{aligned}
 \end{equation}
-where $\mathbf{S}^{(c)}_{u,v}=\begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. This matrix form is exactly equivalent to the element-wise expressions used in our implementation.
+where $\mathbf{X}^{(c)}_{u,v}$ is the local $2\times 2$ block and $\mathbf{S}^{(c)}_{u,v}=\begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. This matrix form is exactly equivalent to the element-wise expressions used in our implementation.
 
 \noindent\textbf{RepCDC for low-frequency refinement.}
 To enhance discriminative edges while keeping computation low, we refine the approximation subband at half resolution:
@@ -338,10 +328,10 @@ Operating on $\mathbf{x}_{LL}$ reduces spatial cost by $4\times$ while strengthe
 We use high-frequency responses to predict a content-adaptive gate and modulate the refined low-frequency feature:
 \begin{equation}
 \label{eq:wdg_gate}
-\begin{aligned}
-\mathbf{g} &= \sigma\Bigl(f_{g}(\operatorname{Concat}(\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}))\Bigr),\\
-\widetilde{\mathbf{x}}_{LL} &= \mathbf{y}_{LL} \odot (\mathbf{1}+\mathbf{g}).
-\end{aligned}
+\begin{gathered}
+\mathbf{g} = \sigma\Bigl(f_{g}([\mathbf{x}_{LH};\mathbf{x}_{HL};\mathbf{x}_{HH}])\Bigr),\\
+\widetilde{\mathbf{x}}_{LL} = \mathbf{y}_{LL} \odot (\mathbf{1}+\mathbf{g}).
+\end{gathered}
 \end{equation}
 We use additive gating $(1+\mathbf{g})$ to emphasize informative regions without suppressing the overall magnitude of $\mathbf{y}_{LL}$. $f_g$ is a $1\times 1$ convolution followed by normalization, and $\operatorname{Concat}(\cdot)$ denotes channel-wise concatenation.
 Since the gate is predicted from high-frequency subbands, it acts as a detail-aware selector that boosts regions with strong edge/texture cues.
@@ -350,10 +340,7 @@ Since the gate is predicted from high-frequency subbands, it acts as a detail-aw
 Finally, we preserve the original high-frequency subbands and reconstruct the feature via inverse Haar transform:
 \begin{equation}
 \label{eq:wdg_recon}
-\begin{aligned}
-\widehat{\mathbf{x}}' &= \mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}),\\
-\mathbf{y} &= f_{1\times 1}^{\mathrm{out}}(\widehat{\mathbf{x}}').
-\end{aligned}
+\mathbf{y} = f_{1\times 1}^{\mathrm{out}}(\mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})).
 \end{equation}
 When input/output channels match, WDG uses a residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$. Since the wavelet-domain refinement operates on $H/2\times W/2$, WDG adds only a small overhead and can be inserted as a generic bottleneck into different backbone designs.
 Preserving the original high-frequency subbands avoids over-smoothing and helps retain boundary sharpness after reconstruction.
@@ -367,24 +354,23 @@ Preserving the original high-frequency subbands avoids over-smoothing and helps 
 \label{fig:lge}
 \end{figure}
  
- We next improve the neck by introducing Log-Gabor Enhancer (LGE), a plug-and-play high-frequency refinement module applied to intermediate feature maps before multi-scale fusion. LGE is instantiated per feature level and is agnostic to the specific fusion topology (e.g., FPN/PAN/decoder-style aggregation).
+We next improve the neck by introducing Log-Gabor Enhancer (LGE), a plug-and-play high-frequency refinement module applied to intermediate feature maps before multi-scale fusion. LGE is instantiated per feature level and is agnostic to the specific fusion topology (e.g., FPN/PAN/decoder-style aggregation).
  
- \noindent\textbf{Log-Gabor filter bank (LGF).}
+\noindent\textbf{Log-Gabor filter bank (LGF).}
 Given a feature map $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, LGF applies a fixed Log-Gabor filter bank using depthwise convolutions. Let $K$ and $S$ denote the number of orientations and scales. For each channel $c$, orientation $k$, and scale $s$, we compute
 \begin{equation}
 \label{eq:lgn_lgf}
 \mathbf{h}^{(c)}_{s,k} = \mathbf{x}^{(c)} * \mathbf{g}_{s,k},
 \end{equation}
  where $\mathbf{g}_{s,k}$ is a non-learnable Log-Gabor kernel and $*$ is convolution. In our implementation, $\mathbf{g}_{s,k}$ is instantiated in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term:
- \begin{equation}
- \label{eq:lgn_loggabor}
- \begin{alignedat}{2}
- c_k &= \cos\phi_k,\qquad & s_k &= \sin\phi_k,\\
- u' &= u\,c_k + v\,s_k,\qquad & v' &= -u\,s_k + v\,c_k,\\
- r &= \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\qquad & \theta &= \mathrm{atan2}(v',u'),\\
- \mathbf{g}_{s,k}(u,v) &= \exp\!\left(-\frac{\log^{2}(r/\rho_s)}{2\,\log^{2}2}\right)\cos\theta.
- \end{alignedat}
- \end{equation}
+\begin{equation}
+\label{eq:lgn_loggabor}
+\begin{gathered}
+(u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
+r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
+\mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{\log^{2}(r/\rho_s)}{2\,\log^{2}2}\right)\cos\theta.
+\end{gathered}
+\end{equation}
  where $\phi_k = k\pi/K$ and $\rho_s$ is a fixed scale parameter. This produces a set of directional subband responses that explicitly emphasize edges and fine textures while introducing no additional learnable filter parameters.
  
  \noindent\textbf{Learnable aggregation and residual enhancement (LGE).}
@@ -433,16 +419,14 @@ Here $\mathbf{x}_{\mathrm{skip}}$ is either the identity mapping (when channels 
  
  \noindent\textbf{P2 high-frequency gate.}
  Since the finest level ($P2$) carries the most precise spatial details, FDHead applies a lightweight wavelet gate only on $i=1$ (corresponding to $P2$). Let $C_f$ be the gated channel width (set as a fraction of $C_h$); we split channels $\mathbf{f}_1=[\mathbf{f}_a,\mathbf{f}_b]$ with $\mathbf{f}_a\in\mathbb{R}^{C_f\times H\times W}$. Using a fixed Haar transform, we estimate high-frequency energy as a softmax-weighted mixture of subband magnitudes and convert it to a channel-wise gain:
- \begin{equation}
- \label{eq:fdhead_hfgate}
- \begin{aligned}
- (\mathbf{f}_{LL},\mathbf{f}_{LH},\mathbf{f}_{HL},\mathbf{f}_{HH}) &= \mathrm{DWT}(\mathbf{f}_a),\\
- \mathbf{w} &= \operatorname{softmax}(\boldsymbol{\omega}),\\
- \mathbf{h} &= w_{LH}\,|\mathbf{f}_{LH}| + w_{HL}\,|\mathbf{f}_{HL}| + w_{HH}\,|\mathbf{f}_{HH}|,\\
- \mathbf{g} &= \mathrm{Gate}\bigl(\operatorname{AvgPool}(\mathbf{h})\bigr),\\
- \widetilde{\mathbf{f}}_a &= \mathbf{f}_a\odot\bigl(1+\alpha\,\mathbf{g}\bigr).
- \end{aligned}
- \end{equation}
+\begin{equation}
+\label{eq:fdhead_hfgate}
+\begin{gathered}
+(\mathbf{f}_{LL},\mathbf{f}_{LH},\mathbf{f}_{HL},\mathbf{f}_{HH}) = \mathrm{DWT}(\mathbf{f}_a),\\
+\mathbf{h} = \sum_{k} \operatorname{softmax}(\boldsymbol{\omega})_k\,|\mathbf{f}_k|,\quad k \in \{LH,HL,HH\},\\
+\widetilde{\mathbf{f}}_a = \mathbf{f}_a\odot\bigl(1+\alpha\,\mathrm{Gate}(\operatorname{AvgPool}(\mathbf{h}))\bigr).
+\end{gathered}
+\end{equation}
  Here $\boldsymbol{\omega}$ are learnable logits over $\{LH,HL,HH\}$ and $\alpha$ controls the gate strength. $\mathrm{Gate}(\cdot)$ is a squeeze-excitation style channel MLP (two $1\times 1$ convs with sigmoid output) driven by pooled high-frequency energy. We then form $\widetilde{\mathbf{f}}_1=[\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$ and apply it only to the box branch: high-frequency energy is a direct proxy for boundary sharpness and thus improves offset estimation, while leaving the classification stream unchanged avoids over-fitting to textures and background clutter.
  For the remaining levels $i>1$, we set $\widetilde{\mathbf{f}}_i=\mathbf{f}_i$.
  
@@ -724,7 +708,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 \vspace{-1mm}
 \end{table*}
 
-
+We employ TIDE to decompose detection errors into distinct categories, focusing on small object performance. The enhanced variants (marked with $^{+}$) consistently outperform their baselines: RTMDet-T$^{+}$/S$^{+}$ shows \textbf{25.2\%} and \textbf{35.3\%} relative improvement in small bbox AP over RTMDet-T/S, while RT-DETR and PP-PicoDet variants also demonstrate reduced miss errors and improved APs. Compared to YOLOv11-S/M baseline, DERNet-S/M achieves superior performance with \textbf{4.8\%} and \textbf{14.6\%} relative reduction in miss errors, \textbf{11.1\%} and \textbf{14.0\%} improvement in localization accuracy, and \textbf{25.1\%} and \textbf{14.1\%} relative gain in small bbox AP. The frequency-guided modules effectively preserve high-frequency details, validating that explicit frequency-domain processing mitigates the common failure modes of missing small objects and imprecise localization.
 
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
