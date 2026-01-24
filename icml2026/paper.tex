@@ -964,6 +964,85 @@ model = dict(
 
 Migration requires only configuration changes: enabling frequency-aware modules in the backbone, adjusting channel dimensions in the neck, and activating enhanced head settings. The baseline can be restored by disabling enhancement flags, ensuring reproducible comparisons.
 
+\subsection{Justification of Frequency-Domain Method Choices}
+
+We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \textbf{Log-Gabor} in the neck (LGE/LGE-W) via qualitative visualizations and quantitative analyses on VisDrone images. 
+
+\subsubsection{Qualitative Visualization Results}
+
+Figure~\ref{fig:freq_qualitative} shows that FFT lacks spatial localization, while wavelet and Log-Gabor preserve spatial correspondence for boundary alignment. Wavelet provides three directional components, whereas Log-Gabor offers superior directional selectivity (8 orientations) and multi-scale enhancement (3 scales), as shown in Figure~\ref{fig:loggabor_orientations}. This justifies using wavelet in backbone/head stages for efficient spatial localization, and Log-Gabor in the neck stage for multi-directional detail enhancement.
+
+\begin{figure*}[t]
+    \centering
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{0}
+    \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_original_image.png} &
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png} &
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} &
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_final_enhanced.png} \\[0.7ex]
+        \tiny \textbf{(a) Original} & \tiny \textbf{(b) FFT} & \tiny \textbf{(c) Wavelet} & \tiny \textbf{(d) Log-Gabor}
+    \end{tabular}
+    \caption{Qualitative comparison of frequency-domain methods on a VisDrone image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Wavelet high-frequency energy map (spatially localized, aligns with boundaries); (d) Log-Gabor final enhanced response (spatially localized, multi-directional).}
+    \label{fig:freq_qualitative}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{0}
+    \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_0.png} &
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_45.png} &
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png} &
+        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
+        \tiny \textbf{(a) 0° orientation} & \tiny \textbf{(b) 45° orientation} & \tiny \textbf{(c) Log-Gabor aggregated} & \tiny \textbf{(d) Wavelet high-freq}
+    \end{tabular}
+    \caption{Log-Gabor directional selectivity demonstration. (a-b) Responses at 0° and 45° orientations show directional edge detection; (c) Aggregated response across all 8 orientations; (d) Wavelet high-frequency energy for comparison (3 orientations).}
+    \label{fig:loggabor_orientations}
+\end{figure*}
+
+\subsubsection{Quantitative Analysis Results}
+
+Table~\ref{tab:freq_quantitative} shows that wavelet achieves the lowest FLOPs ($1.45\times 10^7$), 15× lower than FFT and 770× lower than Log-Gabor. This efficiency makes wavelet ideal for backbone/head stages where frequency-domain operations are applied repeatedly. Log-Gabor, despite higher computational cost, provides superior directional selectivity (8 vs. 3 orientations) and multi-scale response (3 scales), making it suitable for the neck stage where multi-directional detail enhancement outweighs computational efficiency.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\cellcolor{blue!5}\textbf{Method} & \cellcolor{blue!5}\textbf{FLOPs} & \cellcolor{blue!5}\textbf{Time (ms)} \\
+\midrule
+FFT & $2.18 \times 10^8$ & $97.4 \pm 108.8$ \\
+Wavelet & $1.45 \times 10^7$ & $13.9 \pm 3.4$ \\
+Log-Gabor & $1.12 \times 10^{10}$ & $21760 \pm 2090$ \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone images (1080×1920). FLOPs are estimated; time is measured on CPU (warmup + 5 runs per image).}
+\label{tab:freq_quantitative}
+\end{table}
+
+
+Table~\ref{tab:freq_properties} summarizes the key properties of each method, justifying our design choices: \textbf{Wavelet} for backbone (WDG) and head (FDHead) due to spatial localization and computational efficiency; \textbf{Log-Gabor} for neck (LGE/LGE-W) due to superior directional selectivity (8 vs. 3 orientations) and multi-scale response (3 scales), where detail enhancement is prioritized over minimal computational cost.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\cellcolor{blue!5}\textbf{Property} & \cellcolor{blue!5}\textbf{FFT} & \cellcolor{blue!5}\textbf{Wavelet} & \cellcolor{blue!5}\textbf{Log-Gabor} \\
+\midrule
+Spatial Localization & \textcolor{red}{No} & \textcolor{green}{Yes} & \textcolor{green}{Yes} \\
+Directional Selectivity & \textcolor{red}{None (0)} & \textcolor{orange}{Limited (3)} & \textcolor{green}{Strong (8)} \\
+Multi-Scale Response & \textcolor{red}{No} & \textcolor{orange}{Limited} & \textcolor{green}{Yes (3 scales)} \\
+Computational Efficiency & \textcolor{orange}{Moderate} & \textcolor{green}{High} & \textcolor{red}{Low} \\
+Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red}{No} \\
+\bottomrule
+\end{tabular}
+\caption{Key properties comparison of frequency-domain methods. Numbers in parentheses indicate the number of orientations or scales.}
+\label{tab:freq_properties}
+\end{table}
+
 \section{Appendix C: Additional Results and Analysis}
 
 \subsection{C.1 Additional Quantitative Results}
