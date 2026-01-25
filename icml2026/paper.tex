@@ -181,7 +181,6 @@ Efficient small object detection is bottlenecked by the inherent feature scarcit
 
 %---------------------Introduction按照步骤得重新写
 \section{Introduction}
-Small object detection remains a significant challenge due to the limited spatial information they occupy in images. These objects are dominated by high-frequency cues such as edges and fine textures. However, modern detectors face three key issues: (i) Backbone downsampling, which acts as a low-pass filter, reduces these high-frequency components; (ii) Multi-scale fusion in the neck further smooths the boundaries; and (iii) The head's regression gradients weaken once boundary evidence is diluted during the detection process. These problems make small-object localization particularly difficult.
 
 \begin{figure}[t]
 \centering
@@ -190,24 +189,35 @@ Small object detection remains a significant challenge due to the limited spatia
 \label{fig:frequency}
 \end{figure}
 
-To address these challenges, we propose a frequency-guided solution that operates on the principle of \emph{decomposing features into low and high-frequency components, selectively enhancing them, and reconstructing or injecting the enhanced signal back into the feature stream}. This approach, encapsulated in the \textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) operator}, enables us to effectively preserve, enhance, and exploit high-frequency details across the detection pipeline.
+%-------------------
+Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels). We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
 
-Building on DER, we introduce three lightweight, plug-and-play components that can be inserted into the backbone, neck, and head, respectively.
+This degradation is evident in Fig.~\ref{fig:frequency}: tiny objects exhibit a higher high-frequency energy ratio, yet these components decay rapidly after downsampling and feature fusion. 
+Concretely, it accumulates in \textbf{three stages}:
+(i) In the \textbf{backbone}, strided downsampling is rarely anti-aliased, which induces spectral aliasing and mixes attenuated high-frequency cues into low-frequency components, causing contaminated features that propagate downstream \cite{zhang2019shiftinvariant};
+(ii) in the \textbf{neck}, multi-scale fusion (e.g., summation/concatenation) further favors dominant low-frequency semantics, diluting the already fragile detail residuals;
+and (iii) In the \textbf{head}, box regression operates on over-smoothed representations without explicit mechanisms to emphasize boundary evidence, which can lead to unstable localization for tiny targets \cite{sabl2019}.
 
-These modules form a coherent frequency flow across the backbone, neck, and head, addressing the challenges posed by small-object detection with minimal computational overhead. Our method is generalizable across different detector architectures, and we demonstrate its effectiveness through extensive experiments across multiple benchmarks.
+This motivates a \textbf{key question}: \emph{can we explicitly preserve, enhance, and inject stage-specific spectral cues without costly spatial upscaling?}
+Prior remedies largely rely on spatial restoration (e.g., dilation or denser pyramids) \cite{yu2016multiscalecontextaggregationdilated,fpn}, which is often compute-heavy and may amplify background noise \cite{tan2020efficientdetscalableefficientobject}. Meanwhile, frequency-domain learning \cite{gfnet,fcanet} has mostly been explored for classification and lacks a unified, stage-adaptive mechanism tailored to detection.
 
-\noindent\textbf{Contributions:} We make the following contributions:
+In this paper, we propose a paradigm shift from spatial restoration to \textbf{Frequency-Guided Feature Representation}. Central to our approach is the unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator, which decouples feature modeling from resolution reduction by explicitly separating and enhancing detail-relevant spectral cues. 
+We instantiate this philosophy via three \textbf{stage-adaptive} modules: 
+(1) a \textbf{Wavelet-Difference Gate (WDG)} in the backbone to refine the low-frequency approximation while using high-frequency subbands as a content-adaptive gate, thereby reducing low-frequency contamination without amplifying high-frequency noise;
+(2) a \textbf{Log-Gabor Enhancer (LGE)} in the neck to re-activate directional high-frequency residuals before multi-scale fusion, mitigating the tendency of fusion to bias toward dominant semantics and dilute fine details; 
+and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
+Our contributions are summarized as follows:
 \begin{itemize}
-    \item We propose the DER operator, which integrates frequency-domain decomposition, enhancement, and reconstruction in a unified framework.
-    \item We introduce three novel modules (WDG, LGE, FDHead) that instantiate the DER operator at key locations in the detection pipeline.
-    \item We show that our method improves small-object detection performance while maintaining computational efficiency, and we validate its generalizability across different architectures.
+    \item We identify \emph{compounding spectral degradation} across downsampling, fusion, and regression as a key cause of feature scarcity in small object detection, and propose a universal \textbf{Frequency-Guided Feature Representation} framework to explicitly model and recover spectral cues.
+    \item We introduce a unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator and its lightweight instantiations (\textbf{WDG}, \textbf{LGE}, \textbf{FDHead}), which inject frequency-aware modulation into the entire detection pipeline with minimal overhead and strong plug-and-play compatibility.
+    \item We validate DER across VisDrone, UAVDT, TinyPerson, and DOTA v1 on both CNN- and Transformer-based detectors. As shown in Fig.~\ref{fig:comparison}, \textbf{DERNet} achieves competitive or better accuracy than YOLOv11 under matched settings, while using substantially fewer parameters (\textbf{1.3/2.9M vs 9.4/20.0M}), supported by spectral diagnostics and TIDE error decomposition.
 \end{itemize}
 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{comparison.png}
-\caption{Comparison of different methods on small object detection.}
+\caption{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.}
 \label{fig:comparison}
 \end{figure}
 
@@ -729,7 +739,7 @@ Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to 
 
 \section{Conclusion}
 
-In this paper, we addressed the fundamental bottleneck of feature scarcity in small object detection by proposing a paradigm shift from spatial-domain downsampling to \textbf{spectral-domain decomposition}. We introduced the \textbf{Frequency-Guided Feature Analysis framework} and the \textbf{Decompose--Enhance--Reconstruct (DER)} operator, which systematically decouples feature modeling from resolution reduction. By instantiating this operator via three plug-and-play modules (WDG, LGE, FDHead), we successfully injected frequency-aware modulation into the backbone, neck, and head of modern detectors.
+In this paper, we addressed the fundamental bottleneck of feature scarcity in small object detection by proposing a paradigm shift from spatial-domain downsampling to \textbf{spectral-domain decomposition}. We introduced the \textbf{Frequency-Guided Feature Representation framework} and the \textbf{Decompose--Enhance--Reconstruct (DER)} operator, which systematically decouples feature modeling from resolution reduction. By instantiating this operator via three plug-and-play modules (WDG, LGE, FDHead), we successfully injected frequency-aware modulation into the backbone, neck, and head of modern detectors.
 
 Our extensive empirical evaluation yields two critical findings. First, spectral decomposition offers a significantly more parameter-efficient path for representation learning: our proposed \textbf{DERNet} series outperforms state-of-the-art YOLOv11 models while requiring \textbf{only 1/6 of the parameters}. Second, the framework exhibits strong universality, delivering consistent gains across diverse architectures, including CNN-based (YOLO, PP-PicoDet) and Transformer-based (RT-DETR, RTMDet) models. Furthermore, rigorous spectral diagnostics and TIDE error analysis explicitly validate that our method functions by recovering high-frequency cues and mitigating localization errors, rather than merely fitting dataset biases. We believe this work establishes a robust baseline for frequency-guided computer vision, offering a scalable solution for deploying high-performance detection on resource-constrained edge devices.
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{21}
+\begin{thebibliography}{26}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -84,10 +84,28 @@ Shi, Z., Hu, J., Ren, J., Ye, H., Yuan, X., Ouyang, Y., He, J., Ji, B., and Guo,
 \newblock {HS-FPN}: High frequency and spatial perception fpn for tiny object detection.
 \newblock \emph{arXiv preprint arXiv:2412.10116}, 2025.
 
+\bibitem[Tan et~al.(2020)Tan, Pang, and Le]{tan2020efficientdetscalableefficientobject}
+Tan, M., Pang, R., and Le, Q.~V.
+\newblock Efficientdet: Scalable and efficient object detection, 2020.
+\newblock URL \url{https://arxiv.org/abs/1911.09070}.
+
+\bibitem[Tong et~al.(2020)Tong, Wu, and Zhou]{sod_applications}
+Tong, K., Wu, Y., and Zhou, F.
+\newblock Recent advances in small object detection based on deep learning: A review.
+\newblock \emph{Image and Vision Computing}, 97:\penalty0 103910, 2020.
+\newblock ISSN 0262-8856.
+\newblock \doi{https://doi.org/10.1016/j.imavis.2020.103910}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0262885620300421}.
+
 \bibitem[Wang et~al.(2025)Wang, Chen, Lin, Han, and Ding]{lsnet}
 Wang, A., Chen, H., Lin, Z., Han, J., and Ding, G.
 \newblock {LSNet}: See large, focus small.
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2025.
+
+\bibitem[Wang et~al.(2020)Wang, Zhang, Cao, Chen, Pang, Gong, Shi, Loy, and Lin]{sabl2019}
+Wang, J., Zhang, W., Cao, Y., Chen, K., Pang, J., Gong, T., Shi, J., Loy, C.~C., and Lin, D.
+\newblock Side-aware boundary localization for more precise object detection, 2020.
+\newblock URL \url{https://arxiv.org/abs/1912.04260}.
 
 \bibitem[Xia et~al.(2018)Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo, and Zhang]{xia2018dota}
 Xia, G.-S., Bai, X., Ding, J., Zhu, Z., Belongie, S., Luo, J., Datcu, M., Pelillo, M., and Zhang, L.
@@ -99,6 +117,11 @@ Xiao, Y., Xu, T., Xin, Y., and Li, J.
 \newblock {FBRT-YOLO}: Faster and better for real-time aerial image detection.
 \newblock \emph{arXiv preprint arXiv:2504.20670}, 2025.
 
+\bibitem[Yu \& Koltun(2016)Yu and Koltun]{yu2016multiscalecontextaggregationdilated}
+Yu, F. and Koltun, V.
+\newblock Multi-scale context aggregation by dilated convolutions, 2016.
+\newblock URL \url{https://arxiv.org/abs/1511.07122}.
+
 \bibitem[Yu et~al.(2020)Yu, Gong, Jiang, Ye, and Han]{yu2020scale}
 Yu, X., Gong, Y., Jiang, N., Ye, Q., and Han, Z.
 \newblock Scale match for tiny person detection.
@@ -108,6 +131,11 @@ Yu, X., Gong, Y., Jiang, N., Ye, Q., and Han, Z.
 Zhang, H., Li, F., Liu, S., Zhang, L., Su, H., Zhu, J., Ni, L.~M., and Shum, H.-Y.
 \newblock {DINO}: {DETR} with improved denoising anchor boxes for end-to-end object detection.
 \newblock \emph{arXiv preprint arXiv:2203.03605}, 2022.
+
+\bibitem[Zhang(2019)]{zhang2019shiftinvariant}
+Zhang, R.
+\newblock Making convolutional networks shift-invariant again, 2019.
+\newblock URL \url{https://arxiv.org/abs/1904.11486}.
 
 \bibitem[Zhao et~al.(2024)Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen]{rt-detr}
 Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., and Chen, J.
