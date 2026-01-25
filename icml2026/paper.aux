@@ -3,12 +3,13 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:frequency}{{1}{1}{Motivation of frequency-domain bias in small-object detection. The figure shows high-frequency energy ratios for objects of different scales, where high-frequency components are defined as frequency components with radial distance from the frequency domain center exceeding 40\% of the maximum radial distance (computed via 2D FFT)}{figure.caption.1}{}}
+\newlabel{fig:frequency}{{1}{1}{\textbf {Motivation of frequency-domain bias in small-object detection.} High-frequency energy ratio (HF/total) across object scales, where HF is defined by 2D FFT components whose radial distance from the spectrum center exceeds 40\% of the maximum radius}{figure.caption.1}{}}
 \newlabel{fig:frequency@cref}{{[figure][1][]1}{[1][1][]1}{}{}{}}
-\citation{yolov10,yolov11}
+\citation{yolov1,yolov11,yolo26}
 \citation{fbrt-yolo}
 \citation{detr}
-\citation{rt-detr,dino}
+\citation{rt-detr}
+\citation{dino}
 \citation{fasterrcnn,ssd}
 \citation{fpn}
 \citation{hs-fpn}
@@ -22,10 +23,10 @@
 \newlabel{fig:comparison@cref}{{[figure][2][]2}{[1][2][]2}{}{}{}}
 \newlabel{fig:framework}{{3}{3}{Overall framework of our frequency-guided representation learner}{figure.caption.3}{}}
 \newlabel{fig:framework@cref}{{[figure][3][]3}{[1][3][]3}{}{}{}}
+\newlabel{eq:wdg_proj}{{3}{3}{}{equation.3}{}}
+\newlabel{eq:wdg_proj@cref}{{[equation][3][]3}{[1][3][]3}{}{}{}}
 \newlabel{fig:wdg}{{4}{4}{Architecture of the Wavelet-Difference Gate (WDG)}{figure.caption.4}{}}
 \newlabel{fig:wdg@cref}{{[figure][4][]4}{[1][3][]4}{}{}{}}
-\newlabel{eq:wdg_proj}{{3}{4}{}{equation.3}{}}
-\newlabel{eq:wdg_proj@cref}{{[equation][3][]3}{[1][4][]4}{}{}{}}
 \newlabel{eq:haar_dwt_idwt}{{4}{4}{}{equation.4}{}}
 \newlabel{eq:haar_dwt_idwt@cref}{{[equation][4][]4}{[1][4][]4}{}{}{}}
 \newlabel{eq:wdg_cdc}{{5}{4}{}{equation.5}{}}
@@ -37,7 +38,7 @@
 \newlabel{eq:wdg_recon}{{8}{4}{}{equation.8}{}}
 \newlabel{eq:wdg_recon@cref}{{[equation][8][]8}{[1][4][]4}{}{}{}}
 \newlabel{fig:lge}{{5}{5}{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W)}{figure.caption.5}{}}
-\newlabel{fig:lge@cref}{{[figure][5][]5}{[1][5][]5}{}{}{}}
+\newlabel{fig:lge@cref}{{[figure][5][]5}{[1][4][]5}{}{}{}}
 \newlabel{eq:lgn_lgf}{{9}{5}{}{equation.9}{}}
 \newlabel{eq:lgn_lgf@cref}{{[equation][9][]9}{[1][5][]5}{}{}{}}
 \newlabel{eq:lgn_loggabor}{{10}{5}{}{equation.10}{}}
@@ -48,30 +49,30 @@
 \newlabel{eq:lgn_out@cref}{{[equation][12][]12}{[1][5][]5}{}{}{}}
 \newlabel{eq:lgew_wtconv}{{13}{5}{}{equation.13}{}}
 \newlabel{eq:lgew_wtconv@cref}{{[equation][13][]13}{[1][5][]5}{}{}{}}
+\newlabel{eq:fdhead_deconv}{{14}{5}{}{equation.14}{}}
+\newlabel{eq:fdhead_deconv@cref}{{[equation][14][]14}{[1][5][]5}{}{}{}}
 \citation{du2019visdrone}
 \citation{yu2020scale}
 \citation{du2018unmanned}
 \citation{xia2018dota}
 \newlabel{fig:fdhead}{{6}{6}{Architecture of the Frequency-Driven Head (FDHead)}{figure.caption.6}{}}
 \newlabel{fig:fdhead@cref}{{[figure][6][]6}{[1][5][]6}{}{}{}}
-\newlabel{eq:fdhead_deconv}{{14}{6}{}{equation.14}{}}
-\newlabel{eq:fdhead_deconv@cref}{{[equation][14][]14}{[1][6][]6}{}{}{}}
 \newlabel{eq:fdhead_shared}{{15}{6}{}{equation.15}{}}
 \newlabel{eq:fdhead_shared@cref}{{[equation][15][]15}{[1][6][]6}{}{}{}}
 \newlabel{eq:fdhead_hfgate}{{16}{6}{}{equation.16}{}}
 \newlabel{eq:fdhead_hfgate@cref}{{[equation][16][]16}{[1][6][]6}{}{}{}}
 \newlabel{eq:fdhead_pred}{{17}{6}{}{equation.17}{}}
 \newlabel{eq:fdhead_pred@cref}{{[equation][17][]17}{[1][6][]6}{}{}{}}
-\newlabel{tab:config}{{1}{7}{\textbf {Configuration of Experiment Environments.}}{table.caption.7}{}}
-\newlabel{tab:config@cref}{{[table][1][]1}{[1][7][]7}{}{}{}}
+\newlabel{tab:config}{{1}{6}{\textbf {Configuration of Experiment Environments.}}{table.caption.7}{}}
+\newlabel{tab:config@cref}{{[table][1][]1}{[1][6][]6}{}{}{}}
 \newlabel{tab:ablation}{{2}{7}{Ablation study on YOLO-style architectures}{table.caption.8}{}}
-\newlabel{tab:ablation@cref}{{[table][2][]2}{[1][7][]7}{}{}{}}
+\newlabel{tab:ablation@cref}{{[table][2][]2}{[1][6][]7}{}{}{}}
+\newlabel{fig:frequency_ratio}{{7}{7}{High-Frequency Ratio Analysis on VisDrone val(Left) and TinyPerson val(Right)}{figure.caption.11}{}}
+\newlabel{fig:frequency_ratio@cref}{{[figure][7][]7}{[1][7][]7}{}{}{}}
 \newlabel{tab:across_arch}{{3}{8}{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTA v1. Superscript \textsuperscript {\tiny +} denotes the modified version. Improvements ($\Delta \geq 0.005$) are highlighted with progressively deeper colors for every $+0.005$ increase}{table.caption.9}{}}
 \newlabel{tab:across_arch@cref}{{[table][3][]3}{[1][7][]8}{}{}{}}
 \newlabel{tab:tide}{{4}{8}{TIDE error decomposition. Values are reported as A/B for paired settings in each row}{table.caption.10}{}}
 \newlabel{tab:tide@cref}{{[table][4][]4}{[1][7][]8}{}{}{}}
-\newlabel{fig:frequency_ratio}{{7}{8}{High-Frequency Ratio Analysis on VisDrone val(Left) and TinyPerson val(Right)}{figure.caption.11}{}}
-\newlabel{fig:frequency_ratio@cref}{{[figure][7][]7}{[1][7][]8}{}{}{}}
 \newlabel{fig:visualization}{{8}{9}{Visualization comparison between baseline and improved models on VisDrone (top row) and TinyPerson (bottom row)}{figure.caption.12}{}}
 \newlabel{fig:visualization@cref}{{[figure][8][]8}{[1][8][]9}{}{}{}}
 \bibdata{example_paper}
@@ -86,15 +87,16 @@
 \bibcite{ssd}{{9}{2016}{{Liu et~al.}}{{Liu, Anguelov, Erhan, Szegedy, Reed, Fu, and Berg}}}
 \bibcite{fcanet}{{10}{2021}{{Qin et~al.}}{{Qin, Zhang, Wu, and Li}}}
 \bibcite{gfnet}{{11}{2023}{{Rao et~al.}}{{Rao, Zhao, Zhu, Zhou, and Lu}}}
-\bibcite{fasterrcnn}{{12}{2015}{{Ren et~al.}}{{Ren, He, Girshick, and Sun}}}
-\bibcite{hs-fpn}{{13}{2025}{{Shi et~al.}}{{Shi, Hu, Ren, Ye, Yuan, Ouyang, He, Ji, and Guo}}}
-\bibcite{yolov10}{{14}{2024}{{Wang et~al.}}{{Wang, Chen, Liu, Chen, Lin, Han, and Ding}}}
-\bibcite{lsnet}{{15}{2025}{{Wang et~al.}}{{Wang, Chen, Lin, Han, and Ding}}}
-\bibcite{xia2018dota}{{16}{2018}{{Xia et~al.}}{{Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo, and Zhang}}}
-\bibcite{fbrt-yolo}{{17}{2025}{{Xiao et~al.}}{{Xiao, Xu, Xin, and Li}}}
-\bibcite{yu2020scale}{{18}{2020}{{Yu et~al.}}{{Yu, Gong, Jiang, Ye, and Han}}}
-\bibcite{dino}{{19}{2022}{{Zhang et~al.}}{{Zhang, Li, Liu, Zhang, Su, Zhu, Ni, and Shum}}}
-\bibcite{rt-detr}{{20}{2024}{{Zhao et~al.}}{{Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen}}}
+\bibcite{yolov1}{{12}{2016}{{Redmon et~al.}}{{Redmon, Divvala, Girshick, and Farhadi}}}
+\bibcite{fasterrcnn}{{13}{2015}{{Ren et~al.}}{{Ren, He, Girshick, and Sun}}}
+\bibcite{yolo26}{{14}{2026}{{Sapkota et~al.}}{{Sapkota, Cheppally, Sharda, and Karkee}}}
+\bibcite{hs-fpn}{{15}{2025}{{Shi et~al.}}{{Shi, Hu, Ren, Ye, Yuan, Ouyang, He, Ji, and Guo}}}
+\bibcite{lsnet}{{16}{2025}{{Wang et~al.}}{{Wang, Chen, Lin, Han, and Ding}}}
+\bibcite{xia2018dota}{{17}{2018}{{Xia et~al.}}{{Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo, and Zhang}}}
+\bibcite{fbrt-yolo}{{18}{2025}{{Xiao et~al.}}{{Xiao, Xu, Xin, and Li}}}
+\bibcite{yu2020scale}{{19}{2020}{{Yu et~al.}}{{Yu, Gong, Jiang, Ye, and Han}}}
+\bibcite{dino}{{20}{2022}{{Zhang et~al.}}{{Zhang, Li, Liu, Zhang, Su, Zhu, Ni, and Shum}}}
+\bibcite{rt-detr}{{21}{2024}{{Zhao et~al.}}{{Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen}}}
 \bibstyle{icml2026}
 \newlabel{tab:stability}{{5}{11}{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone validation set. Results are reported as mean${\pm }$std over three runs}{table.caption.14}{}}
 \newlabel{tab:stability@cref}{{[table][5][]5}{[1][11][]11}{}{}{}}
