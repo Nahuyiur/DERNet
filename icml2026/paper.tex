@@ -26,9 +26,9 @@
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{3.6pt}{3.6pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
-\newcommand{\mapcellS}[2]{\fontsize{5pt}{6pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
-\newcommand{\tidedown}{\raisebox{-0.45ex}{\fontsize{7pt}{7pt}\selectfont\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}
-\newcommand{\tideupAB}[2]{\raisebox{-0.45ex}{\fontsize{7pt}{7pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}
+\newcommand{\mapcellS}[2]{\fontsize{6.4pt}{7.2pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.15ex}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
+\newcommand{\tidedown}{\raisebox{-0.15ex}{\fontsize{7pt}{7pt}\selectfont\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}
+\newcommand{\tideupAB}[2]{\raisebox{-0.15ex}{\fontsize{7pt}{7pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}
 \definecolor{impBest}{HTML}{FFE0C2}
 \definecolor{impSecond}{HTML}{FFEDDA}
 \definecolor{impThird}{HTML}{FFF6EC}
@@ -605,7 +605,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
     & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 2.9 & \fontsize{5pt}{6pt}\selectfont 29.4 & \fontsize{5pt}{6pt}\selectfont -- & \fontsize{5pt}{6pt}\selectfont 7.1 \\
     
     \specialrule{0.45pt}{0pt}{0pt}
-    \specialrule{0.15pt}{0.20ex}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
     
     \textbf{RTMDet-R2-T}
     & \mapcellSI{0.375}{} & \mapcellSI{0.309}{} & \mapcellSI{0.817}{} & \mapcellSI{0.859}{} & \mapcellSI{0.275}{} & \mapcellSI{0.240}{} & \mapcellSI{0.497}{}
@@ -621,7 +621,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
     & \fontsize{5pt}{6pt}\selectfont 1024 & \fontsize{5pt}{6pt}\selectfont 7.3 & \fontsize{5pt}{6pt}\selectfont 38.3 & \fontsize{5pt}{6pt}\selectfont -- & \fontsize{5pt}{6pt}\selectfont 40.8 \\
     
     \specialrule{0.45pt}{0pt}{0pt}
-    \specialrule{0.15pt}{0.20ex}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
     
     \textbf{PP-PicoDet-S}
     & \mapcellSI{0.282}{} & \mapcellSI{0.245}{} & \mapcellSI{0.591}{} & \mapcellSI{0.611}{} & \mapcellSI{0.151}{} & \mapcellSI{0.132}{} & \mapcellSI{0.169}{}
@@ -637,7 +637,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
     & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 4.5 & \fontsize{5pt}{6pt}\selectfont 6.6 & \fontsize{5pt}{6pt}\selectfont -- & \fontsize{5pt}{6pt}\selectfont 17.3 \\
     
     \specialrule{0.45pt}{0pt}{0pt}
-    \specialrule{0.15pt}{0.20ex}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
     
     \textbf{RT-DETR-R18}
     & \mapcellSI{0.362}{} & \mapcellSI{0.301}{} & \mapcellSI{0.717}{} & \mapcellSI{0.691}{} & \mapcellSI{0.127}{} & \mapcellSI{0.117}{} & \mapcellSI{0.204}{}
@@ -663,7 +663,6 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
   
 
 \subsection{Comparison with State-of-the-art}
-
 
 
 
@@ -703,11 +702,11 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 \textbf{RT-DETR-R18/R50} & 16.54/15.87 & 3.39/3.98 & 0.67/0.75 & 0.50/0.45 & 2.68/3.16 & 15.02/14.94 & 15.85/16.79 & 30.24/30.01 & 23.85/30.04 \\
 \textbf{RT-DETR-R18}\textsuperscript{\tiny +}\textbf{/R50}\textsuperscript{\tiny +}  & 16.23/15.26\tidedown & 3.26/3.54\tidedown & 0.70/0.77 & 0.77/0.73 & 2.45/2.87\tidedown & 13.90/13.62\tidedown & 16.22/16.91 & 29.55/29.34\tidedown & 24.10/30.87\tideupAB{0.25}{0.83} \\
 \specialrule{0.45pt}{0pt}{0pt}
-\specialrule{0.15pt}{0.20ex}{0pt}
+\specialrule{0.15pt}{0.20ex}{0.4ex}
 \textbf{RTMDet-T/S} & 8.56/10.72 & 6.66/6.69 & 0.55/0.59 & 0.00/0.00 & 3.99/4.27 & 6.82/6.50 & 27.60/27.11 & 19.47/19.98 & 16.06/17.45 \\
 \textbf{RTMDet-T}\textsuperscript{\tiny +}\textbf{/S}\textsuperscript{\tiny +} & 10.30/10.91 & 6.60/6.60\tidedown & 0.53/0.57\tidedown & 0.00/0.00 & 4.28/4.55 & 6.71/6.44\tidedown & 28.31/27.86 & 18.22/19.18\tidedown & 20.10/23.61\tideupAB{4.04}{6.16} \\
 \specialrule{0.45pt}{0pt}{0pt}
-\specialrule{0.15pt}{0.20ex}{0pt}
+\specialrule{0.15pt}{0.20ex}{0.4ex}
 \textbf{PP-PicoDet-S/L} & 13.04/8.34 & 3.42/2.86 & 0.19/0.13 & 0.02/0.01 & 1.82/1.62 & 11.84/13.79 & 14.33/14.99 & 29.99/30.56 & 8.67/9.13 \\
 \textbf{PP-PicoDet-S}\textsuperscript{\tiny +}\textbf{/L}\textsuperscript{\tiny +} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 8.71/9.55\tideupAB{0.04}{0.42} \\
 \bottomrule
@@ -717,23 +716,24 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 \vspace{-1mm}
 \end{table*}
 
-We employ TIDE to decompose detection errors into distinct categories, focusing on small object performance. The enhanced variants (marked with $^{+}$) consistently outperform their baselines: RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} shows \textbf{25.2\%} and \textbf{35.3\%} relative improvement in small bbox AP over RTMDet-T/S, while RT-DETR and PP-PicoDet variants also demonstrate reduced miss errors and improved APs. Compared to YOLOv11-S/M baseline, DERNet-S/M achieves superior performance with \textbf{4.8\%} and \textbf{14.6\%} relative reduction in miss errors, \textbf{11.1\%} and \textbf{14.0\%} improvement in localization accuracy, and \textbf{25.1\%} and \textbf{14.1\%} relative gain in small bbox AP. The frequency-guided modules effectively preserve high-frequency details, validating that explicit frequency-domain processing mitigates the common failure modes of missing small objects and imprecise localization.
-
+We employ TIDE to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. The enhanced variants (marked with $^{+}$) consistently outperform their baselines: RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} shows \textbf{25.2\%} and \textbf{35.3\%} relative improvement in small bbox AP over RTMDet-T/S, while RT-DETR and PP-PicoDet variants also demonstrate reduced miss errors and improved APs. Compared to YOLOv11-S/M baseline, DERNet-S/M achieves superior performance with \textbf{4.8\%} and \textbf{14.6\%} relative reduction in miss errors, \textbf{11.1\%} and \textbf{14.0\%} improvement in localization accuracy, and \textbf{25.1\%} and \textbf{14.1\%} relative gain in small bbox AP. The frequency-guided modules effectively preserve high-frequency details, validating that explicit frequency-domain processing mitigates the common failure modes of missing small objects and imprecise localization.
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{frequency_ratio.png}
-\caption{High-Frequency Ratio Analysis on VisDrone val(Left) and TinyPerson val(Right).}
-\label{fig:frequency_ratio}
-\end{figure}
 
 We analyze high-frequency preservation across network layers on VisDrone val (Left) and TinyPerson val (Right) datasets. Feature maps from backbone, neck, and head layers are transformed via 2D FFT to frequency domain, where spectral magnitude is computed and averaged across channels. Frequency bands are partitioned with thresholds at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius, and the high-frequency energy ratio (high-frequency energy / total energy) quantifies detail retention capability.
 
 Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to Head P3/P2). The metric reflects the model's capacity to preserve fine-grained details essential for small object detection. Our improved models maintain approximately \textbf{0.05} higher high-frequency energy ratio at Backbone-P5 compared to baselines, and sustain ratios between \textbf{0.85-1.0} in Neck and Head layers, demonstrating superior high-frequency preservation and validating the effectiveness of our frequency-guided modules.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{frequency_ratio.png}
+  \caption{High-Frequency Ratio Analysis on VisDrone val(Left) and TinyPerson val(Right).}
+  \label{fig:frequency_ratio}
+\end{figure}
+
 \section{Conclusion}
+
+We address the fundamental challenge of small object detection by shifting from spatial to spectral feature processing. Our proposed Frequency-guided Decompose--Enhance--Reconstruct (DER) operator preserves and enhances high-frequency details critical for small object localization through three lightweight, plug-and-play modules---WDG, LGE, and FDHead---injected across the backbone, neck, and head. Extensive experiments on multiple benchmarks (VisDrone, UAVDT, TinyPerson, DOTA v1) demonstrate that our DERNet series maintains comparable or even superior accuracy to state-of-the-art detectors while requiring only 1/6 of the parameters. The frequency-guided framework generalizes across both CNN and Transformer architectures. Spectral diagnostics and error decomposition analysis validate that explicit frequency-domain processing effectively mitigates common failure modes of missing small objects and imprecise localization.
 
 %----------------------这个地方是热力图
 \begin{figure*}[t]
@@ -771,11 +771,10 @@ Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to 
 % ... (rest of the document remains the same)
 
 
-
-
 %---------------------
 \clearpage
-\onecolumn
+\twocolumn
+\newpage
 \bibliography{example_paper}
 \bibliographystyle{icml2026}
 
@@ -790,7 +789,7 @@ Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to 
 
 \section{Appendix A: Stability Analysis}
 
-\subsection{A.1 Training Stability}
+\subsection{Training Stability}
 
 The training stability of DER-enhanced models is evaluated through monitoring loss convergence and gradient statistics across multiple training runs. Our experiments demonstrate that the frequency-guided representation learner maintains stable training dynamics, with consistent convergence patterns across different random seeds.
 
@@ -818,11 +817,11 @@ The reproducibility analysis reveals that the standard deviations remain low acr
 
 This validates the reliability of our experimental results and supports the robustness of our frequency-guided approach for small object detection.
 
-\subsection{A.3 Computational Cost Breakdown}
+\section{Appendix B: Computational Cost Breakdown}
 
 We provide a detailed breakdown of the parameter counts and FLOPs for the key modules in the baseline YOLOv11 models and the substituted/inserted modules in our DERNet variants. The comparison highlights the efficiency of our frequency-guided modules.
 
-\subsubsection{Small-Scale Models (S-Series)}
+\subsection{Small-Scale Models (S-Series)}
 
 Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wise cost breakdown for YOLOv11-S and DERNet-S. DERNet-S significantly reduces the parameter count in the detection head (from 850k to 346k) while maintaining high-resolution processing capability.
 
@@ -866,7 +865,7 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 \end{tabular}
 \end{table}
 
-\subsubsection{Medium-Scale Models (M-Series)}
+\subsection{Medium-Scale Models (M-Series)}
 
 Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} show the comparison for M-scale models.
 
@@ -911,13 +910,13 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} show the comparison f
 \end{tabular}
 \end{table}
 
-\section{Appendix B: Implementation Details}
+\section{Appendix C: Implementation Details}
 
 The proposed frequency-guided modules are designed with plug-and-play compatibility, enabling seamless integration into existing architectures through configuration switches without requiring source code modifications. This design philosophy ensures reproducibility and facilitates controlled ablation studies.
 
 \subsection{Insertion Points and Configuration for RTMDet}
 
-For the RTMDet-R2 architecture, our method introduces frequency-aware enhancements at three strategic insertion points: (i) \textbf{Backbone}: replacing \textbf{CSPNeXtBlock} with WDG-enhanced blocks in \textbf{CSPLayer2} at stages C4 and C5; (ii) \textbf{Neck}: injecting LGE modules at upsampling nodes (P5→P4, P4→P3) of the \textbf{CSPNeXtEPPAFPN}; and (iii) \textbf{Head}: applying FDHead with P2 high-frequency gating in the \textbf{RotatedRTMDetTIDSepBNHead}.
+For the RTMDet-R2 architecture, our method introduces frequency-aware enhancements at three strategic insertion points: (i) \textbf{Backbone}: replacing \textbf{CSPNeXtBlock} with \textbf{Wavelet-Difference Gate (WDG)}-enhanced blocks in \textbf{CSPLayer2} at stages C4 and C5; (ii) \textbf{Neck}: injecting \textbf{Log-Gabor Enhancer (LGE)} modules at upsampling nodes (P5→P4, P4→P3) of the \textbf{CSPNeXtEPPAFPN}; and (iii) \textbf{Head}: applying \textbf{Frequency-Driven Head (FDHead)} with P2 high-frequency gating in the \textbf{RotatedRTMDetTIDSepBNHead}.
 
 \begin{table}[h]
 \centering
@@ -926,11 +925,11 @@ For the RTMDet-R2 architecture, our method introduces frequency-aware enhancemen
 \toprule
 \cellcolor{blue!5}\textbf{Component} & \cellcolor{blue!5}\textbf{Insertion Point} & \cellcolor{blue!5}\textbf{Key Parameters} \\
 \midrule
-Backbone & CSPLayer2 (C4, C5) & use\_wdc\_block=True, \\
+Backbone & CSPLayer2 (C4, C5) & use\_wdc\_block=True (WDG), \\
          &                    & stage\_widen\_factors=[1.0,1.0,0.75,0.75] \\
 Neck     & Upsampling nodes (P5→P4, P4→P3) & in\_channels=[48,96,144,288], \\
-         &                    & out\_channels=88 \\
-Head     & RotatedRTMDetTIDSepBNHead & use\_lsdecd=True, \\
+         &                    & out\_channels=88 (LGE) \\
+Head     & RotatedRTMDetTIDSepBNHead & use\_lsdecd=True (FDHead), \\
          &                    & strides=[4,8], freq\_ratio=0.25 \\
 \bottomrule
 \end{tabular}
@@ -961,25 +960,25 @@ model = dict(
         deepen_factor=0.167, widen_factor=0.375,
         stage_widen_factors=[1.0, 1.0, 0.75, 0.75],
         depthwise_start_stage=4,
-        use_wdc_block=True),
+        use_wdc_block=True),  # WDG
     neck=dict(
         type='mmdet.CSPNeXtEPPAFPN',
         in_channels=[48, 96, 144, 288],
-        out_channels=88),
+        out_channels=88),  # LGE
     bbox_head=dict(
         type='RotatedRTMDetTIDSepBNHead',
         in_channels=88, feat_channels=88,
         anchor_generator=dict(strides=[4, 8]),
-        use_lsdecd=True, freq_ratio=0.25, gate_reduction=8))
+        use_lsdecd=True, freq_ratio=0.25, gate_reduction=8))  # FDHead
 \end{verbatim}
 
-Migration requires only configuration changes: enabling frequency-aware modules in the backbone, adjusting channel dimensions in the neck, and activating enhanced head settings. The baseline can be restored by disabling enhancement flags, ensuring reproducible comparisons.
+Migration requires only configuration changes: enabling \textbf{Wavelet-Difference Gate (WDG)} in the backbone via \texttt{use\_wdc\_block=True}, adjusting channel dimensions in the neck for \textbf{Log-Gabor Enhancer (LGE)}, and activating \textbf{Frequency-Driven Head (FDHead)} settings via \texttt{use\_lsdecd=True}. The baseline can be restored by disabling enhancement flags, ensuring reproducible comparisons.
 
-\subsection{Justification of Frequency-Domain Method Choices}
+\section{Appendix D: Justification of Frequency-Domain Method Choices}
 
 We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \textbf{Log-Gabor} in the neck (LGE/LGE-W) via qualitative visualizations and quantitative analyses on VisDrone images. 
 
-\subsubsection{Qualitative Visualization Results}
+\subsection{Qualitative Visualization Results}
 
 Figure~\ref{fig:freq_qualitative} shows that FFT lacks spatial localization, while wavelet and Log-Gabor preserve spatial correspondence for boundary alignment. Wavelet provides three directional components, whereas Log-Gabor offers superior directional selectivity (8 orientations) and multi-scale enhancement (3 scales), as shown in Figure~\ref{fig:loggabor_orientations}. This justifies using wavelet in backbone/head stages for efficient spatial localization, and Log-Gabor in the neck stage for multi-directional detail enhancement.
 
@@ -988,7 +987,7 @@ Figure~\ref{fig:freq_qualitative} shows that FFT lacks spatial localization, whi
     \setlength{\tabcolsep}{2pt}
     \renewcommand{\arraystretch}{0}
     \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_original_image.png} &
+        \includegraphics[width=0.21\textwidth]{../images/0000001_02999_d_0000005_original_image.png} &
         \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png} &
         \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} &
         \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_final_enhanced.png} \\[0.7ex]
@@ -1013,7 +1012,7 @@ Figure~\ref{fig:freq_qualitative} shows that FFT lacks spatial localization, whi
     \label{fig:loggabor_orientations}
 \end{figure*}
 
-\subsubsection{Quantitative Analysis Results}
+\subsection{Quantitative Analysis Results}
 
 Table~\ref{tab:freq_quantitative} shows that wavelet achieves the lowest FLOPs ($1.45\times 10^7$), 15× lower than FFT and 770× lower than Log-Gabor. This efficiency makes wavelet ideal for backbone/head stages where frequency-domain operations are applied repeatedly. Log-Gabor, despite higher computational cost, provides superior directional selectivity (8 vs. 3 orientations) and multi-scale response (3 scales), making it suitable for the neck stage where multi-directional detail enhancement outweighs computational efficiency.
 
@@ -1095,9 +1094,50 @@ Layer20 (P3$\rightarrow$P2)
 
 Overall, increasing either $K$ or $S$ consistently increases compute and parameters, with the steepest FLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small $K$ and $S$ (e.g., $S=1$ with limited orientations) to balance efficiency and detail enhancement.
 
-\section{Appendix C: Additional Results and Analysis}
+\subsection{B.3 Top-$K$ Frequency Band/Orientation Ablation}
+\label{sec:appendix_b3_topk}
 
-\subsection{C.1 Additional Quantitative Results}
+We further analyze the computational cost of varying the \textbf{number of orientations} ($K$) and \textbf{number of frequency bands / scales} ($S$) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and FLOPs when inserting a single module at each target neck layer.
+Table~\ref{tab:topk_ablation_cost} summarizes the results.
+
+\begin{table}[h]
+\centering
+\caption{Top-$K$ frequency band/orientation ablation (single-module setting). $K$ is the number of orientations and $S$ is the number of scales. Each cell reports \textbf{Params} and \textbf{FLOPs(G)}, with \textbf{+$\Delta$mAP50} shown in parentheses.}
+\label{tab:topk_ablation_cost}
+\setlength\tabcolsep{1.2pt}
+\renewcommand{\arraystretch}{0.9}
+\fontsize{6.4pt}{7.2pt}\selectfont
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}l*{9}{c}@{}}
+\toprule
+\textbf{Target Layer}
+& \multicolumn{3}{c}{\vh{$K=1$}} & \multicolumn{3}{c}{\vh{$K=2$}} & \multicolumn{3}{c}{\vh{$K=4$}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& \cellcolor{blue!5}\vheader{$S=1$} & \cellcolor{blue!5}\vheader{$S=2$} & \cellcolor{blue!5}\vheader{$S=3$}
+& \cellcolor{blue!5}\vheader{$S=1$} & \cellcolor{blue!5}\vheader{$S=2$} & \cellcolor{blue!5}\vheader{$S=3$}
+& \cellcolor{blue!5}\vheader{$S=1$} & \cellcolor{blue!5}\vheader{$S=2$} & \cellcolor{blue!5}\vheader{$S=3$} \\
+\midrule
+Layer12 (P5$\rightarrow$P4)
+& \costcellm{3,843}{0.0135}{+0.0024} & \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{7,301}{0.0246}{+0.0035}
+& \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{9,029}{0.0301}{+0.0040} & \costcellm{12,486}{0.0412}{+0.0048}
+& \costcellm{9,030}{0.0301}{+0.0040} & \costcellm{15,943}{0.0522}{+0.0056} & \costcellm{22,856}{0.0743}{+0.0069} \\
+Layer16 (P4$\rightarrow$P3)
+& \costcellm{3,203}{0.0451}{+0.0032} & \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{6,085}{0.0819}{+0.0047}
+& \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{7,525}{0.1004}{+0.0053} & \costcellm{10,406}{0.1372}{+0.0064}
+& \costcellm{7,526}{0.1004}{+0.0053} & \costcellm{13,287}{0.1741}{+0.0074} & \costcellm{19,048}{0.2478}{+0.0092} \\
+Layer20 (P3$\rightarrow$P2)
+& \costcellm{8,835}{0.1327}{+0.0054} & \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{10,565}{0.2212}{+0.0066}
+& \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{11,429}{0.2654}{+0.0071} & \costcellm{13,158}{0.3539}{+0.0082}
+& \costcellm{11,430}{0.2654}{+0.0071} & \costcellm{14,887}{0.4424}{+0.0091} & \costcellm{18,344}{0.6193}{+0.0109} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Overall, increasing either $K$ or $S$ consistently increases compute and parameters, with the steepest FLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small $K$ and $S$ (e.g., $S=1$ with limited orientations) to balance efficiency and detail enhancement.
+
+\section{Appendix E: Additional Results and Analysis}
+
+\subsection{Additional Quantitative Results}
 
 Additional quantitative evaluation results demonstrate the effectiveness of our frequency-guided approach across different datasets and model architectures. The DER-enhanced models consistently show improved performance on small object detection tasks, with particular gains observed in precision and recall metrics.
 
@@ -1117,7 +1157,7 @@ Additional quantitative evaluation results demonstrate the effectiveness of our 
         \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_2.jpg} &
         \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_3.jpg} &
         \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_4.jpg} &
-        \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_5.jpg} \\
+        \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_5.jpg} \\[0.7ex]
         \tiny \textbf{(a) Distant objects} & \tiny \textbf{(b) Incorrect segmentation} & \tiny \textbf{(c) Extremely small objects} & \tiny \textbf{(d) Tightly-clustered objects} & \tiny \textbf{(e) Occluded objects}
     \end{tabular}
 
@@ -1127,69 +1167,6 @@ Additional quantitative evaluation results demonstrate the effectiveness of our 
 
 The error analysis reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult.
 
-\section{Implementation Details}
-
-The proposed frequency-guided modules are designed with plug-and-play compatibility, enabling seamless integration into existing architectures through configuration switches without requiring source code modifications. This design philosophy ensures reproducibility and facilitates controlled ablation studies.
-
-\subsection{Insertion Points and Configuration for RTMDet}
-
-For the RTMDet-R2 architecture, our method introduces frequency-aware enhancements at three strategic insertion points: (i) \textbf{Backbone}: replacing \textbf{CSPNeXtBlock} with WDG-enhanced blocks in \textbf{CSPLayer2} at stages C4 and C5; (ii) \textbf{Neck}: injecting LGE modules at upsampling nodes (P5→P4, P4→P3) of the \textbf{CSPNeXtEPPAFPN}; and (iii) \textbf{Head}: applying FDHead with P2 high-frequency gating in the \textbf{RotatedRTMDetTIDSepBNHead}.
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-\cellcolor{blue!5}\textbf{Component} & \cellcolor{blue!5}\textbf{Insertion Point} & \cellcolor{blue!5}\textbf{Key Parameters} \\
-\midrule
-Backbone & CSPLayer2 (C4, C5) & use\_wdc\_block=True, \\
-         &                    & stage\_widen\_factors=[1.0,1.0,0.75,0.75] \\
-Neck     & Upsampling nodes (P5→P4, P4→P3) & in\_channels=[48,96,144,288], \\
-         &                    & out\_channels=88 \\
-Head     & RotatedRTMDetTIDSepBNHead & use\_lsdecd=True, \\
-         &                    & strides=[4,8], freq\_ratio=0.25 \\
-\bottomrule
-\end{tabular}
-\caption{Insertion points and key configuration parameters for RTMDet-R2.}
-\label{tab:rtmdet_insertion}
-\end{table}
-
-The baseline and improved configurations are shown below. All modifications are controlled via configuration flags, allowing direct comparisons between baseline and enhanced variants:
-
-\begin{verbatim}
-# Baseline: RTMDet-R2
-model = dict(
-    backbone=dict(
-        type='mmdet.CSPNeXt2',
-        deepen_factor=0.167, widen_factor=0.375),
-    neck=dict(
-        type='mmdet.CSPNeXtEPPAFPN',
-        in_channels=[48, 96, 192, 384],
-        out_channels=96),
-    bbox_head=dict(
-        type='RotatedRTMDetTIDSepBNHead',
-        in_channels=96, feat_channels=96))
-
-# Improved: RTMDet-R2-all-light
-model = dict(
-    backbone=dict(
-        type='mmdet.CSPNeXt2',
-        deepen_factor=0.167, widen_factor=0.375,
-        stage_widen_factors=[1.0, 1.0, 0.75, 0.75],
-        depthwise_start_stage=4,
-        use_wdc_block=True),
-    neck=dict(
-        type='mmdet.CSPNeXtEPPAFPN',
-        in_channels=[48, 96, 144, 288],
-        out_channels=88),
-    bbox_head=dict(
-        type='RotatedRTMDetTIDSepBNHead',
-        in_channels=88, feat_channels=88,
-        anchor_generator=dict(strides=[4, 8]),
-        use_lsdecd=True, freq_ratio=0.25, gate_reduction=8))
-\end{verbatim}
-
-Migration requires only configuration changes: enabling frequency-aware modules in the backbone, adjusting channel dimensions in the neck, and activating enhanced head settings. The baseline can be restored by disabling enhancement flags, ensuring reproducible comparisons.
 
 % The $\mathtt{\backslash onecolumn}$ command above can be kept in place if you
 % prefer a one-column appendix, or can be removed if you prefer a two-column
