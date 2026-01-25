@@ -844,7 +844,7 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 16 & C3k2 & 127,680 & 1.6433 & (1, 512, 80, 80) \\
 19 & C3k2 & 345,472 & 1.1100 & (1, 384, 40, 40) \\
 22 & C3k2 & 1,511,424 & 1.2124 & (1, 768, 20, 20) \\
-23 & Detect & 850,368 & 3.2460 & (1,144,80,80), (1,144,40,40), \dots \\
+23 & Detect_head & 850,368 & 3.2460 & (1,144,80,80), (1,144,40,40), (1,144,20,20) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -857,12 +857,12 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 \toprule
 \textbf{Layer} & \textbf{Type} & \textbf{Params} & \textbf{GFLOPs} & \textbf{Input Shape} \\
 \midrule
-2 & C3\_WDG & 18,336 & 0.6611 & (1, 48, 160, 160) \\
-4 & C3\_WDG & 51,680 & 0.4639 & (1, 96, 80, 80) \\
+2 & C3\_WDC & 18,336 & 0.6611 & (1, 48, 160, 160) \\
+4 & C3\_WDC & 51,680 & 0.4639 & (1, 96, 80, 80) \\
 12 & LGE & 3,843 & 0.0135 & (1, 192, 40, 40) \\
 16 & LGE & 3,203 & 0.0451 & (1, 160, 80, 80) \\
 20 & LGE-W & 8,835 & 0.1327 & (1, 96, 160, 160) \\
-22 & C3\_WDG & 18,880 & 0.7762 & (1, 192, 160, 160) \\
+22 & C3\_WDC & 18,880 & 0.7762 & (1, 192, 160, 160) \\
 26 & FDHead & 346,705 & 7.4027 & (1, 144, 160, 160), (1, 144, 80, 80) \\
 \bottomrule
 \end{tabular}
@@ -888,7 +888,7 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} show the comparison f
 16 & C3k2 & 542,720 & 6.9730 & (1, 1024, 80, 80) \\
 19 & C3k2 & 1,511,424 & 4.8497 & (1, 768, 40, 40) \\
 22 & C3k2 & 1,642,496 & 1.3173 & (1, 1024, 20, 20) \\
-23 & Detect & 1,472,704 & 6.7326 & (1,144,80,80), (1,144,40,40), \dots \\
+23 & Detect_head & 1,472,704 & 6.7326 & (1,144,80,80), (1,144,40,40), (1,144,20,20) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -902,12 +902,12 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} show the comparison f
 \toprule
 \textbf{Layer} & \textbf{Type} & \textbf{Params} & \textbf{GFLOPs} & \textbf{Input Shape} \\
 \midrule
-2 & C3\_WDG & 40,896 & 1.4561 & (1, 72, 160, 160) \\
-4 & C3\_WDG & 115,680 & 1.0307 & (1, 144, 80, 80) \\
+2 & C3\_WDC & 40,896 & 1.4561 & (1, 72, 160, 160) \\
+4 & C3\_WDC & 115,680 & 1.0307 & (1, 144, 80, 80) \\
 12 & LGE & 5,763 & 0.0203 & (1, 288, 40, 40) \\
 16 & LGE & 4,803 & 0.0676 & (1, 240, 80, 80) \\
 20 & LGE-W & 13,251 & 0.1991 & (1, 144, 160, 160) \\
-22 & C3\_WDG & 42,180 & 1.7203 & (1, 288, 160, 160) \\
+22 & C3\_WDC & 42,180 & 1.7203 & (1, 288, 160, 160) \\
 26 & FDHead & 767,690 & 15.9091 & (1, 144, 160, 160), (1, 144, 80, 80) \\
 \bottomrule
 \end{tabular}
