@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper"] 1769332239.84088 "paper.aux" "paper.bbl" "paper" 1769332825.88746 0
+["bibtex paper"] 1769344542.89256 "paper.aux" "paper.bbl" "paper" 1769345162.03022 0
   "./example_paper.bib" 1769176772 11246 2da2ad0f3008a5e54f3d6e7c76fef37c ""
   "./icml2026.bst" 1769176772 28590 88eb4aed280e585571f8eac50f39a681 ""
-  "paper.aux" 1769332824 10043 27d1903f18a0454314b4c294bed06e0c "pdflatex"
+  "paper.aux" 1769345161 10576 a596a651fac6aac5601bbb4ca3653c02 "pdflatex"
   (generated)
   "paper.bbl"
   "paper.blg"
   (rewritten before read)
-["pdflatex"] 1769332816.36953 "c:/Users/93879/Documents/An-Efficient-Frequency-Guided-Representation-Learner-for-Small-Object-Detection/icml2026/paper.tex" "paper.pdf" "paper" 1769332825.88843 0
+["pdflatex"] 1769345152.39174 "c:/Users/93879/Documents/An-Efficient-Frequency-Guided-Representation-Learner-for-Small-Object-Detection/icml2026/paper.tex" "paper.pdf" "paper" 1769345162.03117 0
   "../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png" 1769331864 1000811 b02410905d832044555dd8c3d6145a11 ""
   "../images/0000001_02999_d_0000005_loggabor_final_enhanced.png" 1769331864 894969 50f4c17e5902446f9c08e8f8bc89e64f ""
   "../images/0000001_02999_d_0000005_loggabor_orient_0.png" 1769331864 852986 ba863e5785bae8e524a55fa35c33d7b1 ""
@@ -105,10 +105,12 @@
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1247596667 36094 798f80770b3b148ceedd006d487db67c ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1247596666 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1247596667 35752 024fb6c41858982481f6968b5fc26508 ""
+  "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1247596667 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb" 1247596667 32734 69e00a6b65cedb993666e42eedb3d48f ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1247596667 32762 7fee39e011c23b3589931effd97b9702 ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1247596666 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1247596667 32569 5e5ddc8df908dea60932f3c484a54c0d ""
+  "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb" 1247596667 32587 65067f817f408bc71a7312f3d9828a9b ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1247596666 32716 08e384dc442464e7285e891af9f45947 ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1247596667 32626 5abc8bb2f28aa647d4c70f8ea38cc0d3 ""
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1247596666 32442 c975af247b6702f7ca0c299af3616b80 ""
@@ -272,13 +274,13 @@
   "C:/Users/93879/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "algorithm.sty" 1769176772 2302 ada3eaa0c1bd465a639433dfafc2fc4e ""
   "algorithmic.sty" 1769176772 7615 ce084815cf0aab483787dbc4bf2ace9c ""
-  "c:/Users/93879/Documents/An-Efficient-Frequency-Guided-Representation-Learner-for-Small-Object-Detection/icml2026/paper.tex" 1769332815 82853 26c62378dc8a9f6f2c66316f1c2c95fb ""
+  "c:/Users/93879/Documents/An-Efficient-Frequency-Guided-Representation-Learner-for-Small-Object-Detection/icml2026/paper.tex" 1769345151 86046 a5f5ae0a135849185edfba82a90e2cb4 ""
   "fancyhdr.sty" 1769176772 32579 19e60610b63819fe670dfa1cd84a4e94 ""
   "icml2026.sty" 1769176772 28111 8c96f291f57623e81d0a232c8de55616 ""
-  "paper.aux" 1769332824 10043 27d1903f18a0454314b4c294bed06e0c "pdflatex"
-  "paper.bbl" 1769332240 6867 ecf5601cb61e43a654cd62cea3a7a8b5 "bibtex paper"
-  "paper.out" 1769332817 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "paper.tex" 1769332815 82853 26c62378dc8a9f6f2c66316f1c2c95fb ""
+  "paper.aux" 1769345161 10576 a596a651fac6aac5601bbb4ca3653c02 "pdflatex"
+  "paper.bbl" 1769344543 6867 ecf5601cb61e43a654cd62cea3a7a8b5 "bibtex paper"
+  "paper.out" 1769345153 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "paper.tex" 1769345151 86046 a5f5ae0a135849185edfba82a90e2cb4 ""
   (generated)
   "paper.aux"
   "paper.log"

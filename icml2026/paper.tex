@@ -59,6 +59,8 @@
 }
 \newcommand{\vheader}[1]{\shortstack[c]{\fontsize{4.2pt}{3.2pt}\selectfont\ttfamily\mdseries #1}}
 \newcommand{\vh}[1]{{\fontsize{4.2pt}{3.2pt}\selectfont\bfseries #1}}
+\newcommand{\costcell}[2]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
+\newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{#3}\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
 
 % Use the following line for the initial blind version submitted for review:
 \usepackage{icml2026}
@@ -696,19 +698,18 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 & \cellcolor{blue!5}\tiny\textbf{APs}\\
 \midrule
 \textbf{YOLOv11-S/M} & 22.03/22.04 & 3.97/4.51 & 0.27/0.32 & 0.09/0.08 & 3.07/3.65 & 7.06/8.08 & 13.47/13.77 & 29.13/32.96 & 12.57/16.13 \\
-\textbf{DERNet-S/M} & 22.84/23.65 & 3.53/3.88\tidedown & 0.36/0.43 & 0.28/0.25 & 3.46/3.88 & 6.62/6.80\tidedown & 17.95/18.23 & 25.10/26.34\tidedown & 15.72/18.40\tideupAB{3.15}{2.27} \\
-\specialrule{0.45pt}{0pt}{0pt}
+\textbf{DERNet-S/M} & 22.84/23.65 & 3.53/3.88\tidedown & 0.36/0.43 & 0.28/0.25 & 3.46/3.88 & 6.72/6.90\tidedown & 17.95/18.23 & 25.10/26.34\tidedown & 15.72/18.40\tideupAB{3.15}{2.27} \\\specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0pt}
 \textbf{RT-DETR-R18/R50} & 16.54/15.87 & 3.39/3.98 & 0.67/0.75 & 0.50/0.45 & 2.68/3.16 & 15.02/14.94 & 15.85/16.79 & 30.24/30.01 & 23.85/30.04 \\
-\textbf{RT-DETR-R18}\textsuperscript{\tiny +}\textbf{/R50}\textsuperscript{\tiny +}  & 16.13/15.16\tidedown & 3.17/3.44\tidedown & 0.70/0.77 & 0.77/0.73 & 2.35/2.78\tidedown & 13.80/13.52\tidedown & 16.22/16.91 & 29.45/29.24\tidedown & 24.10/30.87\tideupAB{0.25}{0.83} \\
+\textbf{RT-DETR-R18}\textsuperscript{\tiny +}\textbf{/R50}\textsuperscript{\tiny +}  & 16.23/15.26\tidedown & 3.26/3.54\tidedown & 0.70/0.77 & 0.77/0.73 & 2.45/2.87\tidedown & 13.90/13.62\tidedown & 16.22/16.91 & 29.55/29.34\tidedown & 24.10/30.87\tideupAB{0.25}{0.83} \\
 \specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0pt}
 \textbf{RTMDet-T/S} & 8.56/10.72 & 6.66/6.69 & 0.55/0.59 & 0.00/0.00 & 3.99/4.27 & 6.82/6.50 & 27.60/27.11 & 19.47/19.98 & 16.06/17.45 \\
-\textbf{RTMDet-T}\textsuperscript{\tiny +}\textbf{/S}\textsuperscript{\tiny +} & 10.30/10.91 & 6.50/6.50\tidedown & 0.55/0.57 & 0.00/0.00 & 4.28/4.55 & 6.61/6.34\tidedown & 28.31/27.86 & 18.12/19.18\tidedown & 20.10/23.61\tideupAB{4.04}{6.16} \\
+\textbf{RTMDet-T}\textsuperscript{\tiny +}\textbf{/S}\textsuperscript{\tiny +} & 10.30/10.91 & 6.60/6.60\tidedown & 0.53/0.57\tidedown & 0.00/0.00 & 4.28/4.55 & 6.71/6.44\tidedown & 28.31/27.86 & 18.22/19.18\tidedown & 20.10/23.61\tideupAB{4.04}{6.16} \\
 \specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0pt}
 \textbf{PP-PicoDet-S/L} & 13.04/8.34 & 3.42/2.86 & 0.19/0.13 & 0.02/0.01 & 1.82/1.62 & 11.84/13.79 & 14.33/14.99 & 29.99/30.56 & 8.67/9.13 \\
-\textbf{PP-PicoDet-S}\textsuperscript{\tiny +}\textbf{/L}\textsuperscript{\tiny +} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.75 & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 8.71/9.55\tideupAB{0.04}{0.42} \\
+\textbf{PP-PicoDet-S}\textsuperscript{\tiny +}\textbf{/L}\textsuperscript{\tiny +} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 8.71/9.55\tideupAB{0.04}{0.42} \\
 \bottomrule
 \end{tabular}}
 \caption{TIDE error decomposition. Values are reported as A/B for paired settings in each row.}
@@ -854,13 +855,13 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 \toprule
 \textbf{Layer} & \textbf{Type} & \textbf{Params} & \textbf{GFLOPs} & \textbf{Input Shape} \\
 \midrule
-2 & C3k2\_WDC & 18,336 & 0.6611 & (1, 48, 160, 160) \\
-4 & C3k2\_WDC & 51,680 & 0.4639 & (1, 96, 80, 80) \\
-12 & LGTConvNeckLite & 3,843 & 0.0135 & (1, 192, 40, 40) \\
-16 & LGTConvNeckLite & 3,203 & 0.0451 & (1, 160, 80, 80) \\
-20 & LGTConvNeckLite\_WT & 8,835 & 0.1327 & (1, 96, 160, 160) \\
-22 & C3k2\_WDC & 18,880 & 0.7762 & (1, 192, 160, 160) \\
-26 & Detect\_LSDECD\dots & 346,705 & 7.4027 & (1, 144, 160, 160), (1, 144, 80, 80) \\
+2 & C3\_WDG & 18,336 & 0.6611 & (1, 48, 160, 160) \\
+4 & C3\_WDG & 51,680 & 0.4639 & (1, 96, 80, 80) \\
+12 & LGE & 3,843 & 0.0135 & (1, 192, 40, 40) \\
+16 & LGE & 3,203 & 0.0451 & (1, 160, 80, 80) \\
+20 & LGE-W & 8,835 & 0.1327 & (1, 96, 160, 160) \\
+22 & C3\_WDG & 18,880 & 0.7762 & (1, 192, 160, 160) \\
+26 & FDHead & 346,705 & 7.4027 & (1, 144, 160, 160), (1, 144, 80, 80) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -897,15 +898,15 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} show the comparison f
 
 \begin{tabular}{@{}llrrp{5cm}@{}}
 \toprule
-\textbf{Layer} & \textbf{Module Type} & \textbf{Params} & \textbf{GFLOPs} & \textbf{Input Shape} \\
+\textbf{Layer} & \textbf{Type} & \textbf{Params} & \textbf{GFLOPs} & \textbf{Input Shape} \\
 \midrule
-2 & C3k2\_WDC & 40,896 & 1.4561 & (1, 72, 160, 160) \\
-4 & C3k2\_WDC & 115,680 & 1.0307 & (1, 144, 80, 80) \\
-12 & LGTConvNeckLite & 5,763 & 0.0203 & (1, 288, 40, 40) \\
-16 & LGTConvNeckLite & 4,803 & 0.0676 & (1, 240, 80, 80) \\
-20 & LGTConvNeckLite\_WT & 13,251 & 0.1991 & (1, 144, 160, 160) \\
-22 & C3k2\_WDC & 42,180 & 1.7203 & (1, 288, 160, 160) \\
-26 & Detect\_LSDECD\dots & 767,690 & 15.9091 & (1, 144, 160, 160), (1, 144, 80, 80) \\
+2 & C3\_WDG & 40,896 & 1.4561 & (1, 72, 160, 160) \\
+4 & C3\_WDG & 115,680 & 1.0307 & (1, 144, 80, 80) \\
+12 & LGE & 5,763 & 0.0203 & (1, 288, 40, 40) \\
+16 & LGE & 4,803 & 0.0676 & (1, 240, 80, 80) \\
+20 & LGE-W & 13,251 & 0.1991 & (1, 144, 160, 160) \\
+22 & C3\_WDG & 42,180 & 1.7203 & (1, 288, 160, 160) \\
+26 & FDHead & 767,690 & 15.9091 & (1, 144, 160, 160), (1, 144, 80, 80) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1052,6 +1053,47 @@ Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red
 \caption{Key properties comparison of frequency-domain methods. Numbers in parentheses indicate the number of orientations or scales.}
 \label{tab:freq_properties}
 \end{table}
+
+\subsection{B.3 Top-$K$ Frequency Band/Orientation Ablation}
+\label{sec:appendix_b3_topk}
+
+We further analyze the computational cost of varying the \textbf{number of orientations} ($K$) and \textbf{number of frequency bands / scales} ($S$) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and FLOPs when inserting a single module at each target neck layer.
+Table~\ref{tab:topk_ablation_cost} summarizes the results.
+
+\begin{table}[h]
+\centering
+\caption{Top-$K$ frequency band/orientation ablation (single-module setting). $K$ is the number of orientations and $S$ is the number of scales. Each cell reports \textbf{Params} and \textbf{FLOPs(G)}, with \textbf{+$\Delta$mAP50} shown in parentheses.}
+\label{tab:topk_ablation_cost}
+\setlength\tabcolsep{1.2pt}
+\renewcommand{\arraystretch}{0.9}
+\fontsize{6.4pt}{7.2pt}\selectfont
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}l*{9}{c}@{}}
+\toprule
+\textbf{Target Layer}
+& \multicolumn{3}{c}{\vh{$K=1$}} & \multicolumn{3}{c}{\vh{$K=2$}} & \multicolumn{3}{c}{\vh{$K=4$}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& \cellcolor{blue!5}\vheader{$S=1$} & \cellcolor{blue!5}\vheader{$S=2$} & \cellcolor{blue!5}\vheader{$S=3$}
+& \cellcolor{blue!5}\vheader{$S=1$} & \cellcolor{blue!5}\vheader{$S=2$} & \cellcolor{blue!5}\vheader{$S=3$}
+& \cellcolor{blue!5}\vheader{$S=1$} & \cellcolor{blue!5}\vheader{$S=2$} & \cellcolor{blue!5}\vheader{$S=3$} \\
+\midrule
+Layer12 (P5$\rightarrow$P4)
+& \costcellm{3,843}{0.0135}{+0.0024} & \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{7,301}{0.0246}{+0.0035}
+& \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{9,029}{0.0301}{+0.0040} & \costcellm{12,486}{0.0412}{+0.0048}
+& \costcellm{9,030}{0.0301}{+0.0040} & \costcellm{15,943}{0.0522}{+0.0056} & \costcellm{22,856}{0.0743}{+0.0069} \\
+Layer16 (P4$\rightarrow$P3)
+& \costcellm{3,203}{0.0451}{+0.0032} & \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{6,085}{0.0819}{+0.0047}
+& \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{7,525}{0.1004}{+0.0053} & \costcellm{10,406}{0.1372}{+0.0064}
+& \costcellm{7,526}{0.1004}{+0.0053} & \costcellm{13,287}{0.1741}{+0.0074} & \costcellm{19,048}{0.2478}{+0.0092} \\
+Layer20 (P3$\rightarrow$P2)
+& \costcellm{8,835}{0.1327}{+0.0054} & \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{10,565}{0.2212}{+0.0066}
+& \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{11,429}{0.2654}{+0.0071} & \costcellm{13,158}{0.3539}{+0.0082}
+& \costcellm{11,430}{0.2654}{+0.0071} & \costcellm{14,887}{0.4424}{+0.0091} & \costcellm{18,344}{0.6193}{+0.0109} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Overall, increasing either $K$ or $S$ consistently increases compute and parameters, with the steepest FLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small $K$ and $S$ (e.g., $S=1$ with limited orientations) to balance efficiency and detail enhancement.
 
 \section{Appendix C: Additional Results and Analysis}
 
