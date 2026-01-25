@@ -732,8 +732,12 @@ We analyze high-frequency preservation across network layers on VisDrone val (Le
 
 Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to Head P3/P2). The metric reflects the model's capacity to preserve fine-grained details essential for small object detection. Our improved models maintain approximately \textbf{0.05} higher high-frequency energy ratio at Backbone-P5 compared to baselines, and sustain ratios between \textbf{0.85-1.0} in Neck and Head layers, demonstrating superior high-frequency preservation and validating the effectiveness of our frequency-guided modules.
 
+
 \section{Conclusion}
 
+In this paper, we addressed the fundamental bottleneck of feature scarcity in small object detection by proposing a paradigm shift from spatial-domain downsampling to \textbf{spectral-domain decomposition}. We introduced the \textbf{Frequency-Guided Feature Analysis framework} and the \textbf{Decompose--Enhance--Reconstruct (DER)} operator, which systematically decouples feature modeling from resolution reduction. By instantiating this operator via three plug-and-play modules (WDG, LGE, FDHead), we successfully injected frequency-aware modulation into the backbone, neck, and head of modern detectors.
+
+Our extensive empirical evaluation yields two critical findings. First, spectral decomposition offers a significantly more parameter-efficient path for representation learning: our proposed \textbf{DERNet} series outperforms state-of-the-art YOLOv11 models while requiring \textbf{only 1/6 of the parameters}. Second, the framework exhibits strong universality, delivering consistent gains across diverse architectures, including CNN-based (YOLO, PP-PicoDet) and Transformer-based (RT-DETR, RTMDet) models. Furthermore, rigorous spectral diagnostics and TIDE error analysis explicitly validate that our method functions by recovering high-frequency cues and mitigating localization errors, rather than merely fitting dataset biases. We believe this work establishes a robust baseline for frequency-guided computer vision, offering a scalable solution for deploying high-performance detection on resource-constrained edge devices.
 %----------------------这个地方是热力图
 \begin{figure*}[t]
 \centering
