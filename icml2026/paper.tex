@@ -185,7 +185,7 @@ Small object detection remains a significant challenge due to the limited spatia
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{frequency.pdf}
-\caption{Motivation of frequency-domain bias in small-object detection.}
+\caption{Motivation of frequency-domain bias in small-object detection. The figure shows high-frequency energy ratios for objects of different scales, where high-frequency components are defined as frequency components with radial distance from the frequency domain center exceeding 40\% of the maximum radial distance (computed via 2D FFT).}
 \label{fig:frequency}
 \end{figure}
 
@@ -247,7 +247,7 @@ While these spectral methods demonstrate that frequency-domain techniques can be
 \label{fig:framework}
 \end{figure}
 
-Small object detection is inherently challenging due to the scarcity of spatial information, as small objects occupy few pixels and are dominated by high-frequency cues such as edges and fine textures. However, modern detectors suffer from three key issues: (i) backbone downsampling implicitly acts as a low-pass filter, (ii) multi-scale fusion in the neck smooths boundaries, and (iii) the head’s regression gradients are weakened when boundary information is diluted. 
+Small object detection is inherently challenging due to the scarcity of spatial information, as small objects occupy few pixels and are dominated by high-frequency cues such as edges and fine textures. Figure~\ref{fig:framework} illustrates our overall framework, which applies the DER operator at three key locations: the backbone, neck, and head. However, modern detectors suffer from three key issues: (i) backbone downsampling implicitly acts as a low-pass filter, (ii) multi-scale fusion in the neck smooths boundaries, and (iii) the head’s regression gradients are weakened when boundary information is diluted. 
 
 To address these challenges, we propose a frequency-domain solution based on the principle of \emph{decomposing features into low and high-frequency components, selectively enhancing them, and reconstructing or injecting the enhanced signals back into the feature stream}. This solution can be captured by the \textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) operator}.
 
@@ -291,7 +291,7 @@ Where $\mathcal{W}$, $\mathcal{E}$, and $\mathcal{H}_{\mathrm{FD}}$ represent th
 \label{fig:wdg}
 \end{figure*}
 
-We introduce Wavelet-Difference Gate (WDG), a lightweight plug-and-play bottleneck that injects frequency-aware modulation into convolutional backbones. Given an input feature map $\mathbf{x} \in \mathbb{R}^{C\times H\times W}$, WDG first applies a $1\times 1$ projection to hidden channels $C'=\lfloor eC\rfloor$ (with expansion ratio $e$) and then performs a 2D Haar discrete wavelet transform (DWT) to separate low- and high-frequency components. For simplicity, we describe the transform for even $H,W$; in practice we align sizes by cropping/padding and restore the original resolution after reconstruction.
+We introduce Wavelet-Difference Gate (WDG), a lightweight plug-and-play bottleneck that injects frequency-aware modulation into convolutional backbones. Figure~\ref{fig:wdg} shows the architecture of WDG, which decomposes features into frequency subbands, refines the low-frequency component, and uses high-frequency information to gate the enhanced features. Given an input feature map $\mathbf{x} \in \mathbb{R}^{C\times H\times W}$, WDG first applies a $1\times 1$ projection to hidden channels $C'=\lfloor eC\rfloor$ (with expansion ratio $e=0.5$ in our implementation) and then performs a 2D Haar discrete wavelet transform (DWT) to separate low- and high-frequency components. For simplicity, we describe the transform for even $H,W$; in practice we align sizes by cropping/padding and restore the original resolution after reconstruction.
 
 \noindent\textbf{Projection and wavelet decomposition.}
 We first project $\mathbf{x}$ to a hidden space and decompose it into Haar subbands:
@@ -356,7 +356,7 @@ Preserving the original high-frequency subbands avoids over-smoothing and helps 
 \label{fig:lge}
 \end{figure}
  
-We next improve the neck by introducing Log-Gabor Enhancer (LGE), a plug-and-play high-frequency refinement module applied to intermediate feature maps before multi-scale fusion. LGE is instantiated per feature level and is agnostic to the specific fusion topology (e.g., FPN/PAN/decoder-style aggregation).
+We next improve the neck by introducing Log-Gabor Enhancer (LGE), a plug-and-play high-frequency refinement module applied to intermediate feature maps before multi-scale fusion. Figure~\ref{fig:lge} illustrates the architecture of LGE and its wavelet variant LGE-W, which apply Log-Gabor filters or wavelet transforms to enhance high-frequency details. LGE is instantiated per feature level and is agnostic to the specific fusion topology (e.g., FPN/PAN/decoder-style aggregation).
  
 \noindent\textbf{Log-Gabor filter bank (LGF).}
 Given a feature map $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, LGF applies a fixed Log-Gabor filter bank using depthwise convolutions. Let $K$ and $S$ denote the number of orientations and scales. For each channel $c$, orientation $k$, and scale $s$, we compute
@@ -365,15 +365,15 @@ Given a feature map $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, LGF applies a
 \mathbf{h}^{(c)}_{s,k} = \mathbf{x}^{(c)} * \mathbf{g}_{s,k},
 \end{equation}
  where $\mathbf{g}_{s,k}$ is a non-learnable Log-Gabor kernel and $*$ is convolution. In our implementation, $\mathbf{g}_{s,k}$ is instantiated in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term:
-\begin{equation}
-\label{eq:lgn_loggabor}
-\begin{gathered}
-(u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
-r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
-\mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{\log^{2}(r/\rho_s)}{2\,\log^{2}2}\right)\cos\theta.
-\end{gathered}
-\end{equation}
- where $\phi_k = k\pi/K$ and $\rho_s$ is a fixed scale parameter. This produces a set of directional subband responses that explicitly emphasize edges and fine textures while introducing no additional learnable filter parameters.
+ \begin{equation}
+ \label{eq:lgn_loggabor}
+ \begin{gathered}
+ (u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
+ r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
+ \mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{[\log(r/\rho_s)]^{2}}{2\,[\log(\sigma/\rho_s)]^{2}}\right)\cos\theta.
+ \end{gathered}
+ \end{equation}
+ where $\phi_k = k\pi/K$ is the orientation angle, $\rho_s$ is a fixed scale parameter, and $\sigma = 2\rho_s$ is the bandwidth parameter (yielding $\log(\sigma/\rho_s) = \log 2$). In our implementation, we use $K=2$ or $K=4$ orientations (depending on the module), $S=1$ scale, and $\rho_s = 0.5 + s \cdot 0.3$ (yielding $\rho_0 = 0.5$ when $S=1$). The constant $2\,[\log(\sigma/\rho_s)]^{2} = 2(\log 2)^{2} \approx 0.961$ controls the bandwidth of the frequency response. This produces a set of directional subband responses that explicitly emphasize edges and fine textures while introducing no additional learnable filter parameters.
  
  \noindent\textbf{Learnable aggregation and residual enhancement (LGE).}
 LGE aggregates the subbands with learnable orientation/scale importance. Let $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R}^{K}$ be learnable logits; we obtain normalized weights by softmax and compute the high-frequency summary
@@ -392,9 +392,9 @@ Here $\mathbf{x}_{\mathrm{skip}}$ is either the identity mapping (when channels 
  LGE-W follows Eq.~\eqref{eq:lgn_lgf}--\eqref{eq:lgn_out} but replaces $f_{\mathrm{mix}}$ with a wavelet-transform convolution (WTConv) when $C$ is preserved. Using a fixed wavelet (Haar/\texttt{db1}), WTConv performs subband mixing in the wavelet domain and adds a lightweight depthwise branch:
  \begin{equation}
  \label{eq:lgew_wtconv}
- \mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\mathcal{S}\,\mathcal{D}_{4}\bigl(\mathrm{DWT}(\mathbf{z})\bigr)\right),
+ \mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
  \end{equation}
- where $\mathcal{D}_0$ is a depthwise convolution in the spatial domain and $\mathcal{D}_{4}$ denotes grouped depthwise convolutions applied over the four wavelet subbands.
+ where $\mathcal{D}_0$ is a depthwise convolution in the spatial domain (kernel size $5\times 5$), $\mathcal{D}_{4,i}$ denotes grouped depthwise convolutions applied over the four wavelet subbands at level $i$, $L$ is the number of wavelet decomposition levels, $\mathcal{S}_0$ is a learnable scale parameter for the base path (initialized to $1.0$), and $\mathcal{S}_i$ are learnable scale parameters for each wavelet level (initialized to $0.1$). The base path $\mathcal{S}_0\,\mathcal{D}_0(\mathbf{z})$ provides a direct spatial-domain branch, while the wavelet path applies frequency-domain processing with adaptive scaling.
  
  \subsection{Frequency-Driven Head (FDHead)}
  
@@ -405,15 +405,15 @@ Here $\mathbf{x}_{\mathrm{skip}}$ is either the identity mapping (when channels 
 \label{fig:fdhead}
 \end{figure*}
  
- We finally introduce Frequency-Driven Head (FDHead), a frequency-aware detection head that improves small-object localization by injecting a boundary-sensitive prior into dense regression while preserving the standard anchor-free interface. FDHead is instantiated over multi-scale feature maps $\{\mathbf{x}_i\}_{i=1}^{N}$ (e.g., $P2$--$P5$) and shares most head parameters across levels to reduce capacity fragmentation.
+ We finally introduce Frequency-Driven Head (FDHead), a frequency-aware detection head that improves small-object localization by injecting a boundary-sensitive prior into dense regression while preserving the standard anchor-free interface. Figure~\ref{fig:fdhead} shows the architecture of FDHead, which uses DEConv for boundary-aware feature refinement and applies a high-frequency gate on the finest scale to enhance small object detection. FDHead is instantiated over multi-scale feature maps $\{\mathbf{x}_i\}_{i=1}^{N}$ (e.g., $P2$--$P5$) and shares most head parameters across levels to reduce capacity fragmentation.
  
  \noindent\textbf{Shared prediction tower.}
  For each level $i$, FDHead first aligns channels to a hidden width $C_h$ (Conv+GroupNorm) and then applies a shared refinement stack (DEConv + depthwise--pointwise mixing). The DEConv block aggregates multiple directional-difference operators (center/adjacent/horizontal/vertical) and a standard kernel; at inference it can be written as a single convolution with merged weights:
  \begin{equation}
  \label{eq:fdhead_deconv}
- \mathrm{DEConv}(\mathbf{u}) = \varphi\Bigl(\bigl(\sum_{m} \mathbf{K}_{m}\bigr) * \mathbf{u} + \sum_{m}\mathbf{b}_{m}\Bigr),
+ \mathrm{DEConv}(\mathbf{u}) = \varphi\Bigl(\bigl(\sum_{m=1}^{5} \mathbf{K}_{m}\bigr) * \mathbf{u} + \sum_{m=1}^{5}\mathbf{b}_{m}\Bigr),
  \end{equation}
- where $m$ indexes the directional branches and $\varphi(\cdot)$ denotes normalization and activation. This biases the shared tower toward contour-aware features that are beneficial for boundary-aligned regression.
+ where $\varphi(\cdot)$ denotes normalization and activation. The five kernels $\mathbf{K}_{m}\in\mathbb{R}^{C\times C\times 3\times 3}$ capture different directional patterns: $\mathbf{K}_1$ (center-difference) emphasizes the difference between the center pixel and its surrounding context; $\mathbf{K}_2$ (horizontal-difference) detects horizontal edges; $\mathbf{K}_3$ (vertical-difference) detects vertical edges; $\mathbf{K}_4$ (adaptive-difference) captures rotation-invariant directional patterns through symmetric differences; and $\mathbf{K}_5$ (standard convolution) provides general feature extraction. At inference, all five kernels are merged into a single convolution, enabling efficient computation while preserving directional sensitivity. This biases the shared tower toward contour-aware features that are beneficial for boundary-aligned regression.
  \begin{equation}
  \label{eq:fdhead_shared}
  \mathbf{f}_i = \mathcal{T}(\mathbf{x}_i),\qquad \mathcal{T}=\mathcal{T}_{\mathrm{share}}\circ \mathcal{T}_{1\times 1}.
@@ -773,6 +773,8 @@ Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to 
 
 
 %---------------------
+\clearpage
+\onecolumn
 \bibliography{example_paper}
 \bibliographystyle{icml2026}
 
