@@ -61,7 +61,7 @@
 \newcommand{\vheader}[1]{\shortstack[c]{\fontsize{4.2pt}{3.2pt}\selectfont\ttfamily\mdseries #1}}
 \newcommand{\vh}[1]{{\fontsize{4.2pt}{3.2pt}\selectfont\bfseries #1}}
 \newcommand{\costcell}[2]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
-\newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}#3\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
+\newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{#3}\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
 
 % Use the following line for the initial blind version submitted for review:
 \usepackage{icml2026}
@@ -216,7 +216,7 @@ Our contributions are summarized as follows:
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{comparison.png}
+\includegraphics[width=\columnwidth]{comparison_new.png}
 \caption{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.}
 \label{fig:comparison}
 \end{figure}
@@ -484,7 +484,8 @@ The experimental configuration of hardware and software, for training and testin
 \end{table}
 %这个表格需要调整大小/格式
 For YOLO-style architectures, models are trained for 300 epochs with an input resolution of $640 \times 640$ and batch size 16, using SGD optimization. Unless otherwise specified, Mosaic augmentation is enabled throughout training; we use 4 dataloader workers and disable AMP.
-%其他的架构还没写
+
+For RTMDet models, training is conducted for 200 epochs with an input resolution of $1024 \times 1024$ and batch size 8, using AdamW optimization with weight decay 0.116. We employ a linear warmup followed by cosine annealing learning rate schedule. Data augmentation includes random flipping (horizontal, vertical, and diagonal with probability 0.75) and random rotation (angle range 180° with probability 0.5); we use 8 dataloader workers.
 
 
 %%---------------------
@@ -716,7 +717,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
     \specialrule{0.45pt}{0pt}{0pt}
     \specialrule{0.15pt}{0.20ex}{0.4ex}
     {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S/L}} & 13.04/8.34 & 3.42/2.86 & 0.19/0.13 & 0.02/0.01 & 1.82/1.62 & 11.84/13.79 & 14.33/14.99 & 29.99/30.56 & 8.67/9.13 \\
-    {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/L}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.01/0.01\tidedown & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 8.81/9.65\tideupAB{0.14}{0.52} \\
+    {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/L}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 8.71/9.55\tideupAB{0.04}{0.42} \\
 \bottomrule
 \end{tabular}}
 \vspace{-1mm}
@@ -732,7 +733,7 @@ Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio.png}
+  \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
   \caption{High-Frequency Ratio Analysis on VisDrone val(Left) and TinyPerson val(Right).}
   \label{fig:frequency_ratio}
 \end{figure}
@@ -810,6 +811,9 @@ We evaluate the training stability and reproducibility of DER-enhanced models by
 
 \begin{table}[h]
 \centering
+\caption{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone validation set. Results are reported as mean${\pm}$std over three runs.}
+\label{tab:stability}
+\vspace{0.1cm}
 \resizebox{0.95\columnwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
@@ -821,9 +825,6 @@ We evaluate the training stability and reproducibility of DER-enhanced models by
 \textbf{DERNet-M} & $0.548{\pm}0.014$ & $0.426{\pm}0.008$ & $0.466{\pm}0.012$ & $0.375{\pm}0.006$ & $0.444{\pm}0.008$ & $0.359{\pm}0.005$ & $17.99{\pm}1.6$ \\
 \bottomrule
 \end{tabular}}
-\caption{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone validation set. Results are reported as mean${\pm}$std over three runs.}
-\label{tab:stability}
-\vspace{-1mm}
 \end{table}
 
 The low standard deviations across all metrics validate the reliability of our experimental results and demonstrate the robustness of our frequency-guided approach for small object detection.
@@ -839,6 +840,9 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 
 \begin{table}[h!]
 \centering
+\caption{Cost breakdown for key modules in YOLOv11-S (Baseline).}
+\label{tab:costSBaseline}
+\vspace{0.1cm}
 \resizebox{0.75\columnwidth}{!}{%
 \fontsize{9pt}{10pt}\selectfont
 \begin{tabular}{@{}llrrp{6cm}@{}}
@@ -856,13 +860,13 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 23 & Detect\_head & 850,368 & 3.2460 & (1,144,80,80), (1,144,40,40), (1,144,20,20) \\
 \bottomrule
 \end{tabular}}
-\caption{Cost breakdown for key modules in YOLOv11-S (Baseline).}
-\label{tab:costSBaseline}
-\vspace{-1mm}
 \end{table}
 
 \begin{table}[h!]
 \centering
+\caption{Cost breakdown for substituted/inserted modules in DERNet-S.}
+\label{tab:costSImproved}
+\vspace{0.1cm}
 \resizebox{0.75\columnwidth}{!}{%
 \fontsize{9pt}{10pt}\selectfont
 \begin{tabular}{@{}llrrp{6cm}@{}}
@@ -878,9 +882,6 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 26 & FDHead & 346,705 & 7.4027 & (1, 144, 160, 160), (1, 144, 80, 80) \\
 \bottomrule
 \end{tabular}}
-\caption{Cost breakdown for substituted/inserted modules in DERNet-S.}
-\label{tab:costSImproved}
-\vspace{-1mm}
 \end{table}
 
 \subsection{Medium-Scale Models (M-Series)}
@@ -889,6 +890,9 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wis
 
 \begin{table}[h!]
 \centering
+\caption{Cost breakdown for key modules in YOLOv11-M (Baseline).}
+\label{tab:costMBaseline}
+\vspace{0.1cm}
 \resizebox{0.75\columnwidth}{!}{%
 \fontsize{9pt}{10pt}\selectfont
 \begin{tabular}{@{}llrrp{6cm}@{}}
@@ -906,13 +910,13 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wis
 23 & Detect\_head & 1,472,704 & 6.7326 & (1,144,80,80), (1,144,40,40), (1,144,20,20) \\
 \bottomrule
 \end{tabular}}
-\caption{Cost breakdown for key modules in YOLOv11-M (Baseline).}
-\label{tab:costMBaseline}
-\vspace{-1mm}
 \end{table}
 
 \begin{table}[h!]
 \centering
+\caption{Cost breakdown for substituted/inserted modules in DERNet-M.}
+\label{tab:costMImproved}
+\vspace{0.1cm}
 \resizebox{0.75\columnwidth}{!}{%
 \fontsize{9pt}{10pt}\selectfont
 \begin{tabular}{@{}llrrp{6cm}@{}}
@@ -928,9 +932,6 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wis
 26 & FDHead & 767,690 & 15.9091 & (1, 144, 160, 160), (1, 144, 80, 80) \\
 \bottomrule
 \end{tabular}}
-\caption{Cost breakdown for substituted/inserted modules in DERNet-M.}
-\label{tab:costMImproved}
-\vspace{-1mm}
 \end{table}
 
 \section{Appendix C: Implementation Details}
@@ -942,6 +943,9 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet),
 
 \begin{table}[h]
 \centering
+\caption{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families.}
+\label{tab:unified_insertion_points}
+\vspace{0.1cm}
 \fontsize{8pt}{9pt}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
@@ -955,9 +959,6 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet),
 \textbf{RT-DETR-R18/R50} & WDG blocks @ CNN backbone & LGE filtering @ encoder input proj & HF gating @ decoder query selection \\
 \bottomrule
 \end{tabular}
-\caption{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families.}
-\label{tab:unified_insertion_points}
-\vspace{-1mm}
 \end{table}
 
 \textbf{YOLOv11/DERNet-S/M}, \textbf{RTMDet-T/S}, and \textbf{PP-PicoDet-S/L} follow a consistent three-point integration pattern: WDG-style wavelet blocks are attached to high-resolution backbone stages to preserve small-object boundaries, LGE-style Log-Gabor modules are inserted in the neck to reweight directional high-frequency responses, and FDHead-style heads gate regression features using high-frequency cues from P2-level maps.
@@ -1009,6 +1010,9 @@ Table~\ref{tab:freq_quantitative} shows that wavelet achieves the lowest FLOPs (
 
 \begin{table}[h]
 \centering
+\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone images (1080×1920). FLOPs are estimated; time is measured on CPU (warmup + 5 runs per image).}
+\label{tab:freq_quantitative}
+\vspace{0.1cm}
 \small
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -1019,15 +1023,15 @@ Wavelet & $1.45 \times 10^7$ & $13.9 \pm 3.4$ \\
 Log-Gabor & $1.12 \times 10^{10}$ & $21760 \pm 2090$ \\
 \bottomrule
 \end{tabular}
-\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone images (1080×1920). FLOPs are estimated; time is measured on CPU (warmup + 5 runs per image).}
-\label{tab:freq_quantitative}
-\vspace{-1mm}
 \end{table}
 
 Table~\ref{tab:freq_properties} summarizes the key properties of each method, justifying our design choices: \textbf{Wavelet} for backbone (WDG) and head (FDHead) due to spatial localization and computational efficiency; \textbf{Log-Gabor} for neck (LGE/LGE-W) due to superior directional selectivity (8 vs. 3 orientations) and multi-scale response (3 scales), where detail enhancement is prioritized over minimal computational cost.
 
 \begin{table}[h]
 \centering
+\caption{Key properties comparison of frequency-domain methods. Numbers in parentheses indicate the number of orientations or scales.}
+\label{tab:freq_properties}
+\vspace{0.1cm}
 \small
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -1040,9 +1044,6 @@ Computational Efficiency & \textcolor{orange}{Moderate} & \textcolor{green}{High
 Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red}{No} \\
 \bottomrule
 \end{tabular}
-\caption{Key properties comparison of frequency-domain methods. Numbers in parentheses indicate the number of orientations or scales.}
-\label{tab:freq_properties}
-\vspace{-1mm}
 \end{table}
 
 \section{Appendix E: Top-K Frequency Band/Orientation Ablation}
@@ -1053,6 +1054,9 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 
 \begin{table}[h]
 \centering
+\caption{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and FLOPs(G), with +$\Delta$mAP50 shown in parentheses.}
+\label{tab:topk_ablation_cost}
+\vspace{0.1cm}
 \setlength\tabcolsep{0.1pt}
 \renewcommand{\arraystretch}{1.1}
 \fontsize{5pt}{6pt}\selectfont
@@ -1067,26 +1071,23 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=3}}} \\
 \midrule
 \raisebox{0.8ex}{\textbf{Layer12 (P5$\rightarrow$P4)}}
-& \costcellm{3,843}{0.0135}{\textcolor{red}{+0.003}} & \costcellm{5,572}{0.0191}{\textcolor{red}{+0.004}} & \costcellm{7,301}{0.0246}{\textcolor{red}{+0.004}}
-& \costcellm{5,572}{0.0191}{\textcolor{green}{+0.004}} & \costcellm{9,029}{0.0301}{\textcolor{red}{+0.005}} & \costcellm{12,486}{0.0412}{\textcolor{red}{+0.006}}
-& \costcellm{9,030}{0.0301}{\textcolor{red}{+0.005}} & \costcellm{15,943}{0.0522}{\textcolor{red}{+0.006}} & \costcellm{22,856}{0.0743}{\textcolor{red}{+0.006}} \\
+& \costcellm{3,843}{0.0135}{+0.0024} & \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{7,301}{0.0246}{+0.0035}
+& \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{9,029}{0.0301}{+0.0040} & \costcellm{12,486}{0.0412}{+0.0048}
+& \costcellm{9,030}{0.0301}{+0.0040} & \costcellm{15,943}{0.0522}{+0.0056} & \costcellm{22,856}{0.0743}{+0.0069} \\
 \specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0.6ex}
 \raisebox{0.8ex}{\textbf{Layer16 (P4$\rightarrow$P3)}}
-& \costcellm{3,203}{0.0451}{\textcolor{red}{+0.003}} & \costcellm{4,644}{0.0635}{\textcolor{red}{+0.004}} & \costcellm{6,085}{0.0819}{\textcolor{red}{+0.004}}
-& \costcellm{4,644}{0.0635}{\textcolor{green}{+0.005}} & \costcellm{7,525}{0.1004}{\textcolor{red}{+0.006}} & \costcellm{10,406}{0.1372}{\textcolor{red}{+0.007}}
-& \costcellm{7,526}{0.1004}{\textcolor{red}{+0.006}} & \costcellm{13,287}{0.1741}{\textcolor{red}{+0.007}} & \costcellm{19,048}{0.2478}{\textcolor{red}{+0.008}} \\
+& \costcellm{3,203}{0.0451}{+0.0032} & \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{6,085}{0.0819}{+0.0047}
+& \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{7,525}{0.1004}{+0.0053} & \costcellm{10,406}{0.1372}{+0.0064}
+& \costcellm{7,526}{0.1004}{+0.0053} & \costcellm{13,287}{0.1741}{+0.0074} & \costcellm{19,048}{0.2478}{+0.0092} \\
 \specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0.6ex}
 \raisebox{0.8ex}{\textbf{Layer20 (P3$\rightarrow$P2)}}
-& \costcellm{8,835}{0.1327}{\textcolor{red}{+0.005}} & \costcellm{9,700}{0.1770}{\textcolor{red}{+0.006}} & \costcellm{10,565}{0.2212}{\textcolor{red}{+0.006}}
-& \costcellm{9,700}{0.1770}{\textcolor{green}{+0.007}} & \costcellm{11,429}{0.2654}{\textcolor{red}{+0.008}} & \costcellm{13,158}{0.3539}{\textcolor{red}{+0.008}}
-& \costcellm{11,430}{0.2654}{\textcolor{red}{+0.008}} & \costcellm{14,887}{0.4424}{\textcolor{red}{+0.009}} & \costcellm{18,344}{0.6193}{\textcolor{red}{+0.010}} \\
+& \costcellm{8,835}{0.1327}{+0.0054} & \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{10,565}{0.2212}{+0.0066}
+& \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{11,429}{0.2654}{+0.0071} & \costcellm{13,158}{0.3539}{+0.0082}
+& \costcellm{11,430}{0.2654}{+0.0071} & \costcellm{14,887}{0.4424}{+0.0091} & \costcellm{18,344}{0.6193}{+0.0109} \\
 \bottomrule
 \end{tabular}}
-\caption{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and FLOPs(G), with +$\Delta$mAP50 shown in parentheses.}
-\label{tab:topk_ablation_cost}
-\vspace{-1mm}
 \end{table}
 
 Overall, increasing either K or S consistently increases compute and parameters, with the steepest FLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small K and S (e.g., S=1 with limited orientations) to balance efficiency and detail enhancement.
