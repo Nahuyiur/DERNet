@@ -61,7 +61,7 @@
 \newcommand{\vheader}[1]{\shortstack[c]{\fontsize{4.2pt}{3.2pt}\selectfont\ttfamily\mdseries #1}}
 \newcommand{\vh}[1]{{\fontsize{4.2pt}{3.2pt}\selectfont\bfseries #1}}
 \newcommand{\costcell}[2]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
-\newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{#3}\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
+\newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}#3\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
 
 % Use the following line for the initial blind version submitted for review:
 \usepackage{icml2026}
@@ -1067,21 +1067,21 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=3}}} \\
 \midrule
 \raisebox{0.8ex}{\textbf{Layer12 (P5$\rightarrow$P4)}}
-& \costcellm{3,843}{0.0135}{+0.0024} & \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{7,301}{0.0246}{+0.0035}
-& \costcellm{5,572}{0.0191}{+0.0030} & \costcellm{9,029}{0.0301}{+0.0040} & \costcellm{12,486}{0.0412}{+0.0048}
-& \costcellm{9,030}{0.0301}{+0.0040} & \costcellm{15,943}{0.0522}{+0.0056} & \costcellm{22,856}{0.0743}{+0.0069} \\
+& \costcellm{3,843}{0.0135}{\textcolor{red}{+0.003}} & \costcellm{5,572}{0.0191}{\textcolor{red}{+0.004}} & \costcellm{7,301}{0.0246}{\textcolor{red}{+0.004}}
+& \costcellm{5,572}{0.0191}{\textcolor{green}{+0.004}} & \costcellm{9,029}{0.0301}{\textcolor{red}{+0.005}} & \costcellm{12,486}{0.0412}{\textcolor{red}{+0.006}}
+& \costcellm{9,030}{0.0301}{\textcolor{red}{+0.005}} & \costcellm{15,943}{0.0522}{\textcolor{red}{+0.006}} & \costcellm{22,856}{0.0743}{\textcolor{red}{+0.006}} \\
 \specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0.6ex}
 \raisebox{0.8ex}{\textbf{Layer16 (P4$\rightarrow$P3)}}
-& \costcellm{3,203}{0.0451}{+0.0032} & \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{6,085}{0.0819}{+0.0047}
-& \costcellm{4,644}{0.0635}{+0.0040} & \costcellm{7,525}{0.1004}{+0.0053} & \costcellm{10,406}{0.1372}{+0.0064}
-& \costcellm{7,526}{0.1004}{+0.0053} & \costcellm{13,287}{0.1741}{+0.0074} & \costcellm{19,048}{0.2478}{+0.0092} \\
+& \costcellm{3,203}{0.0451}{\textcolor{red}{+0.003}} & \costcellm{4,644}{0.0635}{\textcolor{red}{+0.004}} & \costcellm{6,085}{0.0819}{\textcolor{red}{+0.004}}
+& \costcellm{4,644}{0.0635}{\textcolor{green}{+0.005}} & \costcellm{7,525}{0.1004}{\textcolor{red}{+0.006}} & \costcellm{10,406}{0.1372}{\textcolor{red}{+0.007}}
+& \costcellm{7,526}{0.1004}{\textcolor{red}{+0.006}} & \costcellm{13,287}{0.1741}{\textcolor{red}{+0.007}} & \costcellm{19,048}{0.2478}{\textcolor{red}{+0.008}} \\
 \specialrule{0.45pt}{0pt}{0pt}
 \specialrule{0.15pt}{0.20ex}{0.6ex}
 \raisebox{0.8ex}{\textbf{Layer20 (P3$\rightarrow$P2)}}
-& \costcellm{8,835}{0.1327}{+0.0054} & \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{10,565}{0.2212}{+0.0066}
-& \costcellm{9,700}{0.1770}{+0.0060} & \costcellm{11,429}{0.2654}{+0.0071} & \costcellm{13,158}{0.3539}{+0.0082}
-& \costcellm{11,430}{0.2654}{+0.0071} & \costcellm{14,887}{0.4424}{+0.0091} & \costcellm{18,344}{0.6193}{+0.0109} \\
+& \costcellm{8,835}{0.1327}{\textcolor{red}{+0.005}} & \costcellm{9,700}{0.1770}{\textcolor{red}{+0.006}} & \costcellm{10,565}{0.2212}{\textcolor{red}{+0.006}}
+& \costcellm{9,700}{0.1770}{\textcolor{green}{+0.007}} & \costcellm{11,429}{0.2654}{\textcolor{red}{+0.008}} & \costcellm{13,158}{0.3539}{\textcolor{red}{+0.008}}
+& \costcellm{11,430}{0.2654}{\textcolor{red}{+0.008}} & \costcellm{14,887}{0.4424}{\textcolor{red}{+0.009}} & \costcellm{18,344}{0.6193}{\textcolor{red}{+0.010}} \\
 \bottomrule
 \end{tabular}}
 \caption{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and FLOPs(G), with +$\Delta$mAP50 shown in parentheses.}
