@@ -25,7 +25,7 @@
 
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
-\newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{4.2pt}{4.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
+\newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{6.2pt}{6.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
 \newcommand{\mapcellS}[2]{\fontsize{4pt}{5pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.15ex}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 \newcommand{\tidedown}{\raisebox{-0.15ex}{\scalebox{0.46}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}}
 \newcommand{\tideupAB}[2]{\raisebox{-0.15ex}{\fontsize{2pt}{2.5pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}
@@ -500,26 +500,26 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
   \label{tab:ablation}
   \setlength{\tabcolsep}{4pt}  % 列间距
   \renewcommand{\arraystretch}{0.95}
-  \fontsize{9pt}{11pt}\selectfont
+  \fontsize{10.5pt}{12.5pt}\selectfont
   \resizebox{0.98\columnwidth}{!}{
     % 列结构：4个模块列 + 6个Performance列 + 3个Efficiency列
     \begin{tabular}{@{}*{4}{>{\centering\arraybackslash}p{1.2em}} *{9}{c} @{}}
       \toprule
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
-      & \multicolumn{6}{c}{\scriptsize\textbf{Performance}} & \multicolumn{3}{c}{\scriptsize\textbf{Efficiency}} \\
+      & \multicolumn{6}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Efficiency}}} \\
       % 补充：Performance和Efficiency下方的横线（精准覆盖对应列）
       \cmidrule(lr){5-10} \cmidrule(lr){11-13}
       % 表格第2行：模块列第二个字母 + Val/Test 二级标题 + Efficiency列空
       \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
-      & \multicolumn{3}{c}{\scriptsize\textbf{Val}} & \multicolumn{3}{c}{\scriptsize\textbf{Test}} & & & \\
+      & \multicolumn{3}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Test}}} & & & \\
       % 补充：Val/Test下方的横线
       \cmidrule(lr){5-7} \cmidrule(lr){8-10}
       % 表格第3行：模块列第三个字母 + Val/Test具体指标 + Efficiency具体指标
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
-      & \cellcolor{blue!5}\tiny\textbf{P} & \cellcolor{blue!5}\tiny\textbf{R} & \cellcolor{blue!5}\tiny\textbf{mAP50}
-      & \cellcolor{blue!5}\tiny\textbf{P} & \cellcolor{blue!5}\tiny\textbf{R} & \cellcolor{blue!5}\tiny\textbf{mAP50}
-      & \cellcolor{blue!5}\tiny\textbf{Params/M} & \cellcolor{blue!5}\tiny\textbf{GFLOPs} & \cellcolor{blue!5}\tiny\textbf{Model size/MB} \\
+      & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Model size/MB}} \\
       \midrule
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
@@ -549,9 +549,8 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
       \checkmark & \checkmark & \checkmark & \checkmark
       & 0.552 & 0.429 & \mapcell{0.458}{0.035} & 0.484 & 0.381 & \mapcell{0.370}{0.033} & 3.8 & 26.3 & 8.6 \\
       % 表格第13行：DERNet-S版本
-      \rowcolor{blue!5}
       \multicolumn{4}{c}{\textbf{DERNet-S}}
-      & 0.503 & 0.382 & \mapcell{0.398}{0.014} & 0.420 & 0.344 & \mapcell{0.316}{0.005} & 1.3 & 13.3 & 3.4 \\
+      & \cellcolor{blue!5}0.503 & \cellcolor{blue!5}0.382 & \cellcolor{blue!5}\mapcell{0.398}{0.014} & \cellcolor{blue!5}0.420 & \cellcolor{blue!5}0.344 & \cellcolor{blue!5}\mapcell{0.316}{0.005} & \cellcolor{blue!5}1.3 & \cellcolor{blue!5}13.3 & \cellcolor{blue!5}3.4 \\
       \bottomrule
     \end{tabular}
   }
@@ -567,14 +566,14 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
 \subsection{Across-architecture Study}
 
 \begin{table*}[t]
-  \caption{Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTA v1. Superscript \textsuperscript{\tiny +} denotes the modified version. Improvements ($\Delta\geq0.005$) are highlighted with progressively deeper colors for every $+0.005$ increase.}
+  \caption{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTA v1. Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains.}
   \label{tab:across_arch}
   \centering
   \setlength\tabcolsep{0.1pt}
     \renewcommand{\arraystretch}{0.82}
     \fontsize{5pt}{6pt}\selectfont
     \resizebox{\textwidth}{!}{
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.5em} @{}*{7}{p{0.7cm}}*{3}{p{0.8cm}}p{1.2cm}*{1}{p{0.8cm}}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.5em} @{}*{7}{p{0.75cm}}*{5}{p{0.7cm}}@{}}
     \toprule
     \textbf{Architecture}
     & \multicolumn{7}{c}{\tiny\textbf{Performance/mAP50}}
@@ -1095,7 +1094,7 @@ Overall, increasing either K or S consistently increases compute and parameters,
 \section{Appendix F: Error Analysis of Small Object Detection}
 \label{sec:appendix_f_error_analysis}
 
-Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult.
+Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
 \begin{figure*}[t]
   \centering
   \setlength{\tabcolsep}{0pt}
