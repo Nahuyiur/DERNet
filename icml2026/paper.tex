@@ -286,7 +286,7 @@ Where $\mathcal{W}$, $\mathcal{E}$, and $\mathcal{H}_{\mathrm{FD}}$ represent th
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{framework.pdf}
-\caption{Overall framework of our Frequency-Guided Feature Representation Learner.}
+\caption{Overall framework of our Frequency-Guided Feature Representation Learner. This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
 \label{fig:framework}
 \end{figure*}
 
@@ -295,114 +295,85 @@ Where $\mathcal{W}$, $\mathcal{E}$, and $\mathcal{H}_{\mathrm{FD}}$ represent th
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{WDG.pdf}
-\caption{Architecture of the Wavelet-Difference Gate (WDG).}
+\caption{Architecture of the Wavelet-Difference Gate (WDG). The module decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a residual connection.}
 \label{fig:wdg}
 \end{figure*}
 
-We introduce Wavelet-Difference Gate (WDG), a lightweight plug-and-play bottleneck that injects frequency-aware modulation into convolutional backbones. Figure~\ref{fig:wdg} shows the architecture of WDG, which decomposes features into frequency subbands, refines the low-frequency component, and uses high-frequency information to gate the enhanced features. Given an input feature map $\mathbf{x} \in \mathbb{R}^{C\times H\times W}$, WDG first applies a $1\times 1$ projection to hidden channels $C'=\lfloor eC\rfloor$ (with expansion ratio $e=0.5$ in our implementation) and then performs a 2D Haar discrete wavelet transform (DWT) to separate low- and high-frequency components. For simplicity, we describe the transform for even $H,W$; in practice we align sizes by cropping/padding and restore the original resolution after reconstruction.
+\noindent\textbf{Design rationale.}  
+Backbone bottlenecks are where small object boundaries are most vulnerable---subsequent strided convolutions attenuate high-frequency cues and contaminate low-frequency features with aliased residuals. WDG performs \emph{frequency-domain gating} at this juncture, selectively reinforcing boundary-relevant regions \emph{before} irreversible resolution reduction. In essence, \textbf{WDG = edge-aware LL refinement $+$ HF-guided gating}: the low-frequency subband is enhanced to recover suppressed gradients, while high-frequency subbands serve as a self-derived attention prior that steers this enhancement (Fig.~\ref{fig:wdg}).
 
-\noindent\textbf{Projection and wavelet decomposition.}
-We first project $\mathbf{x}$ to a hidden space and decompose it into Haar subbands:
+\noindent\textbf{Wavelet decomposition.}  
+WDG projects the input $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$ to a hidden space and applies 2D Haar DWT:
 \begin{equation}
 \label{eq:wdg_proj}
-\bigl(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\bigr) = \mathrm{DWT}(f_{1\times 1}(\mathbf{x})).
+(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) = \mathrm{DWT}\bigl(f_{1\times 1}(\mathbf{x})\bigr),
 \end{equation}
-Here $\mathbf{x}_{LL}$ is the low-frequency approximation, and $\{\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\}$ capture horizontal/vertical/diagonal high-frequency details.
-This decomposition explicitly separates coarse structures from fine details, enabling targeted refinement for small objects.
+yielding a low-frequency approximation $\mathbf{x}_{LL}$ and three directional high-frequency subbands at half resolution (see Appendix~\ref{sec:appendix_wdg_details}).
 
-For Haar DWT/IDWT, each spatial $2\times 2$ block is transformed by a $2\times 2$ Haar matrix $\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix}$. For each channel $c$ and location $(u,v)$, Haar DWT and IDWT are given by
-\begin{equation}
-\label{eq:haar_dwt_idwt}
-\begin{aligned}
-\mathbf{S}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2\,\mathbf{X}^{(c)}_{u,v}\,\mathbf{H}_2^{\top},\\
-\mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2,
-\end{aligned}
-\end{equation}
-where $\mathbf{X}^{(c)}_{u,v}$ is the local $2\times 2$ block and $\mathbf{S}^{(c)}_{u,v}=\begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. This matrix form is exactly equivalent to the element-wise expressions used in our implementation.
-
-\noindent\textbf{RepCDC for low-frequency refinement.}
-To enhance discriminative edges while keeping computation low, we refine the approximation subband at half resolution:
-\begin{equation}
-\label{eq:wdg_cdc}
-\mathbf{y}_{LL} = f_{\mathrm{cdc}}(\mathbf{x}_{LL}).
-\end{equation}
-In our implementation, $f_{\mathrm{cdc}}$ is RepCDC followed by normalization and activation. RepCDC parameterizes a central-difference convolution by decreasing the center coefficient of a $3\times 3$ kernel with a learnable $\boldsymbol{\theta}$. Concretely, the effective kernel is
+\noindent\textbf{Edge-aware low-frequency refinement via RepCDC.}  
+The LL subband inherits smoothing bias that suppresses fine gradients critical for small object boundaries. We compensate with a \emph{Re-parameterized Central-Difference Convolution} (RepCDC). Let $\mathbf{W}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}\times 3\times 3}$ be the base kernel and $\boldsymbol{\theta}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}}$ a learnable center-difference parameter; the output is:
 \begin{equation}
 \label{eq:wdg_repcdc}
-\mathbf{y}^{(o)}_{p,q} = \sum_{c}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \, - \, \sum_{c} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
+\mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
 \end{equation}
-where $\mathbf{z}$ denotes the input to RepCDC (e.g., $\mathbf{z}=\mathbf{x}_{LL}$), and $(p,q)$ indexes spatial locations. This expression is exactly equivalent to subtracting $\boldsymbol{\theta}$ from the center coefficient of a $3\times 3$ kernel. During deployment, the resulting kernel is fused into a single standard convolution, so RepCDC incurs no extra inference branches.
-Operating on $\mathbf{x}_{LL}$ reduces spatial cost by $4\times$ while strengthening edge sensitivity through the difference term.
+where $\mathbf{z}=\mathbf{x}_{LL}$. By subtracting the center response, RepCDC embeds a \emph{learned edge detector} into the convolution---unlike standard or depthwise kernels that weight all positions uniformly. This synergizes with the wavelet decomposition: the LL subband provides a denoised canvas free of high-frequency noise, while RepCDC re-injects the gradient information that was attenuated during averaging. At inference, the modified kernel fuses into a single $3{\times}3$ convolution with \textbf{zero additional latency}.
 
-\noindent\textbf{High-frequency gated modulation.}
-We use high-frequency responses to predict a content-adaptive gate and modulate the refined low-frequency feature:
+\noindent\textbf{High-frequency gated modulation.}  
+Rather than treating high-frequency subbands as auxiliary features to be fused, WDG repurposes them as a \emph{self-derived attention prior}. We concatenate $\{\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\}$ and project to a scalar gate per location:
 \begin{equation}
 \label{eq:wdg_gate}
-\begin{gathered}
-\mathbf{g} = \sigma\Bigl(f_{g}([\mathbf{x}_{LH};\mathbf{x}_{HL};\mathbf{x}_{HH}])\Bigr),\\
-\widetilde{\mathbf{x}}_{LL} = \mathbf{y}_{LL} \odot (\mathbf{1}+\mathbf{g}).
-\end{gathered}
+\mathbf{g} = \sigma\!\left(\mathrm{BN}\bigl(f_{1\times 1}([\mathbf{x}_{LH};\mathbf{x}_{HL};\mathbf{x}_{HH}])\bigr)\right) \in (0,1)^{\frac{H}{2}\times\frac{W}{2}}.
 \end{equation}
-We use additive gating $(1+\mathbf{g})$ to emphasize informative regions without suppressing the overall magnitude of $\mathbf{y}_{LL}$. $f_g$ is a $1\times 1$ convolution followed by normalization, and $\operatorname{Concat}(\cdot)$ denotes channel-wise concatenation.
-Since the gate is predicted from high-frequency subbands, it acts as a detail-aware selector that boosts regions with strong edge/texture cues.
+Crucially, $\mathbf{g}$ is computed from the \emph{same decomposition} used for refinement, forming a \textbf{closed-loop} where boundary evidence directly steers low-frequency enhancement:
+\begin{equation}
+\label{eq:wdg_modulate}
+\widetilde{\mathbf{x}}_{LL} = \mathbf{y}_{LL} \odot (1 + \mathbf{g}).
+\end{equation}
+The additive form $(1+\mathbf{g})$ preserves baseline magnitude while amplifying boundary-critical regions---no external attention module or additional feature stream is required. Positioned at the backbone bottleneck, this gating mechanism ensures that \emph{before} any resolution-reducing stride, the network has already allocated extra representational capacity to locations with strong edge evidence, directly counteracting the information loss that would otherwise disproportionately harm small objects.
 
-\noindent\textbf{Reconstruction and residual output.}
-Finally, we preserve the original high-frequency subbands and reconstruct the feature via inverse Haar transform:
+\noindent\textbf{Reconstruction and residual output.}  
+We keep the original HF subbands unchanged and reconstruct via inverse Haar transform:
 \begin{equation}
 \label{eq:wdg_recon}
-\mathbf{y} = f_{1\times 1}^{\mathrm{out}}(\mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})).
+\mathbf{y} = f_{1\times 1}^{\mathrm{out}}\!\left(\mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})\right).
 \end{equation}
-When input/output channels match, WDG uses a residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$. Since the wavelet-domain refinement operates on $H/2\times W/2$, WDG adds only a small overhead and can be inserted as a generic bottleneck into different backbone designs.
-Preserving the original high-frequency subbands avoids over-smoothing and helps retain boundary sharpness after reconstruction.
+A residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$ is applied when channels match. All refinement operates at $\frac{H}{2}{\times}\frac{W}{2}$, adding $<$5\% FLOPs; WDG thus serves as a drop-in bottleneck at high-resolution stages (C2/C3) where small objects occupy the largest relative area.
 
 \subsection{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}
  
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{LGE-W.pdf}
-\caption{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).}
+\caption{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W). LGE applies a fixed Log-Gabor filter bank to extract directional high-frequency responses, aggregates them via learnable orientation/scale weights, and adds the result back through a residual pathway.}
 \label{fig:lge}
 \end{figure}
- 
-We next improve the neck by introducing Log-Gabor Enhancer (LGE), a plug-and-play high-frequency refinement module applied to intermediate feature maps before multi-scale fusion. Figure~\ref{fig:lge} illustrates the architecture of LGE and its wavelet variant LGE-W, which apply Log-Gabor filters or wavelet transforms to enhance high-frequency details. LGE is instantiated per feature level and is agnostic to the specific fusion topology (e.g., FPN/PAN/decoder-style aggregation).
- 
-\noindent\textbf{Log-Gabor filter bank (LGF).}
-Given a feature map $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, LGF applies a fixed Log-Gabor filter bank using depthwise convolutions. Let $K$ and $S$ denote the number of orientations and scales. For each channel $c$, orientation $k$, and scale $s$, we compute
+
+\noindent\textbf{Design rationale.}  
+Neck fusion (e.g., FPN/PAN) aggregates multi-scale features via summation or concatenation, which inherently biases toward dominant low-frequency semantics and suppresses anisotropic high-frequency residuals---precisely the directional edge cues that distinguish small objects from background clutter. LGE addresses this by \emph{explicitly restoring directional anisotropy prior to fusion}. In essence, \textbf{LGE = fixed directional decomposition $+$ learnable importance weighting}: a non-learnable Log-Gabor filter bank extracts orientation-specific responses, while a lightweight learnable aggregator selects which directions matter most for the current feature level (Fig.~\ref{fig:lge}).
+
+\noindent\textbf{Log-Gabor filter bank.}
+Given $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, we apply a fixed Log-Gabor filter bank via depthwise convolution:
 \begin{equation}
 \label{eq:lgn_lgf}
 \mathbf{h}^{(c)}_{s,k} = \mathbf{x}^{(c)} * \mathbf{g}_{s,k},
 \end{equation}
- where $\mathbf{g}_{s,k}$ is a non-learnable Log-Gabor kernel and $*$ is convolution. In our implementation, $\mathbf{g}_{s,k}$ is instantiated in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term:
- \begin{equation}
- \label{eq:lgn_loggabor}
- \begin{gathered}
- (u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
- r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
- \mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{[\log(r/\rho_s)]^{2}}{2\,[\log(\sigma/\rho_s)]^{2}}\right)\cos\theta.
- \end{gathered}
- \end{equation}
- where $\phi_k = k\pi/K$ is the orientation angle, $\rho_s$ is a fixed scale parameter, and $\sigma = 2\rho_s$ is the bandwidth parameter (yielding $\log(\sigma/\rho_s) = \log 2$). In our implementation, we use $K=2$ or $K=4$ orientations (depending on the module), $S=1$ scale, and $\rho_s = 0.5 + s \cdot 0.3$ (yielding $\rho_0 = 0.5$ when $S=1$). The constant $2\,[\log(\sigma/\rho_s)]^{2} = 2(\log 2)^{2} \approx 0.961$ controls the bandwidth of the frequency response. This produces a set of directional subband responses that explicitly emphasize edges and fine textures while introducing no additional learnable filter parameters.
- 
- \noindent\textbf{Learnable aggregation and residual enhancement (LGE).}
-LGE aggregates the subbands with learnable orientation/scale importance. Let $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R}^{K}$ be learnable logits; we obtain normalized weights by softmax and compute the high-frequency summary
+where $\mathbf{g}_{s,k}$ is a non-learnable kernel indexed by scale $s$ and orientation $k$ (see Appendix~\ref{sec:appendix_lge_details} for the full formulation). Unlike hand-crafted edge filters (e.g., Sobel, Laplacian) that capture only a single derivative order, Log-Gabor kernels exhibit \emph{zero DC response} and \emph{optimal bandwidth} in the log-frequency domain, making them robust to scale variation and less prone to overfitting specific textures. Because the filters are fixed, LGE introduces no additional learnable filter parameters---the network cannot memorize dataset-specific patterns through the filter bank itself.
+
+\noindent\textbf{Learnable aggregation.}
+LGE aggregates the $K{\times}S$ subbands with learnable orientation/scale importance:
 \begin{equation}
 \label{eq:lgn_agg}
-\mathbf{h}^{(c)} = \sum_{s=1}^{S}\sum_{k=1}^{K} \operatorname{softmax}(\boldsymbol{\alpha})_{s}\,\operatorname{softmax}(\boldsymbol{\beta})_{k}\,\mathbf{h}^{(c)}_{s,k}.
+\mathbf{h}^{(c)} = \sum_{s=1}^{S}\sum_{k=1}^{K} \operatorname{softmax}(\boldsymbol{\alpha})_{s}\,\operatorname{softmax}(\boldsymbol{\beta})_{k}\,\mathbf{h}^{(c)}_{s,k},
 \end{equation}
-We further apply a learnable global scale $\gamma$ (implemented as a sigmoid-gated parameter) and a local mixing operator $f_{\mathrm{mix}}$:
+where $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R}^{K}$ are learnable logits. A sigmoid-gated global scale $\gamma$ and a local mixing operator $f_{\mathrm{mix}}$ (depthwise $3{\times}3$ conv) produce the final residual:
 \begin{equation}
 \label{eq:lgn_out}
 \mathbf{y} = \mathbf{x}_{\mathrm{skip}} + f_{\mathrm{mix}}\bigl(\sigma(\gamma)\,\mathbf{h}\bigr).
 \end{equation}
-Here $\mathbf{x}_{\mathrm{skip}}$ is either the identity mapping (when channels match) or a $1\times 1$ projection. In our implementation, $f_{\mathrm{mix}}$ is a $3\times 3$ convolution (depthwise when $C$ is preserved), so LGE adds only local mixing on top of fixed spectral decomposition while keeping a residual pathway.
- 
- \noindent\textbf{Wavelet variant (LGE-W).}
- LGE-W follows Eq.~\eqref{eq:lgn_lgf}--\eqref{eq:lgn_out} but replaces $f_{\mathrm{mix}}$ with a wavelet-transform convolution (WTConv) when $C$ is preserved. Using a fixed wavelet (Haar/\texttt{db1}), WTConv performs subband mixing in the wavelet domain and adds a lightweight depthwise branch:
- \begin{equation}
- \label{eq:lgew_wtconv}
- \mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
- \end{equation}
- where $\mathcal{D}_0$ is a depthwise convolution in the spatial domain (kernel size $5\times 5$), $\mathcal{D}_{4,i}$ denotes grouped depthwise convolutions applied over the four wavelet subbands at level $i$, $L$ is the number of wavelet decomposition levels, $\mathcal{S}_0$ is a learnable scale parameter for the base path (initialized to $1.0$), and $\mathcal{S}_i$ are learnable scale parameters for each wavelet level (initialized to $0.1$). The base path $\mathcal{S}_0\,\mathcal{D}_0(\mathbf{z})$ provides a direct spatial-domain branch, while the wavelet path applies frequency-domain processing with adaptive scaling.
+We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Appendix~\ref{sec:appendix_e_topk}) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
+
+\noindent\textbf{Wavelet variant (LGE-W).}
+At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the greatest relative area. Here we replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv), which performs multi-level subband mixing in the Haar domain before reconstruction (see Appendix~\ref{sec:appendix_lge_details} for details). WTConv provides a larger effective receptive field without proportionally increasing parameters, enabling richer context aggregation precisely where boundary detail is most critical. We apply LGE-W only at this single layer to balance overhead and benefit.
  
  \subsection{Frequency-Driven Head (FDHead)}
  
@@ -1190,6 +1161,91 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
 % prefer a one-column appendix, or can be removed if you prefer a two-column
 % appendix.  Apart from this possible change, the style (font size, spacing,
 % margins, page numbering, etc.) should be kept the same as the main body.
+
+\section{Appendix H: Detailed Formulations for WDG}
+\label{sec:appendix_wdg_details}
+
+This appendix provides the complete mathematical formulations for the Wavelet-Difference Gate (WDG) module, including the Haar wavelet transform and the Re-parameterized Central-Difference Convolution (RepCDC).
+
+\subsection{Haar Discrete Wavelet Transform}
+
+The 2D Haar DWT decomposes each spatial $2{\times}2$ block into four subbands using the Haar matrix $\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix}$. For each channel $c$ and spatial location $(u,v)$, the forward and inverse transforms are:
+\begin{equation}
+\label{eq:haar_dwt_idwt_appendix}
+\begin{aligned}
+\mathbf{S}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2\,\mathbf{X}^{(c)}_{u,v}\,\mathbf{H}_2^{\top} \quad \text{(DWT)},\\
+\mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2 \quad \text{(IDWT)},
+\end{aligned}
+\end{equation}
+where $\mathbf{X}^{(c)}_{u,v} \in \mathbb{R}^{2\times 2}$ is the local spatial block and $\mathbf{S}^{(c)}_{u,v} = \begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. Expanding the matrix multiplication yields the element-wise expressions:
+\begin{equation}
+\begin{aligned}
+\mathbf{x}_{LL} &= \tfrac{1}{2}(x_{00} + x_{01} + x_{10} + x_{11}), \\
+\mathbf{x}_{LH} &= \tfrac{1}{2}(x_{00} - x_{01} + x_{10} - x_{11}), \\
+\mathbf{x}_{HL} &= \tfrac{1}{2}(x_{00} + x_{01} - x_{10} - x_{11}), \\
+\mathbf{x}_{HH} &= \tfrac{1}{2}(x_{00} - x_{01} - x_{10} + x_{11}),
+\end{aligned}
+\end{equation}
+where $x_{ij}$ denotes the pixel at row $i$, column $j$ within the $2{\times}2$ block. The LL subband is a local average (low-pass), while LH, HL, and HH capture horizontal, vertical, and diagonal gradients (high-pass) respectively.
+
+\subsection{Re-parameterized Central-Difference Convolution (RepCDC)}
+
+RepCDC enhances edge sensitivity by modifying the center coefficient of a standard $3{\times}3$ convolution kernel. Let $\mathbf{W} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}} \times 3 \times 3}$ be the base kernel and $\boldsymbol{\theta} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}}}$ be a learnable center-difference parameter. The output at spatial location $(p,q)$ for output channel $o$ is:
+\begin{equation}
+\label{eq:wdg_repcdc_appendix}
+\mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
+\end{equation}
+where $\mathbf{z}$ is the input feature map. This is equivalent to constructing an effective kernel $\widetilde{\mathbf{W}}$ where:
+\begin{equation}
+\widetilde{\mathbf{W}}^{(o,c)}_{i,j} = 
+\begin{cases}
+\mathbf{W}^{(o,c)}_{0,0} - \boldsymbol{\theta}^{(o,c)}, & \text{if } i=j=0, \\
+\mathbf{W}^{(o,c)}_{i,j}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+By subtracting the center value, RepCDC emphasizes the difference between the center pixel and its neighbors, effectively embedding a gradient operator into the convolution. During deployment, $\widetilde{\mathbf{W}}$ is precomputed and used as a standard convolution kernel, incurring no additional inference cost.
+
+\section{Appendix I: Detailed Formulations for LGE}
+\label{sec:appendix_lge_details}
+
+This appendix provides the complete mathematical formulations for the Log-Gabor Enhancer (LGE) module, including the Log-Gabor filter construction and the WTConv variant.
+
+\subsection{Log-Gabor Filter Construction}
+
+The Log-Gabor kernel $\mathbf{g}_{s,k}$ is constructed in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term. For orientation index $k \in \{0,\ldots,K{-}1\}$ and scale index $s \in \{0,\ldots,S{-}1\}$:
+\begin{equation}
+\label{eq:loggabor_appendix}
+\begin{gathered}
+(u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
+r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
+\mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{[\log(r/\rho_s)]^{2}}{2\,[\log 2]^{2}}\right)\cos\theta,
+\end{gathered}
+\end{equation}
+where $\phi_k = k\pi/K$ is the orientation angle, $\rho_s = 0.5 + s \cdot 0.3$ is the scale parameter, and $\varepsilon$ is a small constant for numerical stability. The denominator $2[\log 2]^2 \approx 0.961$ arises from setting the bandwidth parameter $\sigma = 2\rho_s$, which yields one octave of frequency coverage per scale.
+
+The Log-Gabor function has two key properties that distinguish it from hand-crafted edge filters:
+\begin{itemize}
+    \item \textbf{Zero DC response}: The log-normal envelope naturally excludes the DC component, preventing the filter from responding to uniform regions.
+    \item \textbf{Optimal bandwidth}: The symmetric Gaussian profile in log-frequency space provides uniform coverage across scales, avoiding the bandwidth asymmetry of standard Gabor filters.
+\end{itemize}
+
+\subsection{Wavelet-Transform Convolution (WTConv)}
+
+LGE-W replaces the local mixing operator $f_{\mathrm{mix}}$ with a Wavelet-Transform Convolution (WTConv), which performs multi-level subband mixing in the Haar domain:
+\begin{equation}
+\label{eq:wtconv_appendix}
+\mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathcal{D}_0$: depthwise convolution in the spatial domain (kernel size $5{\times}5$)
+    \item $\mathcal{D}_{4,i}$: grouped depthwise convolutions over the four wavelet subbands at level $i$
+    \item $L$: number of wavelet decomposition levels
+    \item $\mathcal{S}_0$: learnable scale for the base path (initialized to $1.0$)
+    \item $\mathcal{S}_i$: learnable scales for wavelet levels (initialized to $0.1$)
+\end{itemize}
+The base path provides direct spatial-domain processing, while the wavelet path enables frequency-selective refinement with adaptive scaling. By operating in the wavelet domain, WTConv achieves a larger effective receptive field than a standard convolution of the same kernel size, making it particularly effective at the highest-resolution neck layer where context aggregation is most beneficial for small object detection.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

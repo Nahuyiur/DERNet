@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  27 JAN 2026 22:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  28 JAN 2026 02:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -953,37 +953,6 @@ Underfull \vbox (badness 1237) has occurred while \output is active []
 
 
 
-Package natbib Warning: Citation `sod_applications' on page 1 undefined on inpu
-t line 193.
-
-
-Package natbib Warning: Citation `zhang2019shiftinvariant' on page 1 undefined 
-on input line 197.
-
-
-Package natbib Warning: Citation `sabl2019' on page 1 undefined on input line 1
-99.
-
-
-Package natbib Warning: Citation `yu2016multiscalecontextaggregationdilated' on
- page 1 undefined on input line 202.
-
-
-Package natbib Warning: Citation `fpn' on page 1 undefined on input line 202.
-
-
-Package natbib Warning: Citation `tan2020efficientdetscalableefficientobject' o
-n page 1 undefined on input line 202.
-
-
-Package natbib Warning: Citation `gfnet' on page 1 undefined on input line 202.
-
-
-
-Package natbib Warning: Citation `fcanet' on page 1 undefined on input line 202
-.
-
-
 
 [1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
 ocal/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}
@@ -1014,83 +983,12 @@ Underfull \hbox (badness 7777) in paragraph at lines 212--213
 20) FD-Head\OT1/ptm/m/n/10 (+20) ), which
  []
 
-<../images/comparison_new.png, id=94, 2478.25874pt x 1284.8pt>
+<../images/comparison_new.png, id=114, 2478.25874pt x 1284.8pt>
 File: ../images/comparison_new.png Graphic file (type png)
 <use ../images/comparison_new.png>
 Package pdftex.def Info: ../images/comparison_new.png  used on input line 219.
 (pdftex.def)             Requested size: 234.8775pt x 121.7632pt.
 
-Package natbib Warning: Citation `yolov1' on page 2 undefined on input line 231
-.
-
-
-Package natbib Warning: Citation `yolov11' on page 2 undefined on input line 23
-1.
-
-
-Package natbib Warning: Citation `yolo26' on page 2 undefined on input line 231
-.
-
-
-Package natbib Warning: Citation `fbrt-yolo' on page 2 undefined on input line 
-231.
-
-
-
-
-Package natbib Warning: Citation `detr' on page 2 undefined on input line 233.
-
-
-Package natbib Warning: Citation `rt-detr' on page 2 undefined on input line 23
-3.
-
-
-Package natbib Warning: Citation `dino' on page 2 undefined on input line 233.
-
-
-Package natbib Warning: Citation `fasterrcnn' on page 2 undefined on input line
- 236.
-
-
-Package natbib Warning: Citation `ssd' on page 2 undefined on input line 236.
-
-
-Package natbib Warning: Citation `fpn' on page 2 undefined on input line 236.
-
-
-Package natbib Warning: Citation `hs-fpn' on page 2 undefined on input line 238
-.
-
-
-Package natbib Warning: Citation `lsnet' on page 2 undefined on input line 238.
-
-
-
-Package natbib Warning: Citation `fbrt-yolo' on page 2 undefined on input line 
-238.
-
-
-Package natbib Warning: Citation `gfnet' on page 2 undefined on input line 242.
-
-
-
-Package natbib Warning: Citation `fcanet' on page 2 undefined on input line 242
-.
-
-
-Package natbib Warning: Citation `fdconv' on page 2 undefined on input line 242
-.
-
-
-Package natbib Warning: Citation `freqfusion' on page 2 undefined on input line
- 242.
-
-
-Package natbib Warning: Citation `wtconv' on page 2 undefined on input line 242
-.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
@@ -1099,51 +997,22 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-<../images/framework.pdf, id=104, 542.98856pt x 317.26529pt>
+<../images/framework.pdf, id=179, 542.98856pt x 317.26529pt>
 File: ../images/framework.pdf Graphic file (type pdf)
 <use ../images/framework.pdf>
 Package pdftex.def Info: ../images/framework.pdf  used on input line 288.
 (pdftex.def)             Requested size: 487.8225pt x 285.03749pt.
-<../images/WDG.pdf, id=105, 1030.85126pt x 301.125pt>
+<../images/WDG.pdf, id=180, 1030.85126pt x 301.125pt>
 File: ../images/WDG.pdf Graphic file (type pdf)
 <use ../images/WDG.pdf>
 Package pdftex.def Info: ../images/WDG.pdf  used on input line 297.
 (pdftex.def)             Requested size: 487.8225pt x 142.49826pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 302--303
-[]\OT1/ptm/m/n/10 (+20) We in-tro-duce Wavelet-Difference Gate (WDG), a
- []
-
-
-Underfull \hbox (badness 1852) in paragraph at lines 302--303
-\OT1/ptm/m/n/10 (+20) shows the ar-chi-tec-ture of WDG, which de-com-poses
- []
-
-
-Underfull \hbox (badness 2809) in paragraph at lines 302--303
-\OT1/ptm/m/n/10 (+20) com-po-nent, and uses high-frequency in-for-ma-tion to
- []
-
-
-Underfull \hbox (badness 2495) in paragraph at lines 309--312
-\OT1/ptm/m/n/10 (+20) Here $\OT1/cmr/bx/n/10 x[]$ \OT1/ptm/m/n/10 (+20) is the 
-low-frequency ap-prox-i-ma-tion, and
- []
-
-
-Underfull \hbox (badness 3019) in paragraph at lines 309--312
-\OMS/cmsy/m/n/10 f\OT1/cmr/bx/n/10 x[]\OML/cmm/m/it/10 ; \OT1/cmr/bx/n/10 x[]\O
-ML/cmm/m/it/10 ; \OT1/cmr/bx/n/10 x[]\OMS/cmsy/m/n/10 g$ \OT1/ptm/m/n/10 (+20) 
-cap-ture hor-i-zon-tal/vertical/diagonal
- []
-
-
 
 [3]
-Underfull \hbox (badness 1533) in paragraph at lines 320--322
-\OT1/ptm/m/n/10 (+20) where $\OT1/cmr/bx/n/10 X[]$ \OT1/ptm/m/n/10 (+20) is the
- lo-cal $\OT1/cmr/m/n/10 2 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 2$ \OT1/ptm/m/n
-/10 (+20) block and $\OT1/cmr/bx/n/10 S[] \OT1/cmr/m/n/10 =
+Underfull \hbox (badness 2582) in paragraph at lines 318--320
+\OT1/ptm/m/n/10 (+20) where $\OT1/cmr/bx/n/10 z \OT1/cmr/m/n/10 = \OT1/cmr/bx/n
+/10 x[]$\OT1/ptm/m/n/10 (+20) . By sub-tract-ing the cen-ter re-
  []
 
 
@@ -1151,234 +1020,191 @@ Underfull \hbox (badness 1533) in paragraph at lines 320--322
 
 
 [4 <../images/framework.pdf>]
-<../images/LGE-W.pdf, id=265, 616.3025pt x 331.2375pt>
+<../images/LGE-W.pdf, id=346, 616.3025pt x 331.2375pt>
 File: ../images/LGE-W.pdf Graphic file (type pdf)
 <use ../images/LGE-W.pdf>
-Package pdftex.def Info: ../images/LGE-W.pdf  used on input line 362.
+Package pdftex.def Info: ../images/LGE-W.pdf  used on input line 346.
 (pdftex.def)             Requested size: 234.8775pt x 126.23546pt.
 
 
 
-Underfull \hbox (badness 1199) in paragraph at lines 386--388
-\OT1/ptm/m/n/10 (+20) LGE ag-gre-gates the sub-bands with learn-able ori-en-ta-
-
- []
-
-
-Underfull \vbox (badness 5460) has occurred while \output is active []
-
-
 
 [5 <../images/WDG.pdf> <../images/LGE-W.pdf>]
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
-00.
-
-(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
-File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `pcr' (encoding: OT1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-
-Overfull \hbox (20.39941pt too wide) detected at line 404
-[][][][][]\OT1/cmr/m/n/10 (\OT1/cmr/bx/n/10 z\OT1/cmr/m/n/10 ) = \OMS/cmsy/m/n/
-10 S[] D[]\OT1/cmr/m/n/10 (\OT1/cmr/bx/n/10 z\OT1/cmr/m/n/10 ) + []  [] \OML/cm
-m/m/it/10 ;
- []
-
-<../images/FDHead.pdf, id=639, 1066.98625pt x 276.03125pt>
+<../images/FDHead.pdf, id=724, 1066.98625pt x 276.03125pt>
 File: ../images/FDHead.pdf Graphic file (type pdf)
 <use ../images/FDHead.pdf>
-Package pdftex.def Info: ../images/FDHead.pdf  used on input line 411.
+Package pdftex.def Info: ../images/FDHead.pdf  used on input line 382.
 (pdftex.def)             Requested size: 487.8225pt x 126.20091pt.
 
 
 
 
 [6]
+LaTeX Font Info:    Calculating math sizes for size <10.5> on input line 525.
 
-Package natbib Warning: Citation `du2019visdrone' on page 7 undefined on input 
-line 455.
-
-
-Package natbib Warning: Citation `yu2020scale' on page 7 undefined on input lin
-e 455.
-
-
-Package natbib Warning: Citation `du2018unmanned' on page 7 undefined on input 
-line 455.
-
-
-Package natbib Warning: Citation `xia2018dota' on page 7 undefined on input lin
-e 455.
-
-LaTeX Font Info:    Calculating math sizes for size <10.5> on input line 554.
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <10.5> not available
-(Font)              size <10.95> substituted on input line 554.
+(Font)              size <10.95> substituted on input line 525.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <10.5> not available
-(Font)              size <10.95> substituted on input line 554.
+(Font)              size <10.95> substituted on input line 525.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <10.5> not available
-(Font)              size <10.95> substituted on input line 554.
+(Font)              size <10.95> substituted on input line 525.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <10.5> not available
-(Font)              size <10.95> substituted on input line 554.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+(Font)              size <10.95> substituted on input line 525.
 
 
 
-LaTeX Font Info:    Calculating math sizes for size <2> on input line 662.
+LaTeX Font Info:    Calculating math sizes for size <2> on input line 633.
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <2> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <1.4> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <1> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <2> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <1.4> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <1> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <2> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <1.4> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <1> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <2> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <1.4> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <1> not available
-(Font)              size <5> substituted on input line 662.
+(Font)              size <5> substituted on input line 633.
 
-
-
-[7 <../images/FDHead.pdf>]
-LaTeX Font Info:    Calculating math sizes for size <3> on input line 719.
-
+LaTeX Font Info:    Calculating math sizes for size <3> on input line 690.
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <3> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <2.09999> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <1.5> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <2.09999> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <1.5> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <2.09999> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <1.5> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <3> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <2.09999> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <1.5> not available
-(Font)              size <5> substituted on input line 719.
+(Font)              size <5> substituted on input line 690.
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
+[]|\OT1/ptm/m/n/3 (-20) 21.84/21.95[]|  
+ []
+
+
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 25.10/26.34[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 16.23/15.26[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 13.90/13.62[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 29.55/29.34[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 18.22/19.18[]|  
  []
 
 
-Overfull \hbox (0.9631pt too wide) in paragraph at lines 719--719
+Overfull \hbox (0.9631pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 10.01/7.29[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 10.92/12.32[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 11.10/10.48[]|  
  []
 
 
-Overfull \hbox (2.4331pt too wide) in paragraph at lines 719--719
+Overfull \hbox (2.4331pt too wide) in paragraph at lines 690--690
 []|\OT1/ptm/m/n/3 (-20) 27.32/28.71[]|  
  []
 
@@ -1387,125 +1213,131 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-<../images/frequency_ratio_new.png, id=855, 872.50969pt x 280.04625pt>
+[7 <../images/FDHead.pdf>]
+<../images/frequency_ratio_new.png, id=951, 872.50969pt x 280.04625pt>
 File: ../images/frequency_ratio_new.png Graphic file (type png)
 <use ../images/frequency_ratio_new.png>
 Package pdftex.def Info: ../images/frequency_ratio_new.png  used on input line 
-732.
+703.
 (pdftex.def)             Requested size: 234.8775pt x 75.38701pt.
 
-Underfull \vbox (badness 2626) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 [8 <../images/frequency_ratio_new.png>]
-<../images/gt_vis_clip.png, id=870, 701.7417pt x 394.95555pt>
+<../images/gt_vis_clip.png, id=962, 701.7417pt x 394.95555pt>
 File: ../images/gt_vis_clip.png Graphic file (type png)
 <use ../images/gt_vis_clip.png>
-Package pdftex.def Info: ../images/gt_vis_clip.png  used on input line 751.
+Package pdftex.def Info: ../images/gt_vis_clip.png  used on input line 722.
 (pdftex.def)             Requested size: 48.78429pt x 48.78474pt.
-<../images/heatmap_vis_baseline.png, id=872, 642.4pt x 361.35pt>
+<../images/heatmap_vis_baseline.png, id=964, 642.4pt x 361.35pt>
 File: ../images/heatmap_vis_baseline.png Graphic file (type png)
 <use ../images/heatmap_vis_baseline.png>
 Package pdftex.def Info: ../images/heatmap_vis_baseline.png  used on input line
- 752.
+ 723.
 (pdftex.def)             Requested size: 48.77585pt x 48.78014pt.
-<../images/heatmap_vis_improved.png, id=873, 642.4pt x 361.35pt>
+<../images/heatmap_vis_improved.png, id=965, 642.4pt x 361.35pt>
 File: ../images/heatmap_vis_improved.png Graphic file (type png)
 <use ../images/heatmap_vis_improved.png>
 Package pdftex.def Info: ../images/heatmap_vis_improved.png  used on input line
- 753.
+ 724.
 (pdftex.def)             Requested size: 48.77585pt x 48.78014pt.
-<../images/e_feature_shallow_vis.png, id=874, 240.9pt x 135.50626pt>
+<../images/e_feature_shallow_vis.png, id=966, 240.9pt x 135.50626pt>
 File: ../images/e_feature_shallow_vis.png Graphic file (type png)
 <use ../images/e_feature_shallow_vis.png>
 Package pdftex.def Info: ../images/e_feature_shallow_vis.png  used on input lin
-e 754.
+e 725.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/f_feature_deep_vis.png, id=875, 240.9pt x 135.50626pt>
+<../images/f_feature_deep_vis.png, id=967, 240.9pt x 135.50626pt>
 File: ../images/f_feature_deep_vis.png Graphic file (type png)
 <use ../images/f_feature_deep_vis.png>
 Package pdftex.def Info: ../images/f_feature_deep_vis.png  used on input line 7
-55.
+26.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/g_spectrum_shallow_vis.png, id=876, 240.9pt x 135.50626pt>
+<../images/g_spectrum_shallow_vis.png, id=968, 240.9pt x 135.50626pt>
 File: ../images/g_spectrum_shallow_vis.png Graphic file (type png)
 <use ../images/g_spectrum_shallow_vis.png>
 Package pdftex.def Info: ../images/g_spectrum_shallow_vis.png  used on input li
-ne 756.
+ne 727.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/h_spectrum_deep_vis.png, id=877, 240.9pt x 135.50626pt>
+<../images/h_spectrum_deep_vis.png, id=969, 240.9pt x 135.50626pt>
 File: ../images/h_spectrum_deep_vis.png Graphic file (type png)
 <use ../images/h_spectrum_deep_vis.png>
 Package pdftex.def Info: ../images/h_spectrum_deep_vis.png  used on input line 
-757.
+728.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/prediction_vis_baseline_clip.png, id=878, 700.65765pt x 396.40096pt>
+<../images/prediction_vis_baseline_clip.png, id=970, 700.65765pt x 396.40096pt>
 
 File: ../images/prediction_vis_baseline_clip.png Graphic file (type png)
 <use ../images/prediction_vis_baseline_clip.png>
 Package pdftex.def Info: ../images/prediction_vis_baseline_clip.png  used on in
-put line 758.
+put line 729.
 (pdftex.def)             Requested size: 48.78377pt x 48.78181pt.
-<../images/prediction_vis_improved_clip.png, id=879, 700.65765pt x 394.95555pt>
+<../images/prediction_vis_improved_clip.png, id=971, 700.65765pt x 394.95555pt>
 
 File: ../images/prediction_vis_improved_clip.png Graphic file (type png)
 <use ../images/prediction_vis_improved_clip.png>
 Package pdftex.def Info: ../images/prediction_vis_improved_clip.png  used on in
-put line 759.
+put line 730.
 (pdftex.def)             Requested size: 48.78377pt x 48.78474pt.
-<../images/gt_tp_clip.png, id=880, 701.019pt x 701.019pt>
+<../images/gt_tp_clip.png, id=972, 701.019pt x 701.019pt>
 File: ../images/gt_tp_clip.png Graphic file (type png)
 <use ../images/gt_tp_clip.png>
-Package pdftex.def Info: ../images/gt_tp_clip.png  used on input line 760.
+Package pdftex.def Info: ../images/gt_tp_clip.png  used on input line 731.
 (pdftex.def)             Requested size: 48.77682pt x 48.77682pt.
-<../images/heatmap_tp_baseline.png, id=881, 642.4pt x 642.4pt>
+<../images/heatmap_tp_baseline.png, id=973, 642.4pt x 642.4pt>
 File: ../images/heatmap_tp_baseline.png Graphic file (type png)
 <use ../images/heatmap_tp_baseline.png>
 Package pdftex.def Info: ../images/heatmap_tp_baseline.png  used on input line 
-761.
+732.
 (pdftex.def)             Requested size: 48.77585pt x 48.77585pt.
-<../images/heatmap_tp_improved.png, id=882, 642.4pt x 642.4pt>
+<../images/heatmap_tp_improved.png, id=974, 642.4pt x 642.4pt>
 File: ../images/heatmap_tp_improved.png Graphic file (type png)
 <use ../images/heatmap_tp_improved.png>
 Package pdftex.def Info: ../images/heatmap_tp_improved.png  used on input line 
-762.
+733.
 (pdftex.def)             Requested size: 48.77585pt x 48.77585pt.
-<../images/e_feature_shallow_tp.png, id=883, 240.9pt x 135.50626pt>
+<../images/e_feature_shallow_tp.png, id=975, 240.9pt x 135.50626pt>
 File: ../images/e_feature_shallow_tp.png Graphic file (type png)
 <use ../images/e_feature_shallow_tp.png>
 Package pdftex.def Info: ../images/e_feature_shallow_tp.png  used on input line
- 763.
+ 734.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/f_feature_deep_tp.png, id=884, 240.9pt x 135.50626pt>
+<../images/f_feature_deep_tp.png, id=976, 240.9pt x 135.50626pt>
 File: ../images/f_feature_deep_tp.png Graphic file (type png)
 <use ../images/f_feature_deep_tp.png>
-Package pdftex.def Info: ../images/f_feature_deep_tp.png  used on input line 76
-4.
+Package pdftex.def Info: ../images/f_feature_deep_tp.png  used on input line 73
+5.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/g_spectrum_shallow_tp.png, id=885, 240.9pt x 135.50626pt>
+<../images/g_spectrum_shallow_tp.png, id=977, 240.9pt x 135.50626pt>
 File: ../images/g_spectrum_shallow_tp.png Graphic file (type png)
 <use ../images/g_spectrum_shallow_tp.png>
 Package pdftex.def Info: ../images/g_spectrum_shallow_tp.png  used on input lin
-e 765.
+e 736.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/h_spectrum_deep_tp.png, id=886, 240.9pt x 135.50626pt>
+<../images/h_spectrum_deep_tp.png, id=978, 240.9pt x 135.50626pt>
 File: ../images/h_spectrum_deep_tp.png Graphic file (type png)
 <use ../images/h_spectrum_deep_tp.png>
 Package pdftex.def Info: ../images/h_spectrum_deep_tp.png  used on input line 7
-66.
+37.
 (pdftex.def)             Requested size: 48.78197pt x 48.78427pt.
-<../images/prediction_tp_baseline_clip.png, id=887, 701.7417pt x 704.27115pt>
+<../images/prediction_tp_baseline_clip.png, id=979, 701.7417pt x 704.27115pt>
 File: ../images/prediction_tp_baseline_clip.png Graphic file (type png)
 <use ../images/prediction_tp_baseline_clip.png>
 Package pdftex.def Info: ../images/prediction_tp_baseline_clip.png  used on inp
-ut line 767.
+ut line 738.
 (pdftex.def)             Requested size: 48.78429pt x 48.77744pt.
-<../images/prediction_tp_improved_clip.png, id=888, 699.93495pt x 701.019pt>
+<../images/prediction_tp_improved_clip.png, id=980, 699.93495pt x 701.019pt>
 File: ../images/prediction_tp_improved_clip.png Graphic file (type png)
 <use ../images/prediction_tp_improved_clip.png>
 Package pdftex.def Info: ../images/prediction_tp_improved_clip.png  used on inp
-ut line 768.
+ut line 739.
 (pdftex.def)             Requested size: 48.77617pt x 48.77682pt.
 
 
@@ -1523,163 +1355,217 @@ proved_clip.png> <../images/gt_tp_clip.png> <../images/heatmap_tp_baseline.png
 _shallow_tp.png (PNG copy)> <../images/f_feature_deep_tp.png (PNG copy)> <../im
 ages/g_spectrum_shallow_tp.png (PNG copy)> <../images/h_spectrum_deep_tp.png (P
 NG copy)> <../images/prediction_tp_baseline_clip.png> <../images/prediction_tp_
-improved_clip.png>] (./paper.bbl)
+improved_clip.png>] (./paper.bbl
+
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 7
+0.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `pcr' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Underfull \hbox (badness 10000) in paragraph at lines 93--99
+\OT1/ptm/m/n/10 (+20) URL [][]$\OT1/pcr/m/n/10 https : / / www . sciencedirect 
+. com /
+ []
+
+
 
 [11
 
 
 
+])
+
+
+
+[12
 
 ]
 
-[12]
-<../images/0000001_02999_d_0000005_original_image.png, id=929, 578.16pt x 325.2
-15pt>
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+
+[13
+
+]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<../images/0000001_02999_d_0000005_original_image.png, id=1038, 578.16pt x 325.
+215pt>
 File: ../images/0000001_02999_d_0000005_original_image.png Graphic file (type p
 ng)
 <use ../images/0000001_02999_d_0000005_original_image.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_original_image.png  
-used on input line 972.
+used on input line 943.
 (pdftex.def)             Requested size: 102.44598pt x 57.6231pt.
-<../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png, id=930, 658.6206
-pt x 332.442pt>
+<../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png, id=1039, 658.620
+6pt x 332.442pt>
 File: ../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png Graphic file
  (type png)
 <use ../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_fft_magnitude_spectr
-um.png  used on input line 973.
+um.png  used on input line 944.
 (pdftex.def)             Requested size: 117.08008pt x 59.09636pt.
-<../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png, id=931, 658.62
-06pt x 337.7418pt>
-File: ../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png Graphic fi
-le (type png)
-<use ../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png>
-Package pdftex.def Info: ../images/0000001_02999_d_0000005_wavelet_high_freq_en
-ergy.png  used on input line 974.
-(pdftex.def)             Requested size: 117.08008pt x 60.03848pt.
-<../images/0000001_02999_d_0000005_loggabor_final_enhanced.png, id=932, 658.620
-6pt x 332.442pt>
+<../images/0000001_02999_d_0000005_loggabor_final_enhanced.png, id=1040, 658.62
+06pt x 332.442pt>
 File: ../images/0000001_02999_d_0000005_loggabor_final_enhanced.png Graphic fil
 e (type png)
 <use ../images/0000001_02999_d_0000005_loggabor_final_enhanced.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_loggabor_final_enhan
-ced.png  used on input line 975.
+ced.png  used on input line 945.
 (pdftex.def)             Requested size: 117.08008pt x 59.09636pt.
-<../images/0000001_02999_d_0000005_loggabor_orient_0.png, id=933, 661.9932pt x 
-332.442pt>
+<../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png, id=1041, 658.6
+206pt x 337.7418pt>
+File: ../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png Graphic fi
+le (type png)
+<use ../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png>
+Package pdftex.def Info: ../images/0000001_02999_d_0000005_wavelet_high_freq_en
+ergy.png  used on input line 946.
+(pdftex.def)             Requested size: 117.08008pt x 60.03848pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[14]
+<../images/0000001_02999_d_0000005_loggabor_orient_0.png, id=1047, 661.9932pt x
+ 332.442pt>
 File: ../images/0000001_02999_d_0000005_loggabor_orient_0.png Graphic file (typ
 e png)
 <use ../images/0000001_02999_d_0000005_loggabor_orient_0.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_loggabor_orient_0.pn
-g  used on input line 987.
+g  used on input line 958.
 (pdftex.def)             Requested size: 117.08008pt x 58.792pt.
-<../images/0000001_02999_d_0000005_loggabor_orient_45.png, id=934, 661.9932pt x
- 332.442pt>
+<../images/0000001_02999_d_0000005_loggabor_orient_45.png, id=1048, 661.9932pt 
+x 332.442pt>
 File: ../images/0000001_02999_d_0000005_loggabor_orient_45.png Graphic file (ty
 pe png)
 <use ../images/0000001_02999_d_0000005_loggabor_orient_45.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_loggabor_orient_45.p
-ng  used on input line 988.
+ng  used on input line 959.
 (pdftex.def)             Requested size: 117.08008pt x 58.792pt.
-<../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png, id=935,
- 658.6206pt x 332.442pt>
+<../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png, id=1049
+, 658.6206pt x 332.442pt>
 File: ../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png Gra
 phic file (type png)
 <use ../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_loggabor_orientation
-_aggregated.png  used on input line 989.
+_aggregated.png  used on input line 960.
 (pdftex.def)             Requested size: 117.08008pt x 59.09636pt.
 File: ../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png Graphic fi
 le (type png)
 <use ../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png>
 Package pdftex.def Info: ../images/0000001_02999_d_0000005_wavelet_high_freq_en
-ergy.png  used on input line 990.
+ergy.png  used on input line 961.
 (pdftex.def)             Requested size: 117.08008pt x 60.03848pt.
 
 
-[13 <../images/0000001_02999_d_0000005_original_image.png> <../images/0000001_0
-2999_d_0000005_fft_magnitude_spectrum.png> <../images/0000001_02999_d_0000005_w
-avelet_high_freq_energy.png> <../images/0000001_02999_d_0000005_loggabor_final_
-enhanced.png> <../images/0000001_02999_d_0000005_loggabor_orient_0.png> <../ima
-ges/0000001_02999_d_0000005_loggabor_orient_45.png> <../images/0000001_02999_d_
-0000005_loggabor_orientation_aggregated.png>]
-<../images/a2_append/gt_1.jpg, id=961, 963.6pt x 542.025pt>
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Underfull \vbox (badness 1755) has occurred while \output is active []
+
+
+
+[15 <../images/0000001_02999_d_0000005_original_image.png> <../images/0000001_0
+2999_d_0000005_fft_magnitude_spectrum.png> <../images/0000001_02999_d_0000005_l
+oggabor_final_enhanced.png> <../images/0000001_02999_d_0000005_wavelet_high_fre
+q_energy.png>]
+<../images/a2_append/gt_1.jpg, id=1073, 963.6pt x 542.025pt>
 File: ../images/a2_append/gt_1.jpg Graphic file (type jpg)
 <use ../images/a2_append/gt_1.jpg>
-Package pdftex.def Info: ../images/a2_append/gt_1.jpg  used on input line 1096.
+Package pdftex.def Info: ../images/a2_append/gt_1.jpg  used on input line 1068.
 
 (pdftex.def)             Requested size: 92.68745pt x 52.12975pt.
-<../images/a2_append/gt_2.jpg, id=962, 1365.1pt x 767.86874pt>
+<../images/a2_append/gt_2.jpg, id=1074, 1365.1pt x 767.86874pt>
 File: ../images/a2_append/gt_2.jpg Graphic file (type jpg)
 <use ../images/a2_append/gt_2.jpg>
-Package pdftex.def Info: ../images/a2_append/gt_2.jpg  used on input line 1097.
+Package pdftex.def Info: ../images/a2_append/gt_2.jpg  used on input line 1069.
 
 (pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
-<../images/a2_append/gt_3.jpg, id=963, 963.6pt x 542.025pt>
+<../images/a2_append/gt_3.jpg, id=1075, 963.6pt x 542.025pt>
 File: ../images/a2_append/gt_3.jpg Graphic file (type jpg)
 <use ../images/a2_append/gt_3.jpg>
-Package pdftex.def Info: ../images/a2_append/gt_3.jpg  used on input line 1098.
+Package pdftex.def Info: ../images/a2_append/gt_3.jpg  used on input line 1070.
 
 (pdftex.def)             Requested size: 92.68745pt x 52.12975pt.
-<../images/a2_append/gt_4.jpg, id=964, 1365.1pt x 767.86874pt>
+<../images/a2_append/gt_4.jpg, id=1076, 1365.1pt x 767.86874pt>
 File: ../images/a2_append/gt_4.jpg Graphic file (type jpg)
 <use ../images/a2_append/gt_4.jpg>
-Package pdftex.def Info: ../images/a2_append/gt_4.jpg  used on input line 1099.
+Package pdftex.def Info: ../images/a2_append/gt_4.jpg  used on input line 1071.
 
 (pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
-<../images/a2_append/gt_5.jpg, id=965, 1365.1pt x 767.86874pt>
+<../images/a2_append/gt_5.jpg, id=1077, 1365.1pt x 767.86874pt>
 File: ../images/a2_append/gt_5.jpg Graphic file (type jpg)
 <use ../images/a2_append/gt_5.jpg>
-Package pdftex.def Info: ../images/a2_append/gt_5.jpg  used on input line 1100.
+Package pdftex.def Info: ../images/a2_append/gt_5.jpg  used on input line 1072.
 
 (pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
-<../images/a2_append/pred_1.jpg, id=966, 963.6pt x 542.025pt>
+<../images/a2_append/pred_1.jpg, id=1078, 963.6pt x 542.025pt>
 File: ../images/a2_append/pred_1.jpg Graphic file (type jpg)
 <use ../images/a2_append/pred_1.jpg>
-Package pdftex.def Info: ../images/a2_append/pred_1.jpg  used on input line 110
-1.
-(pdftex.def)             Requested size: 92.68745pt x 52.12975pt.
-<../images/a2_append/pred_2.jpg, id=967, 1365.1pt x 767.86874pt>
-File: ../images/a2_append/pred_2.jpg Graphic file (type jpg)
-<use ../images/a2_append/pred_2.jpg>
-Package pdftex.def Info: ../images/a2_append/pred_2.jpg  used on input line 110
-2.
-(pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
-<../images/a2_append/pred_3.jpg, id=968, 963.6pt x 542.025pt>
-File: ../images/a2_append/pred_3.jpg Graphic file (type jpg)
-<use ../images/a2_append/pred_3.jpg>
-Package pdftex.def Info: ../images/a2_append/pred_3.jpg  used on input line 110
+Package pdftex.def Info: ../images/a2_append/pred_1.jpg  used on input line 107
 3.
 (pdftex.def)             Requested size: 92.68745pt x 52.12975pt.
-<../images/a2_append/pred_4.jpg, id=969, 1365.1pt x 767.86874pt>
-File: ../images/a2_append/pred_4.jpg Graphic file (type jpg)
-<use ../images/a2_append/pred_4.jpg>
-Package pdftex.def Info: ../images/a2_append/pred_4.jpg  used on input line 110
+<../images/a2_append/pred_2.jpg, id=1079, 1365.1pt x 767.86874pt>
+File: ../images/a2_append/pred_2.jpg Graphic file (type jpg)
+<use ../images/a2_append/pred_2.jpg>
+Package pdftex.def Info: ../images/a2_append/pred_2.jpg  used on input line 107
 4.
 (pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
-<../images/a2_append/pred_5.jpg, id=970, 1365.1pt x 767.86874pt>
+<../images/a2_append/pred_3.jpg, id=1080, 963.6pt x 542.025pt>
+File: ../images/a2_append/pred_3.jpg Graphic file (type jpg)
+<use ../images/a2_append/pred_3.jpg>
+Package pdftex.def Info: ../images/a2_append/pred_3.jpg  used on input line 107
+5.
+(pdftex.def)             Requested size: 92.68745pt x 52.12975pt.
+<../images/a2_append/pred_4.jpg, id=1081, 1365.1pt x 767.86874pt>
+File: ../images/a2_append/pred_4.jpg Graphic file (type jpg)
+<use ../images/a2_append/pred_4.jpg>
+Package pdftex.def Info: ../images/a2_append/pred_4.jpg  used on input line 107
+6.
+(pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
+<../images/a2_append/pred_5.jpg, id=1082, 1365.1pt x 767.86874pt>
 File: ../images/a2_append/pred_5.jpg Graphic file (type jpg)
 <use ../images/a2_append/pred_5.jpg>
-Package pdftex.def Info: ../images/a2_append/pred_5.jpg  used on input line 110
-5.
+Package pdftex.def Info: ../images/a2_append/pred_5.jpg  used on input line 107
+7.
 (pdftex.def)             Requested size: 92.68745pt x 52.12767pt.
 
-
-[14 <../images/a2_append/gt_1.jpg> <../images/a2_append/gt_2.jpg> <../images/a2
-_append/gt_3.jpg> <../images/a2_append/gt_4.jpg> <../images/a2_append/gt_5.jpg>
- <../images/a2_append/pred_1.jpg> <../images/a2_append/pred_2.jpg> <../images/a
-2_append/pred_3.jpg> <../images/a2_append/pred_4.jpg> <../images/a2_append/pred
-_5.jpg>]
-Overfull \hbox (23.12442pt too wide) in paragraph at lines 1131--1186
+Overfull \hbox (23.12442pt too wide) in paragraph at lines 1103--1158
  [][] 
  []
 
 
-Package natbib Warning: There were undefined citations.
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[15] (./paper.aux)
+[16 <../images/0000001_02999_d_0000005_loggabor_orient_0.png> <../images/000000
+1_02999_d_0000005_loggabor_orient_45.png> <../images/0000001_02999_d_0000005_lo
+ggabor_orientation_aggregated.png>]
+
+[17 <../images/a2_append/gt_1.jpg> <../images/a2_append/gt_2.jpg> <../images/a2
+_append/gt_3.jpg> <../images/a2_append/gt_4.jpg> <../images/a2_append/gt_5.jpg>
+ <../images/a2_append/pred_1.jpg> <../images/a2_append/pred_2.jpg> <../images/a
+2_append/pred_3.jpg> <../images/a2_append/pred_4.jpg> <../images/a2_append/pred
+_5.jpg>]
+
+[18]
+
+[19] (./paper.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1693,11 +1579,11 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 29409 strings out of 473190
- 549667 string characters out of 5715799
- 1018238 words of memory out of 5000000
- 51534 multiletter control sequences out of 15000+600000
- 647994 words of font info for 499 fonts, out of 8000000 for 9000
+ 29557 strings out of 473190
+ 552207 string characters out of 5715799
+ 1028963 words of memory out of 5000000
+ 51624 multiletter control sequences out of 15000+600000
+ 649508 words of font info for 511 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  79i,17n,80p,1737b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -1708,22 +1594,23 @@ sr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr
 /local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/l
 ocal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/l
 ocal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/loc
-al/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/
-texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/tex
-live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texliv
-e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive
-/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2
-025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/202
-5/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/
-texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2
-025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texli
-ve/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/
-texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist
-/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/typ
-e1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (15 pages, 80319792 bytes).
+al/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/
+texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/tex
+live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2
+025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/20
+25/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2025
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/tex
+mf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2025
+/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/
+2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/tex
+mf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fo
+nts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/
+urw/times/utmri8a.pfb>
+Output written on paper.pdf (19 pages, 80373925 bytes).
 PDF statistics:
- 1094 PDF objects out of 1200 (max. 8388607)
- 91 named destinations out of 1000 (max. 500000)
+ 1238 PDF objects out of 1440 (max. 8388607)
+ 131 named destinations out of 1000 (max. 500000)
  146655 words of extra memory for PDF output out of 154059 (max. 10000000)
 
