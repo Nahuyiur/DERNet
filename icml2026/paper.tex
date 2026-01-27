@@ -1164,6 +1164,91 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
 % prefer a one-column appendix, or can be removed if you prefer a two-column
 % appendix.  Apart from this possible change, the style (font size, spacing,
 % margins, page numbering, etc.) should be kept the same as the main body.
+
+\section{Appendix H: Detailed Formulations for WDG}
+\label{sec:appendix_wdg_details}
+
+This appendix provides the complete mathematical formulations for the Wavelet-Difference Gate (WDG) module, including the Haar wavelet transform and the Re-parameterized Central-Difference Convolution (RepCDC).
+
+\subsection{Haar Discrete Wavelet Transform}
+
+The 2D Haar DWT decomposes each spatial $2{\times}2$ block into four subbands using the Haar matrix $\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix}$. For each channel $c$ and spatial location $(u,v)$, the forward and inverse transforms are:
+\begin{equation}
+\label{eq:haar_dwt_idwt_appendix}
+\begin{aligned}
+\mathbf{S}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2\,\mathbf{X}^{(c)}_{u,v}\,\mathbf{H}_2^{\top} \quad \text{(DWT)},\\
+\mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2 \quad \text{(IDWT)},
+\end{aligned}
+\end{equation}
+where $\mathbf{X}^{(c)}_{u,v} \in \mathbb{R}^{2\times 2}$ is the local spatial block and $\mathbf{S}^{(c)}_{u,v} = \begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. Expanding the matrix multiplication yields the element-wise expressions:
+\begin{equation}
+\begin{aligned}
+\mathbf{x}_{LL} &= \tfrac{1}{2}(x_{00} + x_{01} + x_{10} + x_{11}), \\
+\mathbf{x}_{LH} &= \tfrac{1}{2}(x_{00} - x_{01} + x_{10} - x_{11}), \\
+\mathbf{x}_{HL} &= \tfrac{1}{2}(x_{00} + x_{01} - x_{10} - x_{11}), \\
+\mathbf{x}_{HH} &= \tfrac{1}{2}(x_{00} - x_{01} - x_{10} + x_{11}),
+\end{aligned}
+\end{equation}
+where $x_{ij}$ denotes the pixel at row $i$, column $j$ within the $2{\times}2$ block. The LL subband is a local average (low-pass), while LH, HL, and HH capture horizontal, vertical, and diagonal gradients (high-pass) respectively.
+
+\subsection{Re-parameterized Central-Difference Convolution (RepCDC)}
+
+RepCDC enhances edge sensitivity by modifying the center coefficient of a standard $3{\times}3$ convolution kernel. Let $\mathbf{W} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}} \times 3 \times 3}$ be the base kernel and $\boldsymbol{\theta} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}}}$ be a learnable center-difference parameter. The output at spatial location $(p,q)$ for output channel $o$ is:
+\begin{equation}
+\label{eq:wdg_repcdc_appendix}
+\mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
+\end{equation}
+where $\mathbf{z}$ is the input feature map. This is equivalent to constructing an effective kernel $\widetilde{\mathbf{W}}$ where:
+\begin{equation}
+\widetilde{\mathbf{W}}^{(o,c)}_{i,j} = 
+\begin{cases}
+\mathbf{W}^{(o,c)}_{0,0} - \boldsymbol{\theta}^{(o,c)}, & \text{if } i=j=0, \\
+\mathbf{W}^{(o,c)}_{i,j}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+By subtracting the center value, RepCDC emphasizes the difference between the center pixel and its neighbors, effectively embedding a gradient operator into the convolution. During deployment, $\widetilde{\mathbf{W}}$ is precomputed and used as a standard convolution kernel, incurring no additional inference cost.
+
+\section{Appendix I: Detailed Formulations for LGE}
+\label{sec:appendix_lge_details}
+
+This appendix provides the complete mathematical formulations for the Log-Gabor Enhancer (LGE) module, including the Log-Gabor filter construction and the WTConv variant.
+
+\subsection{Log-Gabor Filter Construction}
+
+The Log-Gabor kernel $\mathbf{g}_{s,k}$ is constructed in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term. For orientation index $k \in \{0,\ldots,K{-}1\}$ and scale index $s \in \{0,\ldots,S{-}1\}$:
+\begin{equation}
+\label{eq:loggabor_appendix}
+\begin{gathered}
+(u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
+r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
+\mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{[\log(r/\rho_s)]^{2}}{2\,[\log 2]^{2}}\right)\cos\theta,
+\end{gathered}
+\end{equation}
+where $\phi_k = k\pi/K$ is the orientation angle, $\rho_s = 0.5 + s \cdot 0.3$ is the scale parameter, and $\varepsilon$ is a small constant for numerical stability. The denominator $2[\log 2]^2 \approx 0.961$ arises from setting the bandwidth parameter $\sigma = 2\rho_s$, which yields one octave of frequency coverage per scale.
+
+The Log-Gabor function has two key properties that distinguish it from hand-crafted edge filters:
+\begin{itemize}
+    \item \textbf{Zero DC response}: The log-normal envelope naturally excludes the DC component, preventing the filter from responding to uniform regions.
+    \item \textbf{Optimal bandwidth}: The symmetric Gaussian profile in log-frequency space provides uniform coverage across scales, avoiding the bandwidth asymmetry of standard Gabor filters.
+\end{itemize}
+
+\subsection{Wavelet-Transform Convolution (WTConv)}
+
+LGE-W replaces the local mixing operator $f_{\mathrm{mix}}$ with a Wavelet-Transform Convolution (WTConv), which performs multi-level subband mixing in the Haar domain:
+\begin{equation}
+\label{eq:wtconv_appendix}
+\mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathcal{D}_0$: depthwise convolution in the spatial domain (kernel size $5{\times}5$)
+    \item $\mathcal{D}_{4,i}$: grouped depthwise convolutions over the four wavelet subbands at level $i$
+    \item $L$: number of wavelet decomposition levels
+    \item $\mathcal{S}_0$: learnable scale for the base path (initialized to $1.0$)
+    \item $\mathcal{S}_i$: learnable scales for wavelet levels (initialized to $0.1$)
+\end{itemize}
+The base path provides direct spatial-domain processing, while the wavelet path enables frequency-selective refinement with adaptive scaling. By operating in the wavelet domain, WTConv achieves a larger effective receptive field than a standard convolution of the same kernel size, making it particularly effective at the highest-resolution neck layer where context aggregation is most beneficial for small object detection.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
