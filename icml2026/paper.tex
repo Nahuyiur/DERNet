@@ -175,7 +175,7 @@
   % Abstracts must be a single paragraph, ideally between 4--6 sentences long.
   % Gross violations will trigger corrections at the camera-ready phase.
 
-Efficient small object detection is bottlenecked by the inherent feature scarcity of tiny targets, which is further aggravated by operations of spatial-domain detectors that indiscriminately discard critical high-frequency details. Recovering these fragile cues within the spatial domain is notoriously difficult, as it often requires computationally expensive architectural upscaling that inadvertently amplifies background noise. To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral} feature processing, introducing a holistic solution with the following novelty: (1) A versatile \textbf{Frequency-Guided Feature Representation framework} that generalizes across diverse detector architectures (both CNN and Transformer-based), offering a robust alternative to spatial-only feature extraction; (2) The \textbf{Decompose--Enhance--Reconstruct (DER)} operator, instantiated via three \textbf{lightweight, plug-and-play} modules---Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Driven Head (FDHead)---to systematically inject frequency-aware modulation into the backbone, neck, and head. Crucially, this mechanism decouples feature modeling from resolution reduction, capturing discriminative high-frequency components to enable accurate localization with significantly reduced parameter redundancy; (3) Extensive validation on multi-domain benchmarks (VisDrone, UAVDT, TinyPerson, DOTA v1) demonstrating consistent gains. Notably, our proposed \textbf{DERNet} series outperforms YOLOv11 models under the same scale while requiring \textbf{only 1/6 of the parameters}, backed by rigorous spectral diagnostics and error decomposition analysis.
+Efficient small object detection is bottlenecked by the inherent feature scarcity of tiny targets, which is further aggravated by operations of spatial-domain detectors that indiscriminately discard critical high-frequency details. Recovering these fragile cues within the spatial domain is notoriously difficult, as it often requires computationally expensive architectural upscaling that inadvertently amplifies background noise. To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral} feature processing, introducing a holistic solution with the following novelty: (1) A versatile \textbf{Frequency-Guided Feature Representation framework} that generalizes across diverse detector architectures (both CNN and Transformer-based), offering a robust alternative to spatial-only feature extraction; (2) The \textbf{Decompose--Enhance--Reconstruct (DER)} operator, instantiated via three \textbf{lightweight, plug-and-play} modules---Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Driven Head (FDHead)---to systematically inject frequency-aware modulation into the backbone, neck, and head. Crucially, this mechanism decouples feature modeling from resolution reduction, capturing discriminative high-frequency components to enable accurate localization with significantly reduced parameter redundancy; (3) Extensive validation on multi-domain benchmarks (VisDrone2019, UAVDT, TinyPerson, DOTA v1) demonstrating consistent gains. Notably, our proposed \textbf{DERNet} series outperforms YOLOv11 models under the same scale while requiring \textbf{only 1/6 of the parameters}, backed by rigorous spectral diagnostics and error decomposition analysis.
 
 \end{abstract}
 
@@ -559,7 +559,7 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
 \end{table}
 
 
-\noindent Table~\ref{tab:ablation} reports a step-by-step replacement of the baseline YOLOv11-S, with baseline achieving 0.384 mAP$_{50}$ on validation and 0.311 on test. After introducing the proposed modules, each replacement yields consistent gains(over 0.013), with the most pronounced improvement appearing when FDHead is enabled, which raises the performance by over 0.03 mAP$_{50}$. With all modules replaced, the overall model reaches 0.458 mAP$_{50}$ on validation and 0.370 on test, confirming the cumulative effectiveness of the full design. The Lite variant(DERNet-S) using the C3\_Faster and channel-reduction strategy still surpasses the baseline in accuracy, while substantially reducing the model footprint to only 1.3M parameters.
+\noindent Table~\ref{tab:ablation} reports a step-by-step replacement of the baseline YOLOv11-S, with baseline achieving 0.384 mAP$_{50}$ on validation set and 0.311 on test set. After introducing the proposed modules, each replacement yields consistent gains(over 0.013), with the most pronounced improvement appearing when FDHead is enabled, which raises the performance by over 0.03 mAP$_{50}$. With all modules replaced, the overall model reaches 0.458 mAP$_{50}$ on validation set and 0.370 on test set, confirming the cumulative effectiveness of the full design. The Lite variant(DERNet-S) using the C3\_Faster and channel-reduction strategy still surpasses the baseline in accuracy, while substantially reducing the model footprint to only 1.3M parameters.
 
 
 %%-------------------
@@ -567,7 +567,7 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
 \subsection{Across-architecture Study}
 
 \begin{table*}[t]
-  \caption{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTA v1. Superscript \textsuperscript{\tiny +} denotes the modified version. Improvements ($\Delta\geq0.005$) are highlighted with progressively deeper colors for every $+0.005$ increase.}
+  \caption{Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTA v1. Superscript \textsuperscript{\tiny +} denotes the modified version. Improvements ($\Delta\geq0.005$) are highlighted with progressively deeper colors for every $+0.005$ increase.}
   \label{tab:across_arch}
   \centering
   \setlength\tabcolsep{0.1pt}
@@ -580,7 +580,7 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
     & \multicolumn{7}{c}{\tiny\textbf{Performance/mAP50}}
     & \multicolumn{5}{c}{\tiny\textbf{Efficiency}} \\[-2.2pt]
     \cmidrule(lr){2-8}\cmidrule(lr){9-13}
-    & \multicolumn{2}{l}{\textbf{VisDrone}}
+    & \multicolumn{2}{l}{\textbf{VisDrone2019}}
     & \multicolumn{2}{l}{\textbf{UAVDT}}
     & \multicolumn{2}{l}{\textbf{TinyPerson}}
     & \multicolumn{1}{l}{\textbf{DOTA v1}}
@@ -666,7 +666,7 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
     \vspace{-1mm}
     \end{table*}
     
-    \noindent Table~\ref{tab:across_arch} shows that the proposed frequency-guided modules generalize well across detector families. For lightweight YOLO-style models, DERNet-S yields consistent gains on small-object benchmarks (e.g., VisDrone val: 0.384 $\rightarrow$ 0.398, TinyPerson val: 0.264 $\rightarrow$ 0.298) while keeping the model compact (1.3M params). For transformer-based detectors, RT-DETR-R18\textsuperscript{\tiny +} improves UAVDT by +0.075/+0.058 (val/test) and TinyPerson test by +0.045, and simultaneously reduces Params/GFLOPs (20.1M/61.2 $\rightarrow$ 13.8M/45.4), demonstrating robust accuracy gains with favorable efficiency.
+    \noindent Table~\ref{tab:across_arch} demonstrates that the proposed frequency-guided modules exhibit strong generalization capabilities across diverse detector architectures. For YOLO-style models, DERNet-S achieves notable improvements on small-object benchmarks, with VisDrone2019 validation set mAP$_{50}$ improved by 0.014 and TinyPerson validation set mAP$_{50}$ improved by 0.034. RTMDet-R2 variants achieve the most substantial improvements, with RTMDet-R2-S\textsuperscript{\tiny +} showing remarkable gains of 0.094 mAP$_{50}$ on VisDrone2019 validation set and 0.076 mAP$_{50}$ on TinyPerson test set, achieving a 34.8\% parameter reduction from 11.2M to 7.3M. PP-PicoDet variants also show consistent performance gains with reduced model complexity. For transformer-based detectors, RT-DETR series achieves substantial accuracy improvements, with RT-DETR-R18\textsuperscript{\tiny +} improving UAVDT validation set mAP$_{50}$ by 0.075, while parameters decrease from 20.1M to 13.8M, representing a 31.3\% reduction, and GFLOPs are lowered by 25.8\% , demonstrating robust accuracy gains with favorable efficiency.
   
 
 \subsection{Comparison with State-of-the-art}
@@ -727,14 +727,14 @@ We employ TIDE to decompose detection errors into distinct categories (Table~\re
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 
-We analyze high-frequency preservation across network layers on VisDrone val (Left) and TinyPerson val (Right) datasets. Feature maps from backbone, neck, and head layers are transformed via 2D FFT to frequency domain, where spectral magnitude is computed and averaged across channels. Frequency bands are partitioned with thresholds at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius, and the high-frequency energy ratio (high-frequency energy / total energy) quantifies detail retention capability.
+We analyze high-frequency preservation across network layers on VisDrone2019 validation set (Left) and TinyPerson validation set (Right). Feature maps from backbone, neck, and head layers are transformed via 2D FFT to frequency domain, where spectral magnitude is computed and averaged across channels. Frequency bands are partitioned with thresholds at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius, and the high-frequency energy ratio (high-frequency energy / total energy) quantifies detail retention capability.
 
 Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to Head P3/P2). The metric reflects the model's capacity to preserve fine-grained details essential for small object detection. Our improved models maintain approximately \textbf{0.05} higher high-frequency energy ratio at Backbone-P5 compared to baselines, and sustain ratios between \textbf{0.85-1.0} in Neck and Head layers, demonstrating superior high-frequency preservation and validating the effectiveness of our frequency-guided modules.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
-  \caption{High-Frequency Ratio Analysis on VisDrone val(Left) and TinyPerson val(Right).}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
   \label{fig:frequency_ratio}
 \end{figure}
 
@@ -772,7 +772,7 @@ Our extensive empirical evaluation yields two critical findings. First, spectral
 \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_tp_improved_clip.png} \\[0.7ex]
 \textbf{GT} & \textbf{Heatmaps (Baseline)} & \textbf{Heatmaps (DERNet-S)} & \textbf{Feature (Baseline)} & \textbf{Feature (DERNet-S)} & \textbf{Spectrum (Baseline)} & \textbf{Spectrum (DERNet-S)} & \textbf{Results (Baseline)} & \textbf{Results (DERNet-S)} \\
 \end{tabular}
-\caption{Visualization comparison between baseline and improved models on VisDrone (top row) and TinyPerson (bottom row).}
+\caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
 \label{fig:visualization}
 \end{figure*}
 
@@ -807,11 +807,11 @@ This paper presents work whose goal is to advance the field of Machine Learning.
 \section{Appendix A: Stability Analysis}
 \label{sec:appendix_a_stability}
 
-We evaluate the training stability and reproducibility of DER-enhanced models by monitoring loss convergence and gradient statistics across multiple training runs with different random seeds. To assess reproducibility, we conduct three independent training runs for YOLOv11-S/M and DERNet-S/M models on VisDrone validation set, reporting the mean and standard deviation of key metrics including precision (P), recall (R), small object AP (AP$_S$), and AP at IoU=0.5 (AP$_{50}$). Our experiments demonstrate that the frequency-guided representation learner maintains stable training dynamics with consistent convergence patterns.
+We evaluate the training stability and reproducibility of DER-enhanced models by monitoring loss convergence and gradient statistics across multiple training runs with different random seeds. To assess reproducibility, we conduct three independent training runs for YOLOv11-S/M and DERNet-S/M models on VisDrone2019 validation set, reporting the mean and standard deviation of key metrics including precision (P), recall (R), small object AP (AP$_S$), and AP at IoU=0.5 (AP$_{50}$). Our experiments demonstrate that the frequency-guided representation learner maintains stable training dynamics with consistent convergence patterns.
 
 \begin{table}[h]
 \centering
-\caption{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone validation set. Results are reported as mean${\pm}$std over three runs.}
+\caption{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone2019 validation set. Results are reported as mean${\pm}$std over three runs.}
 \label{tab:stability}
 \vspace{0.1cm}
 \resizebox{0.95\columnwidth}{!}{%
@@ -979,7 +979,7 @@ For \textbf{RT-DETR-R18/R50}, despite its Transformer encoder--decoder architect
         \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_final_enhanced.png} \\[0.7ex]
         \tiny \textbf{(a) Original} & \tiny \textbf{(b) FFT} & \tiny \textbf{(c) Wavelet} & \tiny \textbf{(d) Log-Gabor}
     \end{tabular}
-    \caption{Qualitative comparison of frequency-domain methods on a VisDrone image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Wavelet high-frequency energy map (spatially localized, aligns with boundaries); (d) Log-Gabor final enhanced response (spatially localized, multi-directional).}
+    \caption{Qualitative comparison of frequency-domain methods on a VisDrone2019 image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Wavelet high-frequency energy map (spatially localized, aligns with boundaries); (d) Log-Gabor final enhanced response (spatially localized, multi-directional).}
     \label{fig:freq_qualitative}
 \end{figure*}
 
@@ -998,7 +998,7 @@ For \textbf{RT-DETR-R18/R50}, despite its Transformer encoder--decoder architect
     \label{fig:loggabor_orientations}
 \end{figure*}
 
-We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \textbf{Log-Gabor} in the neck (LGE/LGE-W) via qualitative visualizations and quantitative analyses on VisDrone images. 
+We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \textbf{Log-Gabor} in the neck (LGE/LGE-W) via qualitative visualizations and quantitative analyses on VisDrone2019 images. 
 
 \subsection{Qualitative Visualization Results}
 
@@ -1010,7 +1010,7 @@ Table~\ref{tab:freq_quantitative} shows that wavelet achieves the lowest FLOPs (
 
 \begin{table}[h]
 \centering
-\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone images (1080×1920). FLOPs are estimated; time is measured on CPU (warmup + 5 runs per image).}
+\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). FLOPs are estimated; time is measured on CPU (warmup + 5 runs per image).}
 \label{tab:freq_quantitative}
 \vspace{0.1cm}
 \small
