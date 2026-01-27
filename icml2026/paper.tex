@@ -247,16 +247,11 @@ Despite these advances, existing designs remain \emph{task- or component-specifi
 
 \subsection{Overall Framework}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{framework.pdf}
-\caption{Overall framework of our frequency-guided representation learner.}
-\label{fig:framework}
-\end{figure}
-
 Small object detection is inherently challenging due to the scarcity of spatial information, as small objects occupy few pixels and are dominated by high-frequency cues such as edges and fine textures. Figure~\ref{fig:framework} illustrates our overall framework, which applies the DER operator at three key locations: the backbone, neck, and head. However, modern detectors suffer from three key issues: (i) backbone downsampling implicitly acts as a low-pass filter, (ii) multi-scale fusion in the neck smooths boundaries, and (iii) the head’s regression gradients are weakened when boundary information is diluted. 
 
 To address these challenges, we propose a frequency-domain solution based on the principle of \emph{decomposing features into low and high-frequency components, selectively enhancing them, and reconstructing or injecting the enhanced signals back into the feature stream}. This solution can be captured by the \textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) operator}.
+
+
 
 \noindent\textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) Operator.}  
 Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, we decompose it into low- and high-frequency components using $\mathcal{D}$, enhance the components via $\mathcal{E}_{L}$ and $\mathcal{E}_{H}$, and finally reconstruct the enhanced features through $\mathcal{R}$:
@@ -288,6 +283,12 @@ Given a baseline detector with backbone $\mathcal{B}$, neck $\mathcal{N}$, and h
 \end{equation}
 Where $\mathcal{W}$, $\mathcal{E}$, and $\mathcal{H}_{\mathrm{FD}}$ represent the concrete DER instantiations for the backbone, neck, and head, respectively, and $\mathcal{S}_\mathcal{B}$ denotes the set of backbone stages where WDG is applied.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{framework.pdf}
+\caption{Overall framework of our Frequency-Guided Feature Representation Learner.}
+\label{fig:framework}
+\end{figure*}
 
 \subsection{Wavelet-Difference Gate (WDG)}
 
