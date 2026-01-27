@@ -483,10 +483,7 @@ The experimental configuration of hardware and software, for training and testin
     \end{tabular}
 \end{table}
 %这个表格需要调整大小/格式
-For YOLO-style architectures, models are trained for 300 epochs with an input resolution of $640 \times 640$ and batch size 16, using SGD optimization. Unless otherwise specified, Mosaic augmentation is enabled throughout training; we use 4 dataloader workers and disable AMP.
-
-For RTMDet models, training is conducted for 200 epochs with an input resolution of $1024 \times 1024$ and batch size 8, using AdamW optimization with weight decay 0.116. We employ a linear warmup followed by cosine annealing learning rate schedule. Data augmentation includes random flipping (horizontal, vertical, and diagonal with probability 0.75) and random rotation (angle range 180° with probability 0.5); we use 8 dataloader workers.
-
+For YOLO-style architectures, models are trained for 300 epochs with an input resolution of $640 \times 640$ and batch size 16, using SGD optimization. Unless otherwise specified, Mosaic augmentation is enabled throughout training; we use 4 dataloader workers and disable AMP. Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR models are detailed in Appendix~\ref{sec:appendix_g_training_configs}.
 
 %%---------------------
 \section{Main Results}
@@ -665,7 +662,7 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
     \vspace{-1mm}
     \end{table*}
     
-    \noindent Table~\ref{tab:across_arch} demonstrates that the proposed frequency-guided modules exhibit strong generalization capabilities across diverse detector architectures. For YOLO-style models, DERNet-S achieves notable improvements on small-object benchmarks, with VisDrone2019 validation set mAP$_{50}$ improved by 0.014 and TinyPerson validation set mAP$_{50}$ improved by 0.034. RTMDet-R2 variants achieve the most substantial improvements, with RTMDet-R2-S\textsuperscript{\tiny +} showing remarkable gains of 0.094 mAP$_{50}$ on VisDrone2019 validation set and 0.076 mAP$_{50}$ on TinyPerson test set, achieving a 34.8\% parameter reduction from 11.2M to 7.3M. PP-PicoDet variants also show consistent performance gains with reduced model complexity. For transformer-based detectors, RT-DETR series achieves substantial accuracy improvements, with RT-DETR-R18\textsuperscript{\tiny +} improving UAVDT validation set mAP$_{50}$ by 0.075, while parameters decrease from 20.1M to 13.8M, representing a 31.3\% reduction, and GFLOPs are lowered by 25.8\% , demonstrating robust accuracy gains with favorable efficiency.
+    \noindent Table~\ref{tab:across_arch} demonstrates that the proposed frequency-guided modules exhibit strong generalization capabilities across diverse detector architectures. For YOLO-style models, DERNet-S achieves notable improvements on small-object benchmarks, with VisDrone2019 validation set mAP$_{50}$ improved by 0.014 and TinyPerson validation set mAP$_{50}$ improved by 0.034. For lightweight CNN detectors, RTMDet-R2-S\textsuperscript{\tiny +} and PP-PicoDet variants deliver substantial small-object gains while reducing complexity, for example, RTMDet-R2-S\textsuperscript{\tiny +} improves mAP$_{50}$ by 0.094 on VisDrone2019 and 0.076 on TinyPerson with a 34.8\% parameter reduction. For transformer-based detectors, RT-DETR-R18\textsuperscript{\tiny +} improves UAVDT validation set mAP$_{50}$ by 0.075 while reducing parameters by 31.3\% and GFLOPs by 25.8\%. These results indicate that our frequency-guided design offers consistent accuracy gains under tight parameter and FLOP budgets across both CNN and Transformer architectures.
   
 
 \subsection{Comparison with State-of-the-art}
@@ -722,13 +719,12 @@ For RTMDet models, training is conducted for 200 epochs with an input resolution
 \vspace{-1mm}
 \end{table*}
 
-We employ TIDE to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. The enhanced variants (marked with $^{+}$) consistently outperform their baselines: RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} shows \textbf{25.2\%} and \textbf{35.3\%} relative improvement in small bbox AP over RTMDet-T/S, while RT-DETR and PP-PicoDet variants also demonstrate reduced miss errors and improved APs. Compared to YOLOv11-S/M baseline, DERNet-S/M achieves superior performance with \textbf{4.8\%} and \textbf{14.6\%} relative reduction in miss errors, \textbf{11.1\%} and \textbf{14.0\%} improvement in localization accuracy, and \textbf{25.1\%} and \textbf{14.1\%} relative gain in small bbox AP. The frequency-guided modules effectively preserve high-frequency details, validating that explicit frequency-domain processing mitigates the common failure modes of missing small objects and imprecise localization.
+%%需要更改
+We employ TIDE to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. Our frequency-guided variants (marked with $^{+}$) consistently reduce miss errors and improve localization for small objects. Among them, the most pronounced improvements are observed for DERNet-S/M (AP$_S$ gains of \textbf{25.0\%} and \textbf{14.1\%} over YOLOv11-S/M) and RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} (\textbf{25.2\%} and \textbf{35.3\%} AP$_S$ gains over RTMDet-T/S), highlighting the advantages of our frequency-guided design.
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 
-We analyze high-frequency preservation across network layers on VisDrone2019 validation set (Left) and TinyPerson validation set (Right). Feature maps from backbone, neck, and head layers are transformed via 2D FFT to frequency domain, where spectral magnitude is computed and averaged across channels. Frequency bands are partitioned with thresholds at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius, and the high-frequency energy ratio (high-frequency energy / total energy) quantifies detail retention capability.
-
-Figure \ref{fig:frequency_ratio} shows this ratio across layers (Backbone-P3 to Head P3/P2). The metric reflects the model's capacity to preserve fine-grained details essential for small object detection. Our improved models maintain approximately \textbf{0.05} higher high-frequency energy ratio at Backbone-P5 compared to baselines, and sustain ratios between \textbf{0.85-1.0} in Neck and Head layers, demonstrating superior high-frequency preservation and validating the effectiveness of our frequency-guided modules.
+We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models stay about \textbf{0.05} higher at Backbone-P5 and within \textbf{0.85-1.0} in Neck/Head, indicating stronger detail retention for small objects.
 
 \begin{figure}[t]
   \centering
@@ -938,31 +934,31 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wis
 
 The proposed frequency-guided modules are designed with plug-and-play compatibility, enabling seamless integration into existing architectures through configuration switches without requiring source code modifications. This design philosophy ensures reproducibility and facilitates controlled ablation studies across different detector families.
 
-Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet), we follow the same design principle: \textbf{Wavelet-Difference Gate (WDG)}-style modules are attached to the backbone to enhance high-frequency cues, \textbf{Log-Gabor Enhancer (LGE)}-style modules are inserted in the neck for directional frequency filtering, and \textbf{Frequency-Driven Head (FDHead)}-style modules are applied in the detection head to gate regression features using high-frequency responses. The concrete module names in each codebase are summarized in Table~\ref{tab:unified_insertion_points}.
+Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet), we follow the same design principle: \textbf{Wavelet-Difference Gate (WDG)}-style modules replace bottleneck blocks in the backbone to enhance high-frequency cues, \textbf{Log-Gabor Enhancer (LGE)}-style modules are inserted in the neck for directional frequency filtering, and \textbf{Frequency-Driven Head (FDHead)}-style modules are applied in the detection head to gate regression features using high-frequency responses. The concrete module names in each codebase are summarized in Table~\ref{tab:unified_insertion_points}.
 
 \begin{table}[h]
 \centering
 \caption{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families.}
 \label{tab:unified_insertion_points}
 \vspace{0.1cm}
-\fontsize{8pt}{9pt}\selectfont
+\fontsize{7pt}{8pt}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}p{0.18\textwidth}p{0.26\textwidth}p{0.28\textwidth}p{0.24\textwidth}@{}}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.28\textwidth}p{0.27\textwidth}p{0.23\textwidth}@{}}
 \toprule
 \cellcolor{blue!5}\textbf{Model family} & \cellcolor{blue!5}\textbf{Backbone (WDG)} & \cellcolor{blue!5}\textbf{Neck (LGE)} & \cellcolor{blue!5}\textbf{Head (FDHead)} \\
 \midrule
-\textbf{YOLOv11 / DERNet-S/M} & WDG blocks @ P2/P3 stages & LGE filtering in FPN neck & FDHead gating @ P2 head \\
-\textbf{RTMDet-T/S} & WDG blocks @ C4/C5 stages & LGE modules @ upsampling paths & FDHead gating @ P2 level \\
-\textbf{PP-PicoDet-S/L} & WDG blocks @ P2/P3 (LCNet) & LGE filters @ FPN outputs & FDHead gating @ P2 reg branch \\
-\textbf{RT-DETR-R18/R50} & WDG blocks @ CNN backbone & LGE filtering @ encoder input proj & HF gating @ decoder query selection \\
+\textbf{YOLOv11 / DERNet-S/M} & WDG replaces bottlenecks @ P2/P3 & LGE filtering in FPN neck & FDHead gating @ P2 head \\
+\textbf{RTMDet-T/S} & WDG replaces bottlenecks @ C4/C5 & LGE modules @ upsampling paths & FDHead gating @ P2 level \\
+\textbf{PP-PicoDet-S/L} & WDG replaces bottlenecks @ P2/P3 (LCNet) & LGE filters @ FPN outputs & FDHead gating @ P2 reg branch \\
+\textbf{RT-DETR-R18/R50} & WDG replaces bottlenecks in CNN backbone & LGE filtering @ encoder input proj & HF gating @ decoder query selection \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{YOLOv11/DERNet-S/M}, \textbf{RTMDet-T/S}, and \textbf{PP-PicoDet-S/L} follow a consistent three-point integration pattern: WDG-style wavelet blocks are attached to high-resolution backbone stages to preserve small-object boundaries, LGE-style Log-Gabor modules are inserted in the neck to reweight directional high-frequency responses, and FDHead-style heads gate regression features using high-frequency cues from P2-level maps.
+\textbf{YOLOv11/DERNet-S/M}, \textbf{RTMDet-T/S}, and \textbf{PP-PicoDet-S/L} follow a consistent three-point integration pattern: WDG-style wavelet blocks replace backbone bottlenecks at high-resolution stages to preserve small-object boundaries, LGE-style Log-Gabor modules are inserted in the neck to reweight directional high-frequency responses, and FDHead-style heads gate regression features using high-frequency cues from P2-level maps.
 
-For \textbf{RT-DETR-R18/R50}, despite its Transformer encoder--decoder architecture, the frequency-guided modules are inserted at functionally equivalent positions: WDG blocks in the CNN backbone (analogous to CNN-only detectors), LGE filtering at the encoder input projection (serving a similar role as neck fusion in CNNs), and high-frequency gating before decoder query selection (matching the head-level gating in CNN detectors). This demonstrates that our frequency-guided modules can be seamlessly adapted to both CNN-based and Transformer-based architectures while maintaining consistent insertion patterns.
+For \textbf{RT-DETR-R18/R50}, despite its Transformer encoder--decoder architecture, the frequency-guided modules are inserted at functionally equivalent positions: WDG blocks replacing bottlenecks in the CNN backbone (analogous to CNN-only detectors), LGE filtering at the encoder input projection (serving a similar role as neck fusion in CNNs), and high-frequency gating before decoder query selection (matching the head-level gating in CNN detectors). This demonstrates that our frequency-guided modules can be seamlessly adapted to both CNN-based and Transformer-based architectures while maintaining consistent insertion patterns.
 
 \section{Appendix D: Justification of Frequency-Domain Method Choices}
 \label{sec:appendix_d_frequency_choice}
@@ -1091,10 +1087,6 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 
 Overall, increasing either K or S consistently increases compute and parameters, with the steepest FLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small K and S (e.g., S=1 with limited orientations) to balance efficiency and detail enhancement.
 
-\section{Appendix F: Error Analysis of Small Object Detection}
-\label{sec:appendix_f_error_analysis}
-
-Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
 \begin{figure*}[t]
   \centering
   \setlength{\tabcolsep}{0pt}
@@ -1116,6 +1108,81 @@ Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in s
   \caption{Qualitative comparison between ground truth and DERNet-S predictions on challenging small object detection scenarios. The first row shows ground truth annotations, while the second row shows DERNet-S model predictions.}
   \label{fig:qualitative_analysis}
 \end{figure*}
+
+\section{Appendix F: Error Analysis of Small Object Detection}
+\label{sec:appendix_f_error_analysis}
+
+Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
+
+
+\section{Appendix G: Training Configurations for Other Architectures}
+\label{sec:appendix_g_training_configs}
+
+Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models.
+
+\begin{table*}[t]
+  \caption{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures.}
+  \label{tab:training_configs}
+  \centering
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.0}
+  \fontsize{8pt}{9pt}\selectfont
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}
+  >{\centering\arraybackslash}p{0.055\textwidth}
+  >{\centering\arraybackslash}p{0.085\textwidth}
+  >{\centering\arraybackslash}p{0.085\textwidth}
+  >{\centering\arraybackslash}p{0.120\textwidth}
+  >{\centering\arraybackslash}p{0.170\textwidth}
+  >{\centering\arraybackslash}p{0.225\textwidth}
+  >{\centering\arraybackslash}p{0.060\textwidth}@{}}
+    \toprule
+    \cellcolor{blue!5}\textbf{Architecture}
+    & \cellcolor{blue!5}\scriptsize\textbf{Epochs}
+    & \cellcolor{blue!5}\scriptsize\textbf{Input Size}
+    & \cellcolor{blue!5}\scriptsize\textbf{Batch Size}
+    & \cellcolor{blue!5}\scriptsize\textbf{Optimizer}
+    & \cellcolor{blue!5}\scriptsize\textbf{LR Schedule}
+    & \cellcolor{blue!5}\scriptsize\textbf{Augmentation}
+    & \cellcolor{blue!5}\scriptsize\textbf{Workers} \\
+    \midrule
+
+    \textbf{PP-PicoDet-S}
+    & 300 & 416 & 12 & Momentum & Cosine
+    & Crop+Flip+Color
+    & 8 \\
+    \textbf{PP-PicoDet-L}
+    & 300 & 640 & 12 & Momentum & Cosine
+    & Crop+Flip+Color
+    & 8 \\
+
+    \specialrule{0.45pt}{0pt}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
+
+    \textbf{RTMDet-R2-T}
+    & 200 & 1024 & 8 & AdamW & Cosine
+    & Flip+Rotation
+    & 8 \\
+    \textbf{RTMDet-R2-S}
+    & 200 & 1024 & 8 & AdamW & Cosine
+    & Flip+Rotation
+    & 8 \\
+
+    \specialrule{0.45pt}{0pt}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
+
+    \textbf{RT-DETR-R18}
+    & 72 & 640 & 16 & AdamW & Warmup+Constant
+    & Photo+Zoom+Crop
+    & 4 \\
+    \textbf{RT-DETR-R50}
+    & 72 & 640 & 16 & AdamW & Warmup+Constant
+    & Photo+Zoom+Crop
+    & 4 \\
+
+    \bottomrule
+  \end{tabular}
+  \vspace{-1mm}
+\end{table*}
 
 % The $\mathtt{\backslash onecolumn}$ command above can be kept in place if you
 % prefer a one-column appendix, or can be removed if you prefer a two-column
