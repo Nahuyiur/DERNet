@@ -27,54 +27,54 @@
 \citation{fdconv}
 \citation{freqfusion}
 \citation{wtconv}
-\newlabel{fig:framework}{{3}{4}{Overall framework of our Frequency-Guided Feature Representation Learner. This architecture instantiates the \textbf {Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf {systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream}{figure.caption.3}{}}
-\newlabel{fig:framework@cref}{{[figure][3][]3}{[1][3][]4}{}{}{}}
-\newlabel{eq:wdg_proj}{{3}{4}{}{equation.3}{}}
-\newlabel{eq:wdg_proj@cref}{{[equation][3][]3}{[1][3][]4}{}{}{}}
-\newlabel{eq:wdg_repcdc}{{4}{4}{}{equation.4}{}}
-\newlabel{eq:wdg_repcdc@cref}{{[equation][4][]4}{[1][4][]4}{}{}{}}
-\newlabel{eq:wdg_gate}{{5}{4}{}{equation.5}{}}
-\newlabel{eq:wdg_gate@cref}{{[equation][5][]5}{[1][4][]4}{}{}{}}
-\newlabel{eq:wdg_modulate}{{6}{4}{}{equation.6}{}}
-\newlabel{eq:wdg_modulate@cref}{{[equation][6][]6}{[1][4][]4}{}{}{}}
-\newlabel{fig:wdg}{{4}{5}{Architecture of the Wavelet-Difference Gate (WDG). The module decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a residual connection}{figure.caption.4}{}}
-\newlabel{fig:wdg@cref}{{[figure][4][]4}{[1][3][]5}{}{}{}}
-\newlabel{fig:lge}{{5}{5}{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W). LGE applies a fixed Log-Gabor filter bank to extract directional high-frequency responses, aggregates them via learnable orientation/scale weights, and adds the result back through a residual pathway}{figure.caption.5}{}}
-\newlabel{fig:lge@cref}{{[figure][5][]5}{[1][5][]5}{}{}{}}
-\newlabel{eq:wdg_recon}{{7}{5}{}{equation.7}{}}
-\newlabel{eq:wdg_recon@cref}{{[equation][7][]7}{[1][5][]5}{}{}{}}
-\newlabel{eq:lgn_lgf}{{8}{5}{}{equation.8}{}}
-\newlabel{eq:lgn_lgf@cref}{{[equation][8][]8}{[1][5][]5}{}{}{}}
-\newlabel{eq:lgn_agg}{{9}{5}{}{equation.9}{}}
-\newlabel{eq:lgn_agg@cref}{{[equation][9][]9}{[1][5][]5}{}{}{}}
-\newlabel{eq:lgn_out}{{10}{5}{}{equation.10}{}}
-\newlabel{eq:lgn_out@cref}{{[equation][10][]10}{[1][5][]5}{}{}{}}
+\newlabel{eq:der_operator}{{1}{3}{}{equation.1}{}}
+\newlabel{eq:der_operator@cref}{{[equation][1][]1}{[1][3][]3}{}{}{}}
+\newlabel{eq:wdg_proj}{{2}{4}{}{equation.2}{}}
+\newlabel{eq:wdg_proj@cref}{{[equation][2][]2}{[1][4][]4}{}{}{}}
+\newlabel{eq:wdg_repcdc}{{3}{4}{}{equation.3}{}}
+\newlabel{eq:wdg_repcdc@cref}{{[equation][3][]3}{[1][4][]4}{}{}{}}
+\newlabel{eq:wdg_gate}{{4}{4}{}{equation.4}{}}
+\newlabel{eq:wdg_gate@cref}{{[equation][4][]4}{[1][4][]4}{}{}{}}
+\newlabel{eq:wdg_modulate}{{5}{4}{}{equation.5}{}}
+\newlabel{eq:wdg_modulate@cref}{{[equation][5][]5}{[1][4][]4}{}{}{}}
+\newlabel{eq:wdg_recon}{{6}{4}{}{equation.6}{}}
+\newlabel{eq:wdg_recon@cref}{{[equation][6][]6}{[1][4][]4}{}{}{}}
+\newlabel{eq:lgn_lgf}{{7}{4}{}{equation.7}{}}
+\newlabel{eq:lgn_lgf@cref}{{[equation][7][]7}{[1][4][]4}{}{}{}}
+\newlabel{eq:lgn_agg}{{8}{4}{}{equation.8}{}}
+\newlabel{eq:lgn_agg@cref}{{[equation][8][]8}{[1][4][]4}{}{}{}}
+\newlabel{fig:framework}{{3}{5}{\textbf {Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf {Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf {systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream}{figure.caption.3}{}}
+\newlabel{fig:framework@cref}{{[figure][3][]3}{[1][4][]5}{}{}{}}
+\newlabel{eq:lgn_out}{{9}{5}{}{equation.9}{}}
+\newlabel{eq:lgn_out@cref}{{[equation][9][]9}{[1][4][]5}{}{}{}}
+\newlabel{eq:wtconv_main}{{10}{5}{}{equation.10}{}}
+\newlabel{eq:wtconv_main@cref}{{[equation][10][]10}{[1][5][]5}{}{}{}}
 \citation{du2019visdrone}
 \citation{yu2020scale}
 \citation{du2018unmanned}
 \citation{xia2018dota}
-\newlabel{eq:fdhead_deconv}{{11}{6}{}{equation.11}{}}
-\newlabel{eq:fdhead_deconv@cref}{{[equation][11][]11}{[1][6][]6}{}{}{}}
-\newlabel{eq:fdhead_shared}{{12}{6}{}{equation.12}{}}
-\newlabel{eq:fdhead_shared@cref}{{[equation][12][]12}{[1][6][]6}{}{}{}}
-\newlabel{eq:fdhead_hfgate}{{13}{6}{}{equation.13}{}}
-\newlabel{eq:fdhead_hfgate@cref}{{[equation][13][]13}{[1][6][]6}{}{}{}}
-\newlabel{eq:fdhead_pred}{{14}{6}{}{equation.14}{}}
-\newlabel{eq:fdhead_pred@cref}{{[equation][14][]14}{[1][6][]6}{}{}{}}
+\newlabel{fig:wdg}{{4}{6}{\textbf {Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection}{figure.caption.4}{}}
+\newlabel{fig:wdg@cref}{{[figure][4][]4}{[1][4][]6}{}{}{}}
+\newlabel{fig:lge}{{5}{6}{\textbf {Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution}{figure.caption.5}{}}
+\newlabel{fig:lge@cref}{{[figure][5][]5}{[1][4][]6}{}{}{}}
+\newlabel{eq:fdhead_hfgate}{{12}{6}{}{equation.12}{}}
+\newlabel{eq:fdhead_hfgate@cref}{{[equation][12][]12}{[1][5][]6}{}{}{}}
+\newlabel{eq:fdhead_pred}{{13}{6}{}{equation.13}{}}
+\newlabel{eq:fdhead_pred@cref}{{[equation][13][]13}{[1][6][]6}{}{}{}}
+\newlabel{tab:config}{{1}{6}{\textbf {Configuration of Experiment Environments.}}{table.caption.7}{}}
+\newlabel{tab:config@cref}{{[table][1][]1}{[1][6][]6}{}{}{}}
 \newlabel{fig:fdhead}{{6}{7}{Architecture of the Frequency-Driven Head (FDHead)}{figure.caption.6}{}}
-\newlabel{fig:fdhead@cref}{{[figure][6][]6}{[1][6][]7}{}{}{}}
-\newlabel{tab:config}{{1}{7}{\textbf {Configuration of Experiment Environments.}}{table.caption.7}{}}
-\newlabel{tab:config@cref}{{[table][1][]1}{[1][6][]7}{}{}{}}
+\newlabel{fig:fdhead@cref}{{[figure][6][]6}{[1][5][]7}{}{}{}}
 \newlabel{tab:ablation}{{2}{7}{Ablation study on YOLO-style architectures}{table.caption.8}{}}
 \newlabel{tab:ablation@cref}{{[table][2][]2}{[1][7][]7}{}{}{}}
-\newlabel{tab:across_arch}{{3}{8}{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTA v1. Superscript \textsuperscript {\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta \geq 0.005$), indicating larger gains}{table.caption.9}{}}
+\newlabel{tab:across_arch}{{3}{8}{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTAv1. Superscript \textsuperscript {\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta \geq 0.005$), indicating larger gains}{table.caption.9}{}}
 \newlabel{tab:across_arch@cref}{{[table][3][]3}{[1][7][]8}{}{}{}}
 \newlabel{tab:tide}{{4}{8}{TIDE error decomposition. Values are reported as A/B for paired settings in each row}{table.caption.10}{}}
 \newlabel{tab:tide@cref}{{[table][4][]4}{[1][7][]8}{}{}{}}
 \newlabel{fig:frequency_ratio}{{7}{8}{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right)}{figure.caption.11}{}}
-\newlabel{fig:frequency_ratio@cref}{{[figure][7][]7}{[1][8][]8}{}{}{}}
-\newlabel{fig:visualization}{{8}{10}{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row)}{figure.caption.12}{}}
-\newlabel{fig:visualization@cref}{{[figure][8][]8}{[1][9][]10}{}{}{}}
+\newlabel{fig:frequency_ratio@cref}{{[figure][7][]7}{[1][7][]8}{}{}{}}
+\newlabel{fig:visualization}{{8}{9}{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row)}{figure.caption.12}{}}
+\newlabel{fig:visualization@cref}{{[figure][8][]8}{[1][8][]9}{}{}{}}
 \bibdata{example_paper}
 \bibcite{detr}{{1}{2020}{{Carion et~al.}}{{Carion, Massa, Synnaeve, Usunier, Kirillov, and Zagoruyko}}}
 \bibcite{freqfusion}{{2}{2024}{{Chen et~al.}}{{Chen, Fu, Gu, Yan, Harada, and Huang}}}
@@ -103,56 +103,66 @@
 \bibcite{zhang2019shiftinvariant}{{25}{2019}{{Zhang}}{{}}}
 \bibcite{rt-detr}{{26}{2024}{{Zhao et~al.}}{{Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen}}}
 \bibstyle{icml2026}
-\newlabel{sec:appendix_a_stability}{{A}{13}{Impact Statement}{appendix.A}{}}
-\newlabel{sec:appendix_a_stability@cref}{{[section][1][]A}{[1][13][]13}{}{}{}}
-\newlabel{tab:stability}{{5}{13}{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone2019 validation set. Results are reported as mean${\pm }$std over three runs}{table.caption.15}{}}
-\newlabel{tab:stability@cref}{{[table][5][]5}{[1][13][]13}{}{}{}}
-\newlabel{sec:appendix_b_computational_cost}{{B}{13}{Impact Statement}{appendix.B}{}}
-\newlabel{sec:appendix_b_computational_cost@cref}{{[section][2][]B}{[1][13][]13}{}{}{}}
-\newlabel{tab:costSBaseline}{{6}{13}{Cost breakdown for key modules in YOLOv11-S (Baseline)}{table.caption.16}{}}
-\newlabel{tab:costSBaseline@cref}{{[table][6][]6}{[1][13][]13}{}{}{}}
+\newlabel{sec:appendix_a_stability}{{A}{12}{Impact Statement}{appendix.A}{}}
+\newlabel{sec:appendix_a_stability@cref}{{[section][1][]A}{[1][12][]12}{}{}{}}
+\newlabel{tab:stability}{{5}{12}{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone2019 validation set. Results are reported as mean${\pm }$std over three runs}{table.caption.15}{}}
+\newlabel{tab:stability@cref}{{[table][5][]5}{[1][12][]12}{}{}{}}
+\newlabel{sec:appendix_b_computational_cost}{{B}{12}{Impact Statement}{appendix.B}{}}
+\newlabel{sec:appendix_b_computational_cost@cref}{{[section][2][]B}{[1][12][]12}{}{}{}}
+\newlabel{tab:costSBaseline}{{6}{12}{Cost breakdown for key modules in YOLOv11-S (Baseline)}{table.caption.16}{}}
+\newlabel{tab:costSBaseline@cref}{{[table][6][]6}{[1][12][]12}{}{}{}}
+\newlabel{tab:costSImproved}{{7}{13}{Cost breakdown for substituted/inserted modules in DERNet-S}{table.caption.17}{}}
+\newlabel{tab:costSImproved@cref}{{[table][7][]7}{[1][12][]13}{}{}{}}
+\newlabel{tab:costMBaseline}{{8}{13}{Cost breakdown for key modules in YOLOv11-M (Baseline)}{table.caption.18}{}}
+\newlabel{tab:costMBaseline@cref}{{[table][8][]8}{[1][12][]13}{}{}{}}
+\newlabel{tab:costMImproved}{{9}{13}{Cost breakdown for substituted/inserted modules in DERNet-M}{table.caption.19}{}}
+\newlabel{tab:costMImproved@cref}{{[table][9][]9}{[1][12][]13}{}{}{}}
 \newlabel{sec:appendix_c_implementation_details}{{C}{13}{Impact Statement}{appendix.C}{}}
-\newlabel{sec:appendix_c_implementation_details@cref}{{[section][3][]C}{[1][13][]13}{}{}{}}
-\newlabel{tab:costSImproved}{{7}{14}{Cost breakdown for substituted/inserted modules in DERNet-S}{table.caption.17}{}}
-\newlabel{tab:costSImproved@cref}{{[table][7][]7}{[1][13][]14}{}{}{}}
-\newlabel{tab:costMBaseline}{{8}{14}{Cost breakdown for key modules in YOLOv11-M (Baseline)}{table.caption.18}{}}
-\newlabel{tab:costMBaseline@cref}{{[table][8][]8}{[1][13][]14}{}{}{}}
-\newlabel{tab:costMImproved}{{9}{14}{Cost breakdown for substituted/inserted modules in DERNet-M}{table.caption.19}{}}
-\newlabel{tab:costMImproved@cref}{{[table][9][]9}{[1][13][]14}{}{}{}}
-\newlabel{tab:unified_insertion_points}{{10}{15}{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families}{table.caption.20}{}}
-\newlabel{tab:unified_insertion_points@cref}{{[table][10][]10}{[1][14][]15}{}{}{}}
-\newlabel{fig:freq_qualitative}{{9}{15}{Qualitative comparison of frequency-domain methods on a VisDrone2019 image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions)}{figure.caption.21}{}}
-\newlabel{fig:freq_qualitative@cref}{{[figure][9][]9}{[1][14][]15}{}{}{}}
-\newlabel{sec:appendix_d_frequency_choice}{{D}{15}{Impact Statement}{appendix.D}{}}
-\newlabel{sec:appendix_d_frequency_choice@cref}{{[section][4][]D}{[1][14][]15}{}{}{}}
-\newlabel{tab:freq_quantitative}{{11}{15}{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920)}{table.caption.23}{}}
-\newlabel{tab:freq_quantitative@cref}{{[table][11][]11}{[1][15][]15}{}{}{}}
-\newlabel{fig:loggabor_orientations}{{10}{16}{Log-Gabor directional selectivity demonstration. (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison}{figure.caption.22}{}}
-\newlabel{fig:loggabor_orientations@cref}{{[figure][10][]10}{[1][15][]16}{}{}{}}
-\newlabel{tab:freq_properties}{{12}{16}{Qualitative comparison of key properties of frequency-domain methods}{table.caption.24}{}}
-\newlabel{tab:freq_properties@cref}{{[table][12][]12}{[1][15][]16}{}{}{}}
-\newlabel{sec:appendix_e_topk}{{E}{16}{Impact Statement}{appendix.E}{}}
-\newlabel{sec:appendix_e_topk@cref}{{[section][5][]E}{[1][15][]16}{}{}{}}
-\newlabel{tab:topk_ablation_cost}{{13}{16}{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and FLOPs(G), with +$\Delta $mAP50 shown in parentheses}{table.caption.25}{}}
-\newlabel{tab:topk_ablation_cost@cref}{{[table][13][]13}{[1][16][]16}{}{}{}}
-\newlabel{sec:appendix_f_error_analysis}{{F}{16}{Impact Statement}{appendix.F}{}}
-\newlabel{sec:appendix_f_error_analysis@cref}{{[section][6][]F}{[1][16][]16}{}{}{}}
-\newlabel{fig:qualitative_analysis}{{11}{17}{Qualitative comparison between ground truth and DERNet-S predictions on challenging small object detection scenarios. The first row shows ground truth annotations, while the second row shows DERNet-S model predictions}{figure.caption.26}{}}
-\newlabel{fig:qualitative_analysis@cref}{{[figure][11][]11}{[1][16][]17}{}{}{}}
-\newlabel{tab:training_configs}{{14}{17}{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures}{table.caption.27}{}}
-\newlabel{tab:training_configs@cref}{{[table][14][]14}{[1][16][]17}{}{}{}}
-\newlabel{sec:appendix_g_training_configs}{{G}{17}{Impact Statement}{appendix.G}{}}
-\newlabel{sec:appendix_g_training_configs@cref}{{[section][7][]G}{[1][16][]17}{}{}{}}
-\newlabel{sec:appendix_wdg_details}{{H}{17}{Impact Statement}{appendix.H}{}}
-\newlabel{sec:appendix_wdg_details@cref}{{[section][8][]H}{[1][17][]17}{}{}{}}
-\newlabel{eq:haar_dwt_idwt_appendix}{{15}{17}{Impact Statement}{equation.15}{}}
-\newlabel{eq:haar_dwt_idwt_appendix@cref}{{[equation][15][]15}{[1][17][]17}{}{}{}}
-\newlabel{eq:wdg_repcdc_appendix}{{17}{18}{Impact Statement}{equation.17}{}}
-\newlabel{eq:wdg_repcdc_appendix@cref}{{[equation][17][]17}{[1][18][]18}{}{}{}}
-\newlabel{sec:appendix_lge_details}{{I}{18}{Impact Statement}{appendix.I}{}}
-\newlabel{sec:appendix_lge_details@cref}{{[section][9][]I}{[1][18][]18}{}{}{}}
-\newlabel{eq:loggabor_appendix}{{19}{18}{Impact Statement}{equation.19}{}}
-\newlabel{eq:loggabor_appendix@cref}{{[equation][19][]19}{[1][18][]18}{}{}{}}
-\newlabel{eq:wtconv_appendix}{{20}{18}{Impact Statement}{equation.20}{}}
-\newlabel{eq:wtconv_appendix@cref}{{[equation][20][]20}{[1][18][]18}{}{}{}}
-\gdef \@abspage@last{19}
+\newlabel{sec:appendix_c_implementation_details@cref}{{[section][3][]C}{[1][12][]13}{}{}{}}
+\newlabel{tab:unified_insertion_points}{{10}{14}{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families}{table.caption.20}{}}
+\newlabel{tab:unified_insertion_points@cref}{{[table][10][]10}{[1][13][]14}{}{}{}}
+\newlabel{fig:freq_qualitative}{{9}{14}{Qualitative comparison of frequency-domain methods on a VisDrone2019 image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions)}{figure.caption.21}{}}
+\newlabel{fig:freq_qualitative@cref}{{[figure][9][]9}{[1][14][]14}{}{}{}}
+\newlabel{sec:appendix_d_frequency_choice}{{D}{14}{Impact Statement}{appendix.D}{}}
+\newlabel{sec:appendix_d_frequency_choice@cref}{{[section][4][]D}{[1][14][]14}{}{}{}}
+\newlabel{tab:freq_quantitative}{{11}{14}{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). Time (ms) is per single forward pass}{table.caption.23}{}}
+\newlabel{tab:freq_quantitative@cref}{{[table][11][]11}{[1][14][]14}{}{}{}}
+\newlabel{fig:loggabor_orientations}{{10}{15}{Log-Gabor directional selectivity demonstration. (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison}{figure.caption.22}{}}
+\newlabel{fig:loggabor_orientations@cref}{{[figure][10][]10}{[1][14][]15}{}{}{}}
+\newlabel{tab:freq_properties}{{12}{15}{Qualitative comparison of key properties of frequency-domain methods}{table.caption.24}{}}
+\newlabel{tab:freq_properties@cref}{{[table][12][]12}{[1][14][]15}{}{}{}}
+\newlabel{sec:appendix_e_topk}{{E}{15}{Impact Statement}{appendix.E}{}}
+\newlabel{sec:appendix_e_topk@cref}{{[section][5][]E}{[1][14][]15}{}{}{}}
+\newlabel{tab:topk_ablation_cost}{{13}{15}{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and GFLOPs, with +$\Delta $mAP50 shown in parentheses}{table.caption.25}{}}
+\newlabel{tab:topk_ablation_cost@cref}{{[table][13][]13}{[1][15][]15}{}{}{}}
+\newlabel{sec:appendix_f_error_analysis}{{F}{15}{Impact Statement}{appendix.F}{}}
+\newlabel{sec:appendix_f_error_analysis@cref}{{[section][6][]F}{[1][15][]15}{}{}{}}
+\newlabel{fig:qualitative_analysis}{{11}{16}{Qualitative comparison between ground truth and DERNet-S predictions on challenging small object detection scenarios. The first row shows ground truth annotations, while the second row shows DERNet-S model predictions}{figure.caption.26}{}}
+\newlabel{fig:qualitative_analysis@cref}{{[figure][11][]11}{[1][15][]16}{}{}{}}
+\newlabel{tab:training_configs}{{14}{16}{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures}{table.caption.27}{}}
+\newlabel{tab:training_configs@cref}{{[table][14][]14}{[1][15][]16}{}{}{}}
+\newlabel{sec:appendix_g_training_configs}{{G}{16}{Impact Statement}{appendix.G}{}}
+\newlabel{sec:appendix_g_training_configs@cref}{{[section][7][]G}{[1][15][]16}{}{}{}}
+\newlabel{sec:appendix_wdg_details}{{H}{16}{Impact Statement}{appendix.H}{}}
+\newlabel{sec:appendix_wdg_details@cref}{{[section][8][]H}{[1][16][]16}{}{}{}}
+\newlabel{eq:haar_dwt_idwt_appendix}{{14}{16}{Impact Statement}{equation.14}{}}
+\newlabel{eq:haar_dwt_idwt_appendix@cref}{{[equation][14][]14}{[1][16][]16}{}{}{}}
+\newlabel{eq:wdg_repcdc_appendix}{{16}{17}{Impact Statement}{equation.16}{}}
+\newlabel{eq:wdg_repcdc_appendix@cref}{{[equation][16][]16}{[1][17][]17}{}{}{}}
+\newlabel{sec:appendix_lge_details}{{I}{17}{Impact Statement}{appendix.I}{}}
+\newlabel{sec:appendix_lge_details@cref}{{[section][9][]I}{[1][17][]17}{}{}{}}
+\newlabel{eq:loggabor_appendix}{{18}{17}{Impact Statement}{equation.18}{}}
+\newlabel{eq:loggabor_appendix@cref}{{[equation][18][]18}{[1][17][]17}{}{}{}}
+\newlabel{eq:wtconv_appendix}{{19}{18}{Impact Statement}{equation.19}{}}
+\newlabel{eq:wtconv_appendix@cref}{{[equation][19][]19}{[1][18][]18}{}{}{}}
+\newlabel{tab:wtconv_notation}{{15}{18}{Notation for WTConv}{table.caption.28}{}}
+\newlabel{tab:wtconv_notation@cref}{{[table][15][]15}{[1][18][]18}{}{}{}}
+\newlabel{sec:appendix_fdhead_details}{{J}{19}{Impact Statement}{appendix.J}{}}
+\newlabel{sec:appendix_fdhead_details@cref}{{[section][10][]J}{[1][19][]19}{}{}{}}
+\newlabel{eq:deconv_appendix}{{20}{19}{Impact Statement}{equation.20}{}}
+\newlabel{eq:deconv_appendix@cref}{{[equation][20][]20}{[1][19][]19}{}{}{}}
+\newlabel{tab:deconv_kernels}{{16}{19}{DEConv kernel descriptions}{table.caption.29}{}}
+\newlabel{tab:deconv_kernels@cref}{{[table][16][]16}{[1][19][]19}{}{}{}}
+\newlabel{eq:hfgate_appendix}{{21}{20}{Impact Statement}{equation.21}{}}
+\newlabel{eq:hfgate_appendix@cref}{{[equation][21][]21}{[1][19][]20}{}{}{}}
+\gdef \@abspage@last{20}
