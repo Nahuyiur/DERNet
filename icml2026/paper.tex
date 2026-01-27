@@ -805,11 +805,11 @@ The low standard deviations across all metrics validate the reliability of our e
 \section{Appendix B: Computational Cost Breakdown}
 \label{sec:appendix_b_computational_cost}
 
-We provide a detailed breakdown of the parameter counts and FLOPs for the key modules in the baseline YOLOv11 models and the substituted/inserted modules in our DERNet variants. The comparison highlights the efficiency of our frequency-guided modules.
+We provide a detailed breakdown of the parameter counts and GFLOPs for the key modules in the baseline YOLOv11 models and the substituted/inserted modules in our DERNet variants. The comparison highlights the efficiency of our frequency-guided modules.
 
 \subsection{Small-Scale Models (S-Series)}
 
-Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wise cost breakdown for YOLOv11-S and DERNet-S, where DERNet-S reduces the overall parameter count and computational cost by shrinking channel widths in key modules, while the proposed frequency-guided enhancement blocks compensate for the resulting capacity reduction and preserve detection accuracy.
+Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wise cost breakdown for YOLOv11-S and DERNet-S, where DERNet-S reduces the overall parameter count and computational cost by shrinking channel widths in non-critical modules and using C3\_Faster in backbone, while the proposed frequency-guided enhancement blocks compensate for the resulting capacity reduction and preserve detection accuracy (from 0.384 to 0.398 mAP$_{50}$ on VisDrone2019 validation set).
 
 \begin{table}[h!]
 \centering
@@ -859,7 +859,7 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 
 \subsection{Medium-Scale Models (M-Series)}
 
-Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wise cost breakdown for YOLOv11-M and DERNet-M, where DERNet-M reduces the overall parameter count and computational cost by shrinking channel widths in key modules, while the proposed frequency-guided enhancement blocks compensate for the resulting capacity reduction and preserve detection accuracy.
+Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wise cost breakdown for YOLOv11-M and DERNet-M, where DERNet-M reduces the overall parameter count and computational cost by shrinking channel widths in non-critical modules and using C3\_Faster in backbone, while the proposed frequency-guided enhancement blocks compensate for the resulting capacity reduction and preserve detection accuracy (from 0.442 to 0.447 mAP$_{50}$ on VisDrone2019 validation set).
 
 \begin{table}[h!]
 \centering
@@ -910,9 +910,7 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wis
 \section{Appendix C: Implementation Details}
 \label{sec:appendix_c_implementation_details}
 
-The proposed frequency-guided modules are designed with plug-and-play compatibility, enabling seamless integration into existing architectures through configuration switches without requiring source code modifications. This design philosophy ensures reproducibility and facilitates controlled ablation studies across different detector families, and makes each module a local, frequency-biased refinement of the baseline operator whose effect on representation quality can be isolated and analyzed.
-
-Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet), we follow the same design principle: \textbf{Wavelet-Difference Gate (WDG)}-style modules replace bottleneck blocks in the backbone to enhance high-frequency cues, thereby explicitly preserving small-object edges before aggressive downsampling; \textbf{Log-Gabor Enhancer (LGE)}-style modules are inserted in the neck for directional frequency filtering, so that informative orientations smoothed by multi-scale fusion are selectively restored; and \textbf{Frequency-Driven Head (FDHead)}-style modules are applied in the detection head to gate regression features using high-frequency responses, making box refinement more sensitive to boundary evidence. The concrete module names in each codebase are summarized in Table~\ref{tab:unified_insertion_points}.
+Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet), our frequency-guided modules are implemented as plug-and-play, configuration-controlled refinements of baseline operators, enabling reproducible and isolated ablations without source-code changes. We adopt a unified spectral design: in the backbone, \textbf{Wavelet-Difference Gate (WDG)} modules are placed at downsampling bottlenecks to decompose features into low- and high-frequency components and use the latter to gate the former, suppressing aliasing of small-object details into low-frequency channels; in the neck, \textbf{Log-Gabor Enhancer (LGE/LGE-W)} modules are attached to multi-scale fusion stages to restore and amplify directional high-frequency components that would otherwise be smoothed by top-down aggregation; and in the detection head, \textbf{Frequency-Driven Head (FDHead)} modules gate regression features with high-frequency responses so that localization is biased toward boundary-consistent regions. The concrete insertion points and module names for each detector family are summarized in Table~\ref{tab:unified_insertion_points}.
 
 \begin{table}[h]
 \centering
@@ -926,17 +924,15 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet),
 \toprule
 \cellcolor{blue!5}\textbf{Model family} & \cellcolor{blue!5}\textbf{Backbone (WDG)} & \cellcolor{blue!5}\textbf{Neck (LGE)} & \cellcolor{blue!5}\textbf{Head (FDHead)} \\
 \midrule
-\textbf{YOLOv11 / DERNet-S/M} & WDG replaces bottlenecks @ P2/P3 & LGE filtering in FPN neck & FDHead gating @ P2 head \\
+\textbf{YOLOv11 / DERNet-S/M} & WDG replaces bottlenecks @ C2/C3 & LGE filtering in FPN neck & FDHead gating @ P2 head \\
 \textbf{RTMDet-T/S} & WDG replaces bottlenecks @ C4/C5 & LGE modules @ upsampling paths & FDHead gating @ P2 level \\
-\textbf{PP-PicoDet-S/L} & WDG replaces bottlenecks @ P2/P3 (LCNet) & LGE filters @ FPN outputs & FDHead gating @ P2 reg branch \\
+\textbf{PP-PicoDet-S/L} & WDG replaces bottlenecks @ C2/C3 (LCNet) & LGE filters @ FPN outputs & FDHead gating @ P2 reg branch \\
 \textbf{RT-DETR-R18/R50} & WDG replaces bottlenecks in CNN backbone & LGE filtering @ encoder input proj & HF gating @ decoder query selection \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{YOLOv11/DERNet-S/M}, \textbf{RTMDet-T/S}, and \textbf{PP-PicoDet-S/L} follow a consistent three-point integration pattern: WDG-style wavelet blocks replace backbone bottlenecks at high-resolution stages to preserve small-object boundaries, thereby reducing aliasing of fine edges into low-frequency channels; LGE-style Log-Gabor modules are inserted in the neck to reweight directional high-frequency responses, effectively counteracting the low-pass bias of top-down feature fusion; and FDHead-style heads gate regression features using high-frequency cues from P2-level maps, so gradients concentrate on locations with strong boundary support for tiny objects.
-
-For \textbf{RT-DETR-R18/R50}, despite its Transformer encoder--decoder architecture, the frequency-guided modules are inserted at functionally equivalent positions: WDG blocks replacing bottlenecks in the CNN backbone (analogous to CNN-only detectors), thereby enriching the frequency content of token embeddings before they enter the encoder; LGE filtering at the encoder input projection (serving a similar role as neck fusion in CNNs), shaping the spectrum that is globally mixed by self-attention; and high-frequency gating before decoder query selection (matching the head-level gating in CNN detectors), encouraging queries to focus on boundary-sharp regions when decoding boxes. This demonstrates that our frequency-guided modules can be seamlessly adapted to both CNN-based and Transformer-based architectures while maintaining consistent insertion patterns and a shared spectral rationale.
+\textbf{YOLOv11/DERNet-S/M}, \textbf{RTMDet-T/S}, and \textbf{PP-PicoDet-S/L} share a consistent three-point pattern: WDG-style blocks replace high-resolution backbone bottlenecks (C2/C3 or C4/C5) to preserve small-object boundaries and reduce aliasing, LGE-style modules are inserted at neck fusion paths to restore directional high-frequency cues, and FDHead-style heads apply P2-level high-frequency gating so that regression gradients concentrate on boundary-supported locations. For \textbf{RT-DETR-R18/R50}, the same spectral roles are realized at functionally equivalent positions: WDG in the CNN backbone before tokens enter the encoder, LGE at the encoder input projection to shape the spectrum mixed by self-attention, and high-frequency gating before decoder query selection to focus queries on boundary-sharp regions, demonstrating that our design seamlessly transfers from CNNs to Transformer-based detectors.
 
 \section{Appendix D: Justification of Frequency-Domain Method Choices}
 \label{sec:appendix_d_frequency_choice}
@@ -979,21 +975,21 @@ Figure~\ref{fig:freq_qualitative} shows that FFT operates with globally coupled 
 
 \subsection{Quantitative Analysis Results}
 
-Table~\ref{tab:freq_quantitative} shows that wavelet has the lowest computational cost and sub-millisecond latency, whereas Log-Gabor is one to two orders of magnitude slower. Together with the localized, region-level high-frequency responses in Figure~\ref{fig:freq_qualitative}, this motivates using wavelet in the backbone and head, where frequency-domain operators are applied repeatedly under strict efficiency constraints. In contrast, the heavier Log-Gabor filters provide more selective edge- and texture-focused band-pass responses (Figure~\ref{fig:loggabor_orientations}), making them better suited to the neck, where a few multi-scale fusion stages can trade higher per-layer cost for clearer boundaries and stronger small-object detail enhancement.
+Table~\ref{tab:freq_quantitative} shows that wavelet has the lowest computational cost and latency, substantially lower than both FFT and especially Log-Gabor. This efficiency gap makes wavelet preferable in the backbone and head, where frequency-domain operators are invoked repeatedly across many layers, while the higher cost of Log-Gabor restricts its use to a few neck stages rather than pervasive deployment throughout the network.
 
 \begin{table}[h]
 \centering
-\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920).}
+\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). Time (ms) is per single forward pass.}
 \label{tab:freq_quantitative}
 \vspace{0.1cm}
 \small
 \begin{tabular}{@{}lcc@{}}
 \toprule
-\cellcolor{blue!5}\textbf{Method} & \cellcolor{blue!5}\textbf{FLOPs} & \cellcolor{blue!5}\textbf{Time (ms)} \\
+\cellcolor{blue!5}\textbf{Method} & \cellcolor{blue!5}\textbf{GFLOPs} & \cellcolor{blue!5}\textbf{Time (ms)} \\
 \midrule
-FFT & $2.18 \times 10^8$ & $3.2 \pm 3.6$ \\
-Wavelet & $1.45 \times 10^7$ & $0.46 \pm 0.11$ \\
-Log-Gabor & $9.33 \times 10^8$ & $60.3 \pm 6.0$ \\
+FFT & $0.218$ & $0.050 \pm 0.020$ \\
+Wavelet & $0.015$ & $0.007 \pm 0.002$ \\
+Log-Gabor & $0.933$ & $0.940 \pm 0.090$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1014,6 +1010,7 @@ Spatial Localization & \textcolor{red}{No} & \textcolor{green}{Yes} & \textcolor
 Directional Selectivity & \textcolor{red}{None} & \textcolor{orange}{Limited} & \textcolor{green}{Strong} \\
 Multi-Scale Response & \textcolor{red}{None} & \textcolor{orange}{Limited} & \textcolor{green}{Strong} \\
 Computational Efficiency & \textcolor{orange}{Moderate} & \textcolor{green}{High} & \textcolor{orange}{Moderate} \\
+Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red}{No} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1021,12 +1018,12 @@ Computational Efficiency & \textcolor{orange}{Moderate} & \textcolor{green}{High
 \section{Appendix E: Top-K Frequency Band/Orientation Ablation}
 \label{sec:appendix_e_topk}
 
-We further analyze the computational cost of varying the \textbf{number of orientations} ($K$) and \textbf{number of frequency bands / scales} ($S$) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and FLOPs when inserting a single module at each target neck layer.
+We further analyze the computational cost of varying the \textbf{number of orientations} ($K$) and \textbf{number of frequency bands / scales} ($S$) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and GFLOPs when inserting a single module at each target neck layer.
 Table~\ref{tab:topk_ablation_cost} summarizes the results.
 
 \begin{table}[h]
 \centering
-\caption{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and FLOPs(G), with +$\Delta$mAP50 shown in parentheses.}
+\caption{Top-K frequency band/orientation ablation (single-module setting). K is the number of orientations and S is the number of scales. Each cell reports Params and GFLOPs, with +$\Delta$mAP50 shown in parentheses.}
 \label{tab:topk_ablation_cost}
 \vspace{0.1cm}
 \setlength\tabcolsep{0.1pt}
@@ -1064,7 +1061,7 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 \end{tabular}}
 \end{table}
 
-Overall, increasing either K or S consistently increases compute and parameters, with the steepest FLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small K and S (e.g., S=1 with limited orientations) to balance efficiency and detail enhancement.
+Overall, increasing either K or S consistently increases compute and parameters, with the steepest GFLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small K and S (e.g., S=1 with limited orientations) to balance efficiency and detail enhancement.
 
 \begin{figure*}[t]
   \centering
@@ -1167,91 +1164,6 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
 % prefer a one-column appendix, or can be removed if you prefer a two-column
 % appendix.  Apart from this possible change, the style (font size, spacing,
 % margins, page numbering, etc.) should be kept the same as the main body.
-
-\section{Appendix H: Detailed Formulations for WDG}
-\label{sec:appendix_wdg_details}
-
-This appendix provides the complete mathematical formulations for the Wavelet-Difference Gate (WDG) module, including the Haar wavelet transform and the Re-parameterized Central-Difference Convolution (RepCDC).
-
-\subsection{Haar Discrete Wavelet Transform}
-
-The 2D Haar DWT decomposes each spatial $2{\times}2$ block into four subbands using the Haar matrix $\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix}$. For each channel $c$ and spatial location $(u,v)$, the forward and inverse transforms are:
-\begin{equation}
-\label{eq:haar_dwt_idwt_appendix}
-\begin{aligned}
-\mathbf{S}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2\,\mathbf{X}^{(c)}_{u,v}\,\mathbf{H}_2^{\top} \quad \text{(DWT)},\\
-\mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2 \quad \text{(IDWT)},
-\end{aligned}
-\end{equation}
-where $\mathbf{X}^{(c)}_{u,v} \in \mathbb{R}^{2\times 2}$ is the local spatial block and $\mathbf{S}^{(c)}_{u,v} = \begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. Expanding the matrix multiplication yields the element-wise expressions:
-\begin{equation}
-\begin{aligned}
-\mathbf{x}_{LL} &= \tfrac{1}{2}(x_{00} + x_{01} + x_{10} + x_{11}), \\
-\mathbf{x}_{LH} &= \tfrac{1}{2}(x_{00} - x_{01} + x_{10} - x_{11}), \\
-\mathbf{x}_{HL} &= \tfrac{1}{2}(x_{00} + x_{01} - x_{10} - x_{11}), \\
-\mathbf{x}_{HH} &= \tfrac{1}{2}(x_{00} - x_{01} - x_{10} + x_{11}),
-\end{aligned}
-\end{equation}
-where $x_{ij}$ denotes the pixel at row $i$, column $j$ within the $2{\times}2$ block. The LL subband is a local average (low-pass), while LH, HL, and HH capture horizontal, vertical, and diagonal gradients (high-pass) respectively.
-
-\subsection{Re-parameterized Central-Difference Convolution (RepCDC)}
-
-RepCDC enhances edge sensitivity by modifying the center coefficient of a standard $3{\times}3$ convolution kernel. Let $\mathbf{W} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}} \times 3 \times 3}$ be the base kernel and $\boldsymbol{\theta} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}}}$ be a learnable center-difference parameter. The output at spatial location $(p,q)$ for output channel $o$ is:
-\begin{equation}
-\label{eq:wdg_repcdc_appendix}
-\mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
-\end{equation}
-where $\mathbf{z}$ is the input feature map. This is equivalent to constructing an effective kernel $\widetilde{\mathbf{W}}$ where:
-\begin{equation}
-\widetilde{\mathbf{W}}^{(o,c)}_{i,j} = 
-\begin{cases}
-\mathbf{W}^{(o,c)}_{0,0} - \boldsymbol{\theta}^{(o,c)}, & \text{if } i=j=0, \\
-\mathbf{W}^{(o,c)}_{i,j}, & \text{otherwise}.
-\end{cases}
-\end{equation}
-By subtracting the center value, RepCDC emphasizes the difference between the center pixel and its neighbors, effectively embedding a gradient operator into the convolution. During deployment, $\widetilde{\mathbf{W}}$ is precomputed and used as a standard convolution kernel, incurring no additional inference cost.
-
-\section{Appendix I: Detailed Formulations for LGE}
-\label{sec:appendix_lge_details}
-
-This appendix provides the complete mathematical formulations for the Log-Gabor Enhancer (LGE) module, including the Log-Gabor filter construction and the WTConv variant.
-
-\subsection{Log-Gabor Filter Construction}
-
-The Log-Gabor kernel $\mathbf{g}_{s,k}$ is constructed in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term. For orientation index $k \in \{0,\ldots,K{-}1\}$ and scale index $s \in \{0,\ldots,S{-}1\}$:
-\begin{equation}
-\label{eq:loggabor_appendix}
-\begin{gathered}
-(u',v') = (u\cos\phi_k + v\sin\phi_k, -u\sin\phi_k + v\cos\phi_k),\\
-r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
-\mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{[\log(r/\rho_s)]^{2}}{2\,[\log 2]^{2}}\right)\cos\theta,
-\end{gathered}
-\end{equation}
-where $\phi_k = k\pi/K$ is the orientation angle, $\rho_s = 0.5 + s \cdot 0.3$ is the scale parameter, and $\varepsilon$ is a small constant for numerical stability. The denominator $2[\log 2]^2 \approx 0.961$ arises from setting the bandwidth parameter $\sigma = 2\rho_s$, which yields one octave of frequency coverage per scale.
-
-The Log-Gabor function has two key properties that distinguish it from hand-crafted edge filters:
-\begin{itemize}
-    \item \textbf{Zero DC response}: The log-normal envelope naturally excludes the DC component, preventing the filter from responding to uniform regions.
-    \item \textbf{Optimal bandwidth}: The symmetric Gaussian profile in log-frequency space provides uniform coverage across scales, avoiding the bandwidth asymmetry of standard Gabor filters.
-\end{itemize}
-
-\subsection{Wavelet-Transform Convolution (WTConv)}
-
-LGE-W replaces the local mixing operator $f_{\mathrm{mix}}$ with a Wavelet-Transform Convolution (WTConv), which performs multi-level subband mixing in the Haar domain:
-\begin{equation}
-\label{eq:wtconv_appendix}
-\mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
-\end{equation}
-where:
-\begin{itemize}
-    \item $\mathcal{D}_0$: depthwise convolution in the spatial domain (kernel size $5{\times}5$)
-    \item $\mathcal{D}_{4,i}$: grouped depthwise convolutions over the four wavelet subbands at level $i$
-    \item $L$: number of wavelet decomposition levels
-    \item $\mathcal{S}_0$: learnable scale for the base path (initialized to $1.0$)
-    \item $\mathcal{S}_i$: learnable scales for wavelet levels (initialized to $0.1$)
-\end{itemize}
-The base path provides direct spatial-domain processing, while the wavelet path enables frequency-selective refinement with adaptive scaling. By operating in the wavelet domain, WTConv achieves a larger effective receptive field than a standard convolution of the same kernel size, making it particularly effective at the highest-resolution neck layer where context aggregation is most beneficial for small object detection.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
