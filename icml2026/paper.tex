@@ -832,7 +832,7 @@ We provide a detailed breakdown of the parameter counts and FLOPs for the key mo
 
 \subsection{Small-Scale Models (S-Series)}
 
-Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wise cost breakdown for YOLOv11-S and DERNet-S. DERNet-S significantly reduces the parameter count in the detection head (from 850k to 346k) while maintaining high-resolution processing capability.
+Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wise cost breakdown for YOLOv11-S and DERNet-S, where DERNet-S reduces the overall parameter count and computational cost by shrinking channel widths in key modules, while the proposed frequency-guided enhancement blocks compensate for the resulting capacity reduction and preserve detection accuracy.
 
 \begin{table}[h!]
 \centering
@@ -882,7 +882,7 @@ Tables~\ref{tab:costSBaseline} and~\ref{tab:costSImproved} present the layer-wis
 
 \subsection{Medium-Scale Models (M-Series)}
 
-Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wise cost breakdown for YOLOv11-M and DERNet-M. DERNet-M significantly reduces the parameter count in the detection head (from 1.47M to 768k) while maintaining high-resolution processing capability.
+Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wise cost breakdown for YOLOv11-M and DERNet-M, where DERNet-M reduces the overall parameter count and computational cost by shrinking channel widths in key modules, while the proposed frequency-guided enhancement blocks compensate for the resulting capacity reduction and preserve detection accuracy.
 
 \begin{table}[h!]
 \centering
@@ -965,48 +965,48 @@ For \textbf{RT-DETR-R18/R50}, despite its Transformer encoder--decoder architect
 \label{sec:appendix_d_frequency_choice}
 
 \begin{figure*}[t]
-    \centering
-    \setlength{\tabcolsep}{2pt}
-    \renewcommand{\arraystretch}{0}
-    \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
-        \includegraphics[width=0.21\textwidth]{../images/0000001_02999_d_0000005_original_image.png} &
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png} &
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} &
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_final_enhanced.png} \\[0.7ex]
-        \tiny \textbf{(a) Original} & \tiny \textbf{(b) FFT} & \tiny \textbf{(c) Wavelet} & \tiny \textbf{(d) Log-Gabor}
-    \end{tabular}
-    \caption{Qualitative comparison of frequency-domain methods on a VisDrone2019 image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Wavelet high-frequency energy map (spatially localized, aligns with boundaries); (d) Log-Gabor final enhanced response (spatially localized, multi-directional).}
-    \label{fig:freq_qualitative}
+  \centering
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{0}
+  \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
+      \includegraphics[width=0.21\textwidth]{../images/0000001_02999_d_0000005_original_image.png} &
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png} &
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_final_enhanced.png} &
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
+      \tiny \textbf{(a) Original} & \tiny \textbf{(b) FFT} & \tiny \textbf{(c) Log-Gabor} & \tiny \textbf{(d) Wavelet}
+  \end{tabular}
+  \caption{Qualitative comparison of frequency-domain methods on a VisDrone2019 image. (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions).}
+  \label{fig:freq_qualitative}
 \end{figure*}
 
 \begin{figure*}[t]
-    \centering
-    \setlength{\tabcolsep}{2pt}
-    \renewcommand{\arraystretch}{0}
-    \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_0.png} &
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_45.png} &
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png} &
-        \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
-        \tiny \textbf{(a) 0° orientation} & \tiny \textbf{(b) 45° orientation} & \tiny \textbf{(c) Log-Gabor aggregated} & \tiny \textbf{(d) Wavelet high-freq}
-    \end{tabular}
-    \caption{Log-Gabor directional selectivity demonstration. (a-b) Responses at 0° and 45° orientations show directional edge detection; (c) Aggregated response across all 8 orientations; (d) Wavelet high-frequency energy for comparison (3 orientations).}
-    \label{fig:loggabor_orientations}
+  \centering
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{0}
+  \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_0.png} &
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_45.png} &
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png} &
+      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
+      \tiny \textbf{(a) 0° orientation} & \tiny \textbf{(b) 45° orientation} & \tiny \textbf{(c) Log-Gabor aggregated} & \tiny \textbf{(d) Wavelet high-freq}
+  \end{tabular}
+  \caption{Log-Gabor directional selectivity demonstration. (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison.}
+  \label{fig:loggabor_orientations}
 \end{figure*}
 
 We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \textbf{Log-Gabor} in the neck (LGE/LGE-W) via qualitative visualizations and quantitative analyses on VisDrone2019 images. 
 
 \subsection{Qualitative Visualization Results}
 
-Figure~\ref{fig:freq_qualitative} shows that FFT lacks spatial localization, while wavelet and Log-Gabor preserve spatial correspondence for boundary alignment. Wavelet provides three directional components, whereas Log-Gabor offers superior directional selectivity (8 orientations) and multi-scale enhancement (3 scales), as shown in Figure~\ref{fig:loggabor_orientations}. This justifies using wavelet in backbone/head stages for efficient spatial localization, and Log-Gabor in the neck stage for multi-directional detail enhancement.
+Figure~\ref{fig:freq_qualitative} shows that FFT operates with globally coupled frequency responses and therefore lacks spatial localization, whereas both wavelet and Log-Gabor maintain spatial correspondence that is crucial for boundary alignment. Within this localized regime, wavelet yields region-level high-frequency energy that highlights structured areas and provides compact, stable edge-aware cues suited to backbone and head stages under tight computational budgets, while Log-Gabor produces smoother band-pass responses that more selectively concentrate on edges and textures (Figure~\ref{fig:loggabor_orientations}), making it better aligned with the neck’s role in multi-scale feature aggregation and small-object detail enhancement.
 
 \subsection{Quantitative Analysis Results}
 
-Table~\ref{tab:freq_quantitative} shows that wavelet achieves the lowest FLOPs ($1.45\times 10^7$), 15× lower than FFT and 770× lower than Log-Gabor. This efficiency makes wavelet ideal for backbone/head stages where frequency-domain operations are applied repeatedly. Log-Gabor, despite higher computational cost, provides superior directional selectivity (8 vs. 3 orientations) and multi-scale response (3 scales), making it suitable for the neck stage where multi-directional detail enhancement outweighs computational efficiency.
+Table~\ref{tab:freq_quantitative} shows that wavelet has the lowest computational cost and sub-millisecond latency, whereas Log-Gabor is one to two orders of magnitude slower. Together with the localized, region-level high-frequency responses in Figure~\ref{fig:freq_qualitative}, this motivates using wavelet in the backbone and head, where frequency-domain operators are applied repeatedly under strict efficiency constraints. In contrast, the heavier Log-Gabor filters provide more selective edge- and texture-focused band-pass responses (Figure~\ref{fig:loggabor_orientations}), making them better suited to the neck, where a few multi-scale fusion stages can trade higher per-layer cost for clearer boundaries and stronger small-object detail enhancement.
 
 \begin{table}[h]
 \centering
-\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). FLOPs are estimated; time is measured on CPU (warmup + 5 runs per image).}
+\caption{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920).}
 \label{tab:freq_quantitative}
 \vspace{0.1cm}
 \small
@@ -1014,18 +1014,18 @@ Table~\ref{tab:freq_quantitative} shows that wavelet achieves the lowest FLOPs (
 \toprule
 \cellcolor{blue!5}\textbf{Method} & \cellcolor{blue!5}\textbf{FLOPs} & \cellcolor{blue!5}\textbf{Time (ms)} \\
 \midrule
-FFT & $2.18 \times 10^8$ & $97.4 \pm 108.8$ \\
-Wavelet & $1.45 \times 10^7$ & $13.9 \pm 3.4$ \\
-Log-Gabor & $1.12 \times 10^{10}$ & $21760 \pm 2090$ \\
+FFT & $2.18 \times 10^8$ & $3.2 \pm 3.6$ \\
+Wavelet & $1.45 \times 10^7$ & $0.46 \pm 0.11$ \\
+Log-Gabor & $9.33 \times 10^8$ & $60.3 \pm 6.0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:freq_properties} summarizes the key properties of each method, justifying our design choices: \textbf{Wavelet} for backbone (WDG) and head (FDHead) due to spatial localization and computational efficiency; \textbf{Log-Gabor} for neck (LGE/LGE-W) due to superior directional selectivity (8 vs. 3 orientations) and multi-scale response (3 scales), where detail enhancement is prioritized over minimal computational cost.
+Table~\ref{tab:freq_properties} summarizes the key properties of each method, justifying our design choices: \textbf{Wavelet} is used in the backbone (WDG) and head (FDHead) because, in these deep and frequently reused stages, it provides fast, spatially localized, region-level high-frequency cues that can be applied repeatedly with low overhead to indicate “where structure is present,” while \textbf{Log-Gabor} is reserved for the neck (LGE/LGE-W) because this shallower, multi-scale fusion part of the network benefits more from its more selective, edge- and texture-focused high-frequency modeling, allowing a few stages to trade higher per-layer cost for sharper boundaries and richer small-object details.
 
 \begin{table}[h]
 \centering
-\caption{Key properties comparison of frequency-domain methods. Numbers in parentheses indicate the number of orientations or scales.}
+\caption{Qualitative comparison of key properties of frequency-domain methods.}
 \label{tab:freq_properties}
 \vspace{0.1cm}
 \small
@@ -1034,10 +1034,9 @@ Table~\ref{tab:freq_properties} summarizes the key properties of each method, ju
 \cellcolor{blue!5}\textbf{Property} & \cellcolor{blue!5}\textbf{FFT} & \cellcolor{blue!5}\textbf{Wavelet} & \cellcolor{blue!5}\textbf{Log-Gabor} \\
 \midrule
 Spatial Localization & \textcolor{red}{No} & \textcolor{green}{Yes} & \textcolor{green}{Yes} \\
-Directional Selectivity & \textcolor{red}{None (0)} & \textcolor{orange}{Limited (3)} & \textcolor{green}{Strong (8)} \\
-Multi-Scale Response & \textcolor{red}{No} & \textcolor{orange}{Limited} & \textcolor{green}{Yes (3 scales)} \\
-Computational Efficiency & \textcolor{orange}{Moderate} & \textcolor{green}{High} & \textcolor{red}{Low} \\
-Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red}{No} \\
+Directional Selectivity & \textcolor{red}{None} & \textcolor{orange}{Limited} & \textcolor{green}{Strong} \\
+Multi-Scale Response & \textcolor{red}{None} & \textcolor{orange}{Limited} & \textcolor{green}{Strong} \\
+Computational Efficiency & \textcolor{orange}{Moderate} & \textcolor{green}{High} & \textcolor{orange}{Moderate} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1121,7 +1120,7 @@ Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in s
 \section{Appendix G: Training Configurations for Other Architectures}
 \label{sec:appendix_g_training_configs}
 
-Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models.
+Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models, ensuring a fair and comparable experimental setup across all models.
 
 \begin{table*}[t]
   \caption{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures.}
