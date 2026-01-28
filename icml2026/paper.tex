@@ -4,7 +4,7 @@
 
 \pdfminorversion=7
 \pdfobjcompresslevel=0
-
+\usepackage{stfloats} % 双栏跨列浮动体位置优化，必须加！
 % Recommended, but optional, packages for figures and better typesetting:
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -31,7 +31,6 @@
 
 
 % Attempt to make hyperref and algorithmic work together better:
-\newcommand{\theHalgorithm}{\arabic{algorithm}}
 \newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{6.2pt}{6.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
 \newcommand{\mapcellS}[2]{\fontsize{4pt}{5pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.15ex}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 \newcommand{\tidedown}{\raisebox{-0.15ex}{\scalebox{0.46}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}}
@@ -84,6 +83,18 @@
 \usepackage{amssymb}
 \usepackage{mathtools}
 \usepackage{amsthm}
+\usepackage{etoolbox}
+
+% Make all displayed equations slightly smaller and tighten vertical spacing
+\AtBeginEnvironment{equation}{\small}
+\AtBeginEnvironment{align}{\small}
+\AtBeginEnvironment{align*}{\small}
+\AtBeginEnvironment{gather}{\small}
+\AtBeginEnvironment{gather*}{\small}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
 
 
 % if you use cleveref..
@@ -546,7 +557,7 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
 We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}. \textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
 
 We report both accuracy and efficiency, including precision, recall, mAP50, APs, as well as the number of parameters, GFLOPs, model size, and FPS in the following tables.
-\begin{table}[ht]
+\begin{table}[H]
   \centering
   \caption{Configuration of Experiment Environments.}
   \label{tab:config}
@@ -742,13 +753,7 @@ We provide a full comparison against state-of-the-art detectors on VisDrone in T
 %---------------------
 \section{Analyses and Discussion}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
-  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.5cm}
-\end{figure}
+
 \subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
 
 
@@ -756,7 +761,13 @@ We provide a full comparison against state-of-the-art detectors on VisDrone in T
 We employ TIDE to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. Our frequency-guided variants (marked with $^{+}$) consistently reduce miss errors and improve localization for small objects. Among them, the most pronounced improvements are observed for DERNet-S/M (AP$_S$ gains of \textbf{25.0\%} and \textbf{14.1\%} over YOLOv11-S/M) and RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} (\textbf{25.2\%} and \textbf{35.3\%} AP$_S$ gains over RTMDet-T/S), highlighting the advantages of our frequency-guided design.
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.1cm}
+\end{figure}
 We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models stay about \textbf{0.05} higher at Backbone-P5 and within \textbf{0.85-1.0} in Neck/Head, indicating stronger detail retention for small objects.
 
 \section{Conclusion}
