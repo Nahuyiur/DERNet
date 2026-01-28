@@ -22,6 +22,12 @@
 % \usepackage{icml2026} with \usepackage[nohyperref]{icml2026} above.
 \usepackage{hyperref}
 
+% Pseudocode formatting (ICML suggestion)
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{float}
+\floatplacement{algorithm}{H}
+
 
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
@@ -1218,32 +1224,25 @@ By subtracting the center value, RepCDC emphasizes the difference between the ce
 
 \subsection{WDG Pseudo-code}
 
- \noindent\textbf{Pseudo-code (WDG forward pass).}
- \begin{center}
- \begin{minipage}{0.98\linewidth}
- \fontsize{9pt}{10pt}\selectfont
- \textbf{Wavelet-Difference Gate (WDG)}\\
- \hrule\vspace{0.35em}
- \textbf{Input:} $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, expansion ratio $e$.\\
- \textbf{Output:} $\mathbf{y}\in\mathbb{R}^{C\times H\times W}$.\\[0.2em]
- \begin{enumerate}
- \setlength{\topsep}{0pt}
- \setlength{\partopsep}{0pt}
- \setlength{\itemsep}{0pt}
- \setlength{\parsep}{0pt}
- \item $\mathbf{x}' \leftarrow f_{1\times1}(\mathbf{x})$ \textit{(project to $C'\!=\!\lfloor eC\rfloor$).}
- \item Align $H,W$ to even size by cropping/padding if needed.
- \item $(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) \leftarrow \mathrm{DWT}(\mathbf{x}')$.
- \item $\mathbf{y}_{LL} \leftarrow \mathrm{RepCDC}(\mathbf{x}_{LL})$; apply norm+activation.
- \item $\mathbf{g} \leftarrow \sigma\!\left(f_g\bigl(\operatorname{Concat}(\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})\bigr)\right)$.
- \item $\widetilde{\mathbf{x}}_{LL} \leftarrow \mathbf{y}_{LL} \odot (\mathbf{1}+\mathbf{g})$.
- \item $\widehat{\mathbf{x}}' \leftarrow \mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})$; restore original size.
- \item $\mathbf{y} \leftarrow f^{\mathrm{out}}_{1\times1}(\widehat{\mathbf{x}}')$.
- \item \textbf{if} channels match: $\mathbf{y} \leftarrow \mathbf{x}+\mathbf{y}$.
- \end{enumerate}
- \vspace{0.35em}\hrule
- \end{minipage}
- \end{center}
+ \begin{algorithm}[H]
+ \caption{WDG forward pass (Wavelet-Difference Gate).}
+ \label{alg:wdg}
+ \footnotesize
+ \begin{algorithmic}[1]
+   \STATE \textbf{Input:} $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, expansion ratio $e$
+   \STATE \textbf{Output:} $\mathbf{y}\in\mathbb{R}^{C\times H\times W}$
+   \STATE $\mathbf{x}' \leftarrow f_{1\times1}(\mathbf{x})$ \COMMENT{project to $C'=\lfloor eC\rfloor$}
+   \STATE Align $H,W$ to even size by cropping/padding if needed
+   \STATE $(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) \leftarrow \mathrm{DWT}(\mathbf{x}')$
+   \STATE $\mathbf{y}_{LL} \leftarrow \mathrm{RepCDC}(\mathbf{x}_{LL})$; apply norm+activation
+   \STATE $\mathbf{g} \leftarrow \sigma\!\left(f_g\bigl(\operatorname{Concat}(\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})\bigr)\right)$
+   \STATE $\widetilde{\mathbf{x}}_{LL} \leftarrow \mathbf{y}_{LL} \odot (\mathbf{1}+\mathbf{g})$
+   \STATE $\widehat{\mathbf{x}}' \leftarrow \mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})$; restore original size
+   \STATE $\mathbf{y} \leftarrow f^{\mathrm{out}}_{1\times1}(\widehat{\mathbf{x}}')$
+   \STATE \textbf{if} channels match \textbf{then} $\mathbf{y} \leftarrow \mathbf{x}+\mathbf{y}$
+   \STATE \textbf{return} $\mathbf{y}$
+ \end{algorithmic}
+ \end{algorithm}
 
 \section{Appendix I: Detailed Formulations for LGE}
 \label{sec:appendix_lge_details}
@@ -1298,84 +1297,52 @@ The base path provides direct spatial-domain processing, while the wavelet path 
 
 \subsection{LGE Pseudo-code}
 
- \noindent\textbf{Pseudo-code (LGE / LGE-W forward pass).}
- \begin{center}
- \begin{minipage}{0.98\linewidth}
- \fontsize{9pt}{10pt}\selectfont
- \textbf{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}\\
- \hrule\vspace{0.35em}
- \textbf{Input:} $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, orientations $K$, scales $S$.\\
- \textbf{Learnable:} logits $\boldsymbol{\alpha}\in\mathbb{R}^{S}$, $\boldsymbol{\beta}\in\mathbb{R}^{K}$, gate $\gamma$.\\
- \textbf{Output:} $\mathbf{y}\in\mathbb{R}^{C\times H\times W}$.\\[0.2em]
- \begin{enumerate}
- \setlength{\topsep}{0pt}
- \setlength{\partopsep}{0pt}
- \setlength{\itemsep}{0pt}
- \setlength{\parsep}{0pt}
- \item $\mathbf{x}_{\mathrm{skip}} \leftarrow \mathbf{x}$ (or $1\times1$ projection if channels change).
- \item \textbf{Log-Gabor filter bank (fixed):} compute subbands $\{\mathbf{h}_{s,k}\}_{s=1..S,k=1..K}$ per channel via grouped/depthwise conv.
- \item Normalize weights: $\mathbf{w}^{(S)}\leftarrow\operatorname{softmax}(\boldsymbol{\alpha})$, $\mathbf{w}^{(K)}\leftarrow\operatorname{softmax}(\boldsymbol{\beta})$.
- \item Aggregate: $\mathbf{h} \leftarrow \sum_{s=1}^{S}\sum_{k=1}^{K} \mathbf{w}^{(S)}_s\,\mathbf{w}^{(K)}_k\,\mathbf{h}_{s,k}$.
- \item Global gate: $\mathbf{h} \leftarrow \sigma(\gamma)\,\mathbf{h}$.
- \item \textbf{Mixing operator $f_{\mathrm{mix}}$:}
-   \begin{itemize}
-   \setlength{\topsep}{0pt}
-   \setlength{\partopsep}{0pt}
-   \setlength{\itemsep}{0pt}
-   \setlength{\parsep}{0pt}
-   \item \textbf{LGE:} $\mathbf{u} \leftarrow \mathrm{DWConv}_{3\times3}(\mathbf{h})$ (depthwise if $C$ preserved).
-   \item \textbf{LGE-W:} $\mathbf{u} \leftarrow \mathrm{WTConv}(\mathbf{h})$ when $C$ is preserved; otherwise fall back to a standard $3\times3$ conv.
-   \end{itemize}
- \item Output: $\mathbf{y} \leftarrow \mathbf{x}_{\mathrm{skip}} + \mathbf{u}$.
- \end{enumerate}
- \vspace{0.35em}\hrule
- \end{minipage}
- \end{center}
+ \begin{algorithm}[H]
+ \caption{LGE / LGE-W forward pass (Log-Gabor Enhancer and WTConv variant).}
+ \label{alg:lge}
+ \footnotesize
+ \begin{algorithmic}[1]
+   \STATE \textbf{Input:} $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, orientations $K$, scales $S$
+   \STATE \textbf{Learnable:} logits $\boldsymbol{\alpha}\in\mathbb{R}^{S}$, $\boldsymbol{\beta}\in\mathbb{R}^{K}$, gate $\gamma$
+   \STATE \textbf{Output:} $\mathbf{y}\in\mathbb{R}^{C\times H\times W}$
+   \STATE $\mathbf{x}_{\mathrm{skip}} \leftarrow \mathbf{x}$ \COMMENT{or $1\times1$ projection if channels change}
+   \STATE Compute Log-Gabor subbands $\{\mathbf{h}_{s,k}\}_{s=1..S,k=1..K}$ per channel (fixed filter bank; grouped/depthwise conv)
+   \STATE $\mathbf{w}^{(S)}\leftarrow\operatorname{softmax}(\boldsymbol{\alpha})$, $\mathbf{w}^{(K)}\leftarrow\operatorname{softmax}(\boldsymbol{\beta})$
+   \STATE $\mathbf{h} \leftarrow \sum_{s=1}^{S}\sum_{k=1}^{K} \mathbf{w}^{(S)}_s\,\mathbf{w}^{(K)}_k\,\mathbf{h}_{s,k}$
+   \STATE $\mathbf{h} \leftarrow \sigma(\gamma)\,\mathbf{h}$ \COMMENT{global gate}
+   \STATE \textbf{if} LGE \textbf{then} $\mathbf{u} \leftarrow \mathrm{DWConv}_{3\times3}(\mathbf{h})$
+   \STATE \textbf{else} \COMMENT{LGE-W} $\mathbf{u} \leftarrow \mathrm{WTConv}(\mathbf{h})$ when $C$ preserved; otherwise use standard $3\times3$ conv
+   \STATE $\mathbf{y} \leftarrow \mathbf{x}_{\mathrm{skip}} + \mathbf{u}$
+   \STATE \textbf{return} $\mathbf{y}$
+ \end{algorithmic}
+ \end{algorithm}
 
- \noindent\textbf{Pseudo-code (WTConv forward pass used in LGE-W).}
- \begin{center}
- \begin{minipage}{0.98\linewidth}
- \fontsize{9pt}{10pt}\selectfont
- \textbf{Wavelet-Transform Convolution (WTConv)}\\
- \hrule\vspace{0.35em}
- \textbf{Input:} $\mathbf{z}\in\mathbb{R}^{C\times H\times W}$, levels $L$ (default $1$).\\
- \textbf{Output:} $\mathrm{WTConv}(\mathbf{z})\in\mathbb{R}^{C\times H\times W}$.\\[0.2em]
- \begin{enumerate}
- \setlength{\topsep}{0pt}
- \setlength{\partopsep}{0pt}
- \setlength{\itemsep}{0pt}
- \setlength{\parsep}{0pt}
- \item Base path: $\mathbf{z}_{\mathrm{base}} \leftarrow \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z})$ \textit{(spatial depthwise conv + learnable scale).}
- \item Initialize $\mathbf{z}_{LL} \leftarrow \mathbf{z}$; stacks $\mathcal{L}\leftarrow[\ ]$, $\mathcal{H}\leftarrow[\ ]$, $\mathcal{S}\leftarrow[\ ]$.
- \item \textbf{for} $i=1$ to $L$:
-   \begin{itemize}
-   \setlength{\topsep}{0pt}
-   \setlength{\partopsep}{0pt}
-   \setlength{\itemsep}{0pt}
-   \setlength{\parsep}{0pt}
-   \item Record current shape; pad to even size if needed; save shape into $\mathcal{S}$.
-   \item $(\mathbf{z}_{LL}^{\mathrm{raw}},\mathbf{z}_{LH},\mathbf{z}_{HL},\mathbf{z}_{HH}) \leftarrow \mathrm{DWT}(\mathbf{z}_{LL})$.
-   \item $\mathbf{z}_{LL} \leftarrow \mathbf{z}_{LL}^{\mathrm{raw}}$ \textit{(recurse on raw LL).}
-   \item Reshape 4-subband tensor to channels $4C$; apply $\mathcal{S}_i\,\mathcal{D}_{4,i}$ (grouped depthwise conv over $4C$); reshape back.
-   \item Push processed LL into $\mathcal{L}$ and processed $(LH,HL,HH)$ into $\mathcal{H}$.
-   \end{itemize}
- \item Set $\mathbf{z}_{LL}^{\mathrm{next}} \leftarrow 0$.
- \item \textbf{for} $i=L$ down to $1$:
-   \begin{itemize}
-   \setlength{\topsep}{0pt}
-   \setlength{\partopsep}{0pt}
-   \setlength{\itemsep}{0pt}
-   \setlength{\parsep}{0pt}
-   \item Pop processed $\mathbf{z}_{LL}$ from $\mathcal{L}$ and processed high-frequency triplet from $\mathcal{H}$.
-   \item $\mathbf{z}_{LL} \leftarrow \mathbf{z}_{LL} + \mathbf{z}_{LL}^{\mathrm{next}}$ \textit{(level-wise LL accumulation).}
-   \item $\mathbf{z}_{LL}^{\mathrm{next}} \leftarrow \mathrm{IDWT}(\mathbf{z}_{LL},\mathbf{z}_{LH},\mathbf{z}_{HL},\mathbf{z}_{HH})$; crop to saved shape.
-   \end{itemize}
- \item Wavelet path output: $\mathbf{z}_{\mathrm{wav}} \leftarrow \mathbf{z}_{LL}^{\mathrm{next}}$.
- \item Output: $\mathrm{WTConv}(\mathbf{z}) \leftarrow \mathbf{z}_{\mathrm{base}} + \mathbf{z}_{\mathrm{wav}}$ (optional stride if configured).
- \end{enumerate}
- \vspace{0.35em}\hrule
- \end{minipage}
- \end{center}
+ \begin{algorithm}[H]
+ \caption{WTConv forward pass (used in LGE-W).}
+ \label{alg:wtconv}
+ \footnotesize
+ \begin{algorithmic}[1]
+   \STATE \textbf{Input:} $\mathbf{z}\in\mathbb{R}^{C\times H\times W}$, levels $L$ (default $1$)
+   \STATE \textbf{Output:} $\mathrm{WTConv}(\mathbf{z})\in\mathbb{R}^{C\times H\times W}$
+   \STATE $\mathbf{z}_{\mathrm{base}} \leftarrow \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z})$ \COMMENT{spatial depthwise conv + learnable scale}
+   \STATE Initialize $\mathbf{z}_{LL} \leftarrow \mathbf{z}$; stacks $\mathcal{L}\leftarrow[\ ]$, $\mathcal{H}\leftarrow[\ ]$, shapes $\mathcal{S}\leftarrow[\ ]$
+   \FOR{$i=1$ to $L$}
+     \STATE Record shape; pad to even size if needed; save shape to $\mathcal{S}$
+     \STATE $(\mathbf{z}_{LL}^{\mathrm{raw}},\mathbf{z}_{LH},\mathbf{z}_{HL},\mathbf{z}_{HH}) \leftarrow \mathrm{DWT}(\mathbf{z}_{LL})$
+     \STATE $\mathbf{z}_{LL} \leftarrow \mathbf{z}_{LL}^{\mathrm{raw}}$ \COMMENT{recurse on raw LL}
+     \STATE Apply $\mathcal{S}_i\,\mathcal{D}_{4,i}$ over the 4-subband tensor (reshape to $4C$, grouped depthwise conv, reshape back)
+     \STATE Push processed LL to $\mathcal{L}$ and processed $(LH,HL,HH)$ to $\mathcal{H}$
+   \ENDFOR
+   \STATE $\mathbf{z}_{LL}^{\mathrm{next}} \leftarrow 0$
+   \FOR{$i=L$ down to $1$}
+     \STATE Pop processed LL from $\mathcal{L}$ and processed $(LH,HL,HH)$ from $\mathcal{H}$
+     \STATE $\mathbf{z}_{LL} \leftarrow \mathbf{z}_{LL} + \mathbf{z}_{LL}^{\mathrm{next}}$ \COMMENT{level-wise LL accumulation}
+     \STATE $\mathbf{z}_{LL}^{\mathrm{next}} \leftarrow \mathrm{IDWT}(\mathbf{z}_{LL},\mathbf{z}_{LH},\mathbf{z}_{HL},\mathbf{z}_{HH})$; crop to saved shape
+   \ENDFOR
+   \STATE $\mathbf{z}_{\mathrm{wav}} \leftarrow \mathbf{z}_{LL}^{\mathrm{next}}$
+   \STATE \textbf{return} $\mathbf{z}_{\mathrm{base}} + \mathbf{z}_{\mathrm{wav}}$
+ \end{algorithmic}
+ \end{algorithm}
 
 \section{Appendix J: Detailed Formulations for FDHead}
 \label{sec:appendix_fdhead_details}
@@ -1425,47 +1392,30 @@ where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the 
 
 \subsection{FDHead Pseudo-code}
 
- \noindent\textbf{Pseudo-code (FDHead forward pass).}
- \begin{center}
- \begin{minipage}{0.98\linewidth}
- \fontsize{9pt}{10pt}\selectfont
- \textbf{Frequency-Driven Head (FDHead)}\\
- \hrule\vspace{0.35em}
- \textbf{Input:} multi-level features $\{\mathbf{x}_i\}_{i=1}^{N}$ (with $i=1$ being $P2$).\\
- \textbf{Output:} box logits $\{\mathbf{b}_i\}$ and class logits $\{\mathbf{p}_i\}$.\\[0.2em]
- \begin{enumerate}
- \setlength{\topsep}{0pt}
- \setlength{\partopsep}{0pt}
- \setlength{\itemsep}{0pt}
- \setlength{\parsep}{0pt}
- \item \textbf{for} each level $i=1..N$:
-   \begin{itemize}
-   \setlength{\topsep}{0pt}
-   \setlength{\partopsep}{0pt}
-   \setlength{\itemsep}{0pt}
-   \setlength{\parsep}{0pt}
-   \item $\mathbf{u}_i \leftarrow \mathrm{Conv}_{1\times1}(\mathbf{x}_i)$; apply normalization.
-   \item $\mathbf{f}_i \leftarrow \mathrm{DW{-}PW}(\mathrm{DEConv}(\mathbf{u}_i))$ \textit{(shared tower).}
-   \item \textbf{if} $i=1$ (P2, box branch only):
-     \begin{itemize}
-     \setlength{\topsep}{0pt}
-     \setlength{\partopsep}{0pt}
-     \setlength{\itemsep}{0pt}
-     \setlength{\parsep}{0pt}
-     \item Split channels $\mathbf{f}_1=[\mathbf{f}_a,\mathbf{f}_b]$ with gated subset width $C_f$.
-     \item $(\mathbf{f}_{LH},\mathbf{f}_{HL},\mathbf{f}_{HH}) \leftarrow \mathrm{DWT}_{\mathrm{HF}}(\mathbf{f}_a)$.
-     \item $\mathbf{w} \leftarrow \operatorname{softmax}(\boldsymbol{\omega})$; $\mathbf{h}\leftarrow w_{LH}|\mathbf{f}_{LH}|+w_{HL}|\mathbf{f}_{HL}|+w_{HH}|\mathbf{f}_{HH}|$.
-     \item $\mathbf{s} \leftarrow \operatorname{GAP}(\mathbf{h})$; $\mathbf{g} \leftarrow \mathrm{Gate}(\mathbf{s})$ \textit{($1\times1$ conv $\rightarrow$ SiLU $\rightarrow$ $1\times1$ conv $\rightarrow$ sigmoid).}
-     \item $\widetilde{\mathbf{f}}_a \leftarrow \mathbf{f}_a\odot(1+\alpha\,\mathbf{g})$; $\mathbf{f}^{\mathrm{box}}_1 \leftarrow [\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$.
-     \item $\mathbf{b}_1 \leftarrow \mathrm{Scale}_1(\mathcal{H}_{\mathrm{box}}(\mathbf{f}^{\mathrm{box}}_1))$; $\mathbf{p}_1 \leftarrow \mathcal{H}_{\mathrm{cls}}(\mathbf{f}_1)$.
-     \end{itemize}
-   \item \textbf{else}: $\mathbf{b}_i \leftarrow \mathrm{Scale}_i(\mathcal{H}_{\mathrm{box}}(\mathbf{f}_i))$; $\mathbf{p}_i \leftarrow \mathcal{H}_{\mathrm{cls}}(\mathbf{f}_i)$.
-   \end{itemize}
- \item Return $\{\mathbf{b}_i\}$ and $\{\mathbf{p}_i\}$ (decode to boxes as in the main text).
- \end{enumerate}
- \vspace{0.35em}\hrule
- \end{minipage}
- \end{center}
+ \begin{algorithm}[H]
+ \caption{FDHead forward pass (Frequency-Driven Head).}
+ \label{alg:fdhead}
+ \footnotesize
+ \begin{algorithmic}[1]
+   \STATE \textbf{Input:} multi-level features $\{\mathbf{x}_i\}_{i=1}^{N}$ (with $i=1$ being $P2$)
+   \STATE \textbf{Output:} box logits $\{\mathbf{b}_i\}$ and class logits $\{\mathbf{p}_i\}$
+   \FOR{each level $i=1..N$}
+     \STATE $\mathbf{u}_i \leftarrow \mathrm{Conv}_{1\times1}(\mathbf{x}_i)$; apply normalization
+     \STATE $\mathbf{f}_i \leftarrow \mathrm{DW{-}PW}(\mathrm{DEConv}(\mathbf{u}_i))$ \COMMENT{shared tower}
+     \IF{$i=1$ \COMMENT{P2, box branch only}}
+       \STATE Split channels $\mathbf{f}_1=[\mathbf{f}_a,\mathbf{f}_b]$ with gated subset width $C_f$
+       \STATE $(\mathbf{f}_{LH},\mathbf{f}_{HL},\mathbf{f}_{HH}) \leftarrow \mathrm{DWT}_{\mathrm{HF}}(\mathbf{f}_a)$
+       \STATE $\mathbf{w} \leftarrow \operatorname{softmax}(\boldsymbol{\omega})$; $\mathbf{h}\leftarrow w_{LH}|\mathbf{f}_{LH}|+w_{HL}|\mathbf{f}_{HL}|+w_{HH}|\mathbf{f}_{HH}|$
+       \STATE $\mathbf{s} \leftarrow \operatorname{GAP}(\mathbf{h})$; $\mathbf{g} \leftarrow \mathrm{Gate}(\mathbf{s})$ \COMMENT{$1\times1$ conv $\rightarrow$ SiLU $\rightarrow$ $1\times1$ conv $\rightarrow$ sigmoid}
+       \STATE $\widetilde{\mathbf{f}}_a \leftarrow \mathbf{f}_a\odot(1+\alpha\,\mathbf{g})$; $\mathbf{f}^{\mathrm{box}}_1 \leftarrow [\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$
+       \STATE $\mathbf{b}_1 \leftarrow \mathrm{Scale}_1(\mathcal{H}_{\mathrm{box}}(\mathbf{f}^{\mathrm{box}}_1))$; $\mathbf{p}_1 \leftarrow \mathcal{H}_{\mathrm{cls}}(\mathbf{f}_1)$
+     \ELSE
+       \STATE $\mathbf{b}_i \leftarrow \mathrm{Scale}_i(\mathcal{H}_{\mathrm{box}}(\mathbf{f}_i))$; $\mathbf{p}_i \leftarrow \mathcal{H}_{\mathrm{cls}}(\mathbf{f}_i)$
+     \ENDIF
+   \ENDFOR
+   \STATE \textbf{return} $\{\mathbf{b}_i\}$ and $\{\mathbf{p}_i\}$ \COMMENT{decode boxes as in main text}
+ \end{algorithmic}
+ \end{algorithm}
 
 \section{Appendix K: Comparison with State-of-the-art}
 \label{sec:appendix_sota}
@@ -1479,7 +1429,7 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{0.95}
   \fontsize{10.5pt}{12.5pt}\selectfont
-  \resizebox{0.98\columnwidth}{!}{
+  \resizebox{0.49\columnwidth}{!}{
     \begin{tabular}{@{}l *{4}{c} @{}}
       \toprule
       \cellcolor{blue!5}{\textbf{Models}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{APs}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{GFLOPs}} \\
