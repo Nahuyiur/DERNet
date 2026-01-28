@@ -258,14 +258,14 @@ Our contributions are summarized as follows:
   
   Small objects suffer from inherent information scarcity, occupying minimal pixel area and easily vanishing during downsampling and coarse fusion. Classical detectors like Faster R-CNN and SSD \cite{fasterrcnn,ssd} revealed the difficulty of preserving these weak cues under deep feature hierarchies. To mitigate this, extensive research has focused on strengthening multi-scale fusion (e.g., FPN and its variants \cite{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking}), introducing finer pyramid levels, and designing cross-layer pyramid interaction modules to enhance small-scale feature representation \cite{du2024cfpt,bai2018sod}.
   
-  Recently, the focus has shifted toward \emph{detail-aware} enrichment. For instance, HS-FPN utilizes high-frequency responses as mask weights to highlight tiny objects \cite{hs-fpn}, while context modeling techniques employ large receptive fields to distinguish targets from background clutter \cite{lsnet,fbrt-yolo}. However, many of these approaches focus on either spatial fusion or receptive-field engineering, while the \emph{mechanism of how fine details are suppressed and should be reconstructed} is often left implicit, and portability across heterogeneous detector designs is not always validated.
+  Recently, the focus has shifted toward \emph{detail-aware} enrichment. For instance, HS-FPN utilizes high-frequency responses as mask weights to highlight tiny objects \cite{hs-fpn}, while context modeling techniques employ large receptive fields to distinguish targets from background clutter \cite{lsnet,fbrt-yolo}. However, many of these approaches focus on either spatial fusion or receptive-field engineering, while the \emph{mechanism of how fine details are suppressed and should be reconstructed} is often left implicit, and portability across heterogeneous detector designs is not always validated(Appendix~\ref{sec:appendix_l_comparison}).
   
   \subsection{Frequency-Domain Modeling for Dense Prediction}
   
   Frequency-domain analysis provides efficient tools for representation learning. For instance, GFNet leverages FFT for efficient global token mixing with log-linear complexity \cite{gfnet}, while FcaNet reinterprets channel attention as multi-spectral compression \cite{fcanet}. Recently, spectral methods have advanced dense prediction: FDConv enhances dynamic convolutions by constructing frequency-diverse kernels \cite{fdconv}, and FreqFusion utilizes adaptive filtering to sharpen boundaries during upsampling \cite{freqfusion}. Wavelet-based approaches further expand receptive fields or preserve downsampling fidelity via sub-band transforms \cite{wtconv,haar,wavelet-transformer}.
   
-  Despite these advances, existing designs remain \emph{task- or component-specific}—often restricted to classification backbones or fusion layers. Critically, they typically overlook the stage-dependent nature of frequency perception (i.e., the varying spectral needs across backbone, neck, and head) and lack mechanisms to explicitly decouple and differentially process low- versus high-frequency components, even in recent frequency-aware detection frameworks \cite{chen2026freq-detr}. Our work bridges this gap by introducing a generic holistic operator that adapts frequency-aware modulation to the specific role of each stage, ensuring discriminative spectral cues are preserved and enhanced with minimal overhead.
-%-------------------晚点我需要好好调整
+  Despite these advances, existing designs remain \emph{task- or component-specific}—often restricted to classification backbones or fusion layers. Critically, they typically overlook the stage-dependent nature of frequency perception (i.e., the varying spectral needs across the architecture) and lack mechanisms to explicitly decouple and differentially process low- versus high-frequency components, even in recent frequency-aware detection frameworks \cite{chen2026freq-detr}. Our work bridges this gap by introducing a generic holistic operator that adapts frequency-aware modulation to the specific role of each stage, ensuring discriminative spectral cues are preserved and enhanced with minimal overhead.
+
 
 \section{Method}
 
@@ -281,11 +281,11 @@ Our contributions are summarized as follows:
  
 We propose a \textbf{Frequency-Guided Feature Representation} framework that injects spectral inductive bias into detectors \emph{without changing their macro-architecture}. The framework is architecture-agnostic because it targets \emph{functionally equivalent insertion points} across detector families (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points}): high-resolution backbone bottlenecks before stride, designated fusion outputs in the neck, and the finest-level regression pathway in the head.
 
-Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / low-frequency contamination suppression, neck directional residual recovery, and head boundary-aligned regression gain. These objectives are realized through a unified interface---the \textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) operator}.
+Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / low-frequency contamination suppression, neck directional residual recovery, and head boundary-aligned regression gain. These objectives are realized through a unified interface---the \textbf{Frequency-guided DER operator}.
 
 
 
-\noindent\textbf{Frequency-guided Decompose--Enhance--Reconstruct (DER) Operator.}  
+\noindent\textbf{Frequency-guided DER Operator.}  
 Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
 \begin{equation}
 \label{eq:der_operator}
@@ -332,10 +332,10 @@ We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d
 \end{algorithm}
 \vspace{-0.1cm}
 \noindent\textbf{Claim (Operational Decoupling).}  
-DER decouples feature modeling from resolution reduction by construction: it is inserted \emph{before} stride, fusion smoothing, and regression refinement, such that spectral modulation occurs at the stage where resolution is still available. As a result, resolution change does not silently determine which spectral cues survive; instead, DER explicitly shapes the spectrum prior to these irreversible operations.
+DER structurally decouples feature modeling from resolution reduction by intervening \emph{prior to} stride, fusion, and regression. This allows spectral cues to be explicitly shaped while high-resolution details remain intact, preventing discriminative information from being passively determined or discarded by subsequent irreversible operations.
 
 \noindent\textbf{Principle (Stage-compatible decomposition).}  
-The decomposition operator $\mathcal{D}$ is stage-dependent but interface-consistent: different stages can adopt different members of a constraint-satisfying family (local, directionally selective, and compatible with low-cost reinjection), which makes heterogeneous choices (wavelet vs. Log-Gabor) principled rather than ad hoc. This also explains why insertion points can be unified across architectures (Appendix~\ref{sec:appendix_c_implementation_details}) while the instantiated operators remain stage-specific (Appendix~\ref{sec:appendix_d_frequency_choice}).
+The decomposition operator $\mathcal{D}$ adheres to a \textbf{stage-dependent yet interface-consistent} design. By selecting from a family of operators that are local, directionally selective, and reconstruction-compatible, we render the heterogeneous use of Wavelets and Log-Gabor filters principled rather than ad hoc. This formulation \textbf{reconciles} unified architectural insertion points (Appendix~\ref{sec:appendix_c_implementation_details}) with stage-specific operator tailoring (Appendix~\ref{sec:appendix_d_frequency_choice}).
 
 
 \subsection{Wavelet-Difference Gate (WDG)}
@@ -474,7 +474,7 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
  \section{Experiment}
 
  \begin{table*}[t]
-  \caption{\textbf{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains.}
+  \caption{\textbf{Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains.}
   \label{tab:across_arch}
   \centering
   \setlength\tabcolsep{0.1pt}
@@ -763,7 +763,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 
 \subsection{Comparison with State-of-the-art}
 
-We provide a full comparison against state-of-the-art detectors on VisDrone in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). Under comparable or higher small-object accuracy (AP$_S$), DERNet attains favorable parameter and computational efficiency: DERNet-S/M achieve competitive mAP$_{50}$ and AP$_S$ with markedly fewer parameters and GFLOPs than representative CNN- and transformer-based baselines, highlighting the efficacy of our frequency-guided design for resource-constrained deployment.
+We provide a full comparison against state-of-the-art detectors on VisDrone2019 in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). Under comparable or higher small-object accuracy (AP$_S$), DERNet attains favorable parameter and computational efficiency: DERNet-S/M achieve competitive mAP$_{50}$ and AP$_S$ with markedly fewer parameters and GFLOPs than representative CNN- and transformer-based baselines, highlighting the efficacy of our frequency-guided design for resource-constrained deployment.
 
 
 
@@ -786,7 +786,7 @@ We employ TIDE\cite{das2024tide} to decompose detection errors into distinct cat
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
-We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models show an average incremental improvement of about \textbf{0.05} in high-frequency energy ratio across all stages from backbone to head, indicating stronger detail retention for small objects.
+We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Fig.~\ref{fig:frequency_ratio} reports ratios from Backbone-C3 to Head. Our models show an average incremental improvement of about \textbf{0.05} in high-frequency energy ratio across all stages from backbone to head, indicating stronger detail retention for small objects.
 
 \section{Conclusion}
 
@@ -1020,7 +1020,7 @@ We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \t
 
 \subsection{Qualitative Visualization Results}
 
-Figure~\ref{fig:freq_qualitative} shows that FFT operates with globally coupled frequency responses and therefore lacks spatial localization, whereas both wavelet and Log-Gabor maintain spatial correspondence that is crucial for boundary alignment. Within this localized regime, wavelet yields region-level high-frequency energy that highlights structured areas and provides compact, stable edge-aware cues suited to backbone and head stages under tight computational budgets, while Log-Gabor produces smoother band-pass responses that more selectively concentrate on edges and textures (Figure~\ref{fig:loggabor_orientations}), making it better aligned with the neck’s role in multi-scale feature aggregation and small-object detail enhancement.
+Fig.~\ref{fig:freq_qualitative} shows that FFT operates with globally coupled frequency responses and therefore lacks spatial localization, whereas both wavelet and Log-Gabor maintain spatial correspondence that is crucial for boundary alignment. Within this localized regime, wavelet yields region-level high-frequency energy that highlights structured areas and provides compact, stable edge-aware cues suited to backbone and head stages under tight computational budgets, while Log-Gabor produces smoother band-pass responses that more selectively concentrate on edges and textures (Fig.~\ref{fig:loggabor_orientations}), making it better aligned with the neck’s role in multi-scale feature aggregation and small-object detail enhancement.
 
 \subsection{Quantitative Analysis Results}
 
@@ -1067,7 +1067,7 @@ Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red
 \section{Appendix E: Top-K Frequency Band/Orientation Ablation}
 \label{sec:appendix_e_topk}
 
-We further analyze the computational cost of varying the \textbf{number of orientations} ($K$) and \textbf{number of frequency bands / scales} ($S$) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and GFLOPs when inserting a single module at each target neck layer.
+We further analyze the computational cost of varying the \textbf{number of orientations} (K) and \textbf{number of frequency bands / scales} (S) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and GFLOPs when inserting a single module at each target neck layer.
 Table~\ref{tab:topk_ablation_cost} summarizes the results.
 
 \begin{table}[h]
@@ -1164,7 +1164,7 @@ Figure~\ref{fig:successful_cases} showcases a series of inherently challenging s
 \section{Appendix G: Error Analysis of Small Object Detection}
 \label{sec:appendix_g_error_analysis}
 
-Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
+Fig.~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
 
 
 \section{Appendix H: Training Configurations for Other Architectures}
