@@ -230,6 +230,12 @@ Our contributions are summarized as follows:
 \end{figure}
 
 %---------------------Done
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{framework.pdf}
+  \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
+  \label{fig:framework}
+  \end{figure*}
 \section{Related Work}
 
 We review prior work from three angles that are most relevant to our goal.
@@ -251,7 +257,15 @@ Frequency-domain analysis provides efficient tools for representation learning. 
 
 Despite these advances, existing designs remain \emph{task- or component-specific}—often restricted to classification backbones or fusion layers. Critically, they typically overlook the stage-dependent nature of frequency perception (i.e., the varying spectral needs across backbone, neck, and head) and lack mechanisms to explicitly decouple and differentially process low- versus high-frequency components. Our work bridges this gap by introducing a generic decomposition--reconstruction operator that adapts frequency-aware modulation to the specific role of each stage, ensuring discriminative spectral cues are preserved and enhanced with minimal overhead.
 %-------------------晚点我需要好好调整
+
 \section{Method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{WDG.pdf}
+  \caption{\textbf{Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection.}
+  \label{fig:wdg}
+  \end{figure*}
 
 \subsection{Overall Framework}
  
@@ -272,28 +286,19 @@ Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
 We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The unification comes from satisfying the same interface and constraints, not from using an identical transform at every stage.
 
-\noindent\textbf{Pseudo-code (DER insertion across stages).}
-\begin{center}
-\begin{minipage}{0.98\linewidth}
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-\fontsize{7.6pt}{9.2pt}\selectfont
-\setlength{\tabcolsep}{2.0pt}
-\renewcommand{\arraystretch}{1.04}
-\textbf{Decompose--Enhance--Reconstruct (DER)}\hfill\textit{(unified interface)}\\
-\hrule\vspace{0.35em}
-\begin{tabular}{@{}>{\bfseries}p{0.17\linewidth}p{0.80\linewidth}@{}}
-Input & image $\mathbf{I}$, detector $(\mathcal{B},\mathcal{N},\mathcal{H})$.\\
-Goals & backbone anti-alias / low-frequency cleaning; neck directional high-frequency residual recovery; head boundary-aligned regression gain.\\
-DER & $\mathrm{DER}(\mathbf{X})$: $(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$; $\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$;\\
-  & $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$; $\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$.\\
- \mbox{Backbone} & (before stride) $\{\mathbf{C}_\ell\}\leftarrow\mathcal{B}(\mathbf{I})$; apply $\mathrm{DER}_{\mathrm{WDG}}$ at high-res bottlenecks (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points}).\\
- \mbox{Neck} & (before fusion smoothing) $\{\mathbf{P}_\ell\}\leftarrow\mathcal{N}(\{\mathbf{C}_\ell\})$; apply $\mathrm{DER}_{\mathrm{LGE}}$ at designated fusion outputs (Appendix~\ref{sec:appendix_c_implementation_details}).\\
- \mbox{Head} & (finest-level regression) $\widehat{\mathbf{Y}}\leftarrow\mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ via boundary-sensitive regression gating.\\
-\end{tabular}
-\vspace{0.35em}\hrule
-\end{minipage}
-\end{center}
+\begin{algorithm}[H]
+\caption{DER insertion across backbone, neck, and head (unified interface).}
+\label{alg:der_insertion}
+\footnotesize
+\begin{algorithmic}[1]
+  \STATE \textbf{Input:} image $\mathbf{I}$, detector $(\mathcal{B},\mathcal{N},\mathcal{H})$
+  \STATE \textbf{Goals:} backbone anti-alias / low-frequency cleaning; neck directional high-frequency residual recovery; head boundary-aligned regression gain
+  \STATE \textbf{DER:} $\mathrm{DER}(\mathbf{X})$: $(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$; $\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$; $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$; $\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$
+  \STATE \textbf{Backbone:} (before stride) $\{\mathbf{C}_\ell\}\leftarrow\mathcal{B}(\mathbf{I})$; apply $\mathrm{DER}_{\mathrm{WDG}}$ at high-res bottlenecks (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points})
+  \STATE \textbf{Neck:} (before fusion smoothing) $\{\mathbf{P}_\ell\}\leftarrow\mathcal{N}(\{\mathbf{C}_\ell\})$; apply $\mathrm{DER}_{\mathrm{LGE}}$ at designated fusion outputs (Appendix~\ref{sec:appendix_c_implementation_details})
+  \STATE \textbf{Head:} (finest-level regression) $\widehat{\mathbf{Y}}\leftarrow\mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ via boundary-sensitive regression gating
+\end{algorithmic}
+\end{algorithm}
 
 \noindent\textbf{Claim (Operational Decoupling).}  
 DER decouples feature modeling from resolution reduction by construction: it is inserted \emph{before} stride, fusion smoothing, and regression refinement, such that spectral modulation occurs at the stage where resolution is still available. As a result, resolution change does not silently determine which spectral cues survive; instead, DER explicitly shapes the spectrum prior to these irreversible operations.
@@ -301,21 +306,9 @@ DER decouples feature modeling from resolution reduction by construction: it is 
 \noindent\textbf{Principle (Stage-compatible decomposition).}  
 The decomposition operator $\mathcal{D}$ is stage-dependent but interface-consistent: different stages can adopt different members of a constraint-satisfying family (local, directionally selective, and compatible with low-cost reinjection), which makes heterogeneous choices (wavelet vs. Log-Gabor) principled rather than ad hoc. This also explains why insertion points can be unified across architectures (Appendix~\ref{sec:appendix_c_implementation_details}) while the instantiated operators remain stage-specific (Appendix~\ref{sec:appendix_d_frequency_choice}).
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{framework.pdf}
-\caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
-\label{fig:framework}
-\end{figure*}
 
 \subsection{Wavelet-Difference Gate (WDG)}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{WDG.pdf}
-\caption{\textbf{Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection.}
-\label{fig:wdg}
-\end{figure*}
 
 \noindent\textbf{Design rationale.}  
 Backbone bottlenecks are where small object boundaries are most vulnerable: subsequent strided convolutions attenuate high-frequency cues and contaminate low-frequency features with aliased residuals. WDG intervenes at this juncture by \emph{refining the low-frequency subband with an edge-aware operator while using high-frequency subbands as a self-derived gating prior}, thereby reinforcing boundary-relevant regions \emph{before} irreversible resolution reduction (Fig.~\ref{fig:wdg}).
@@ -357,14 +350,20 @@ We keep the original HF subbands unchanged and reconstruct via inverse Haar tran
 \end{equation}
 A residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$ is applied when channels match. All refinement operates at $\frac{H}{2}{\times}\frac{W}{2}$, adding $<$5\% FLOPs; WDG thus serves as a drop-in bottleneck at high-resolution stages (C2/C3) where small objects occupy the largest relative area.
 
-\subsection{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}
- 
 \begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{LGE-W.pdf}
-\caption{\textbf{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.}
-\label{fig:lge}
-\end{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{LGE-W.pdf}
+  \caption{\textbf{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.}
+  \label{fig:lge}
+  \end{figure}
+\subsection{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{FDHead.pdf}
+  \caption{Architecture of the Frequency-Driven Head (FDHead).}
+  \label{fig:fdhead}
+  \end{figure*}
+
 
 \noindent\textbf{Design rationale.}  
 Top-down fusion averages out orientation-specific high-frequency components, diluting the directional edge cues that small objects rely on for discrimination. LGE restores this lost anisotropy by decomposing features with Log-Gabor filter bank and re-weighting orientations via learnable importance, amplifying boundary-aligned responses before downstream processing (Fig.~\ref{fig:lge}).
@@ -400,12 +399,7 @@ where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are le
  
  \subsection{Frequency-Driven Head (FDHead)}
  
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{FDHead.pdf}
-\caption{Architecture of the Frequency-Driven Head (FDHead).}
-\label{fig:fdhead}
-\end{figure*}
+
  
 \noindent\textbf{Design rationale.}  
 FDHead extends the frequency-guided paradigm to the detection head by using wavelet subband energy as a \emph{boundary-confidence prior}: high-frequency magnitude indicates where edges are sharp, and we amplify box predictions at those locations while leaving classification untouched. This injects a boundary-sensitive bias into regression without adding frequency transforms to the dense prediction path (Fig.~\ref{fig:fdhead}).
