@@ -204,7 +204,7 @@ Efficient small object detection is bottlenecked by the inherent feature scarcit
 \end{figure}
 
 %-------------------
-Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels). We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
+Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels)\cite{lin2014microsoft}. We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
 
 This degradation is evident in Fig.~\ref{fig:frequency}: tiny objects exhibit a higher high-frequency energy ratio, yet these components decay rapidly after downsampling and feature fusion. 
 Concretely, it accumulates in \textbf{three stages}:
@@ -244,26 +244,27 @@ Our contributions are summarized as follows:
   \label{fig:framework}
   \vspace{-0.5cm}
   \end{figure*}
-\section{Related Work}
+  \section{Related Work}
 
-We review prior work from three angles that are most relevant to our goal.
-
-\subsection{Efficient Detector Architectures}
-
-Real-time detection advances largely through architectural optimizations in backbones and feature pyramids. One-stage YOLO-style detectors \cite{yolov1,yolov11,yolo26} balance accuracy and latency via advanced block designs and multi-scale prediction, while lightweight enhancements often employ multi-kernel perception to boost representational diversity in cluttered scenes \cite{fbrt-yolo}. 
-
-Concurrently, Transformer-based detectors \cite{detr} eliminate hand-crafted anchors for end-to-end prediction, with recent efficient variants (e.g., RT-DETR \cite{rt-detr}, DINO \cite{dino}) achieving competitive performance under constrained budgets. Despite these strides, a common tension persists for small objects across both families: enhancing fine-detail sensitivity typically incurs significant computational overhead or requires specific architectural intrusions, complicating the deployment of a uniformly effective solution.
-\subsection{Small Object Detection}
-
-Small objects suffer from inherent information scarcity, occupying minimal pixel area and easily vanishing during downsampling and coarse fusion. Classical detectors like Faster R-CNN and SSD \cite{fasterrcnn,ssd} revealed the difficulty of preserving these weak cues under deep feature hierarchies. To mitigate this, extensive research has focused on strengthening multi-scale fusion (e.g., FPN and its variants \cite{fpn}), introducing finer pyramid levels, and designing alignment modules to enhance small-scale feature representation.
-
-Recently, the focus has shifted toward \emph{detail-aware} enrichment. For instance, HS-FPN utilizes high-frequency responses as mask weights to highlight tiny objects \cite{hs-fpn}, while context modeling techniques employ large receptive fields to distinguish targets from background clutter \cite{lsnet,fbrt-yolo}. However, many of these approaches focus on either spatial fusion or receptive-field engineering, while the \emph{mechanism of how fine details are suppressed and should be reconstructed} is often left implicit, and portability across heterogeneous detector designs is not always validated.
-
-\subsection{Frequency-Domain Modeling for Dense Prediction}
-
-Frequency-domain analysis provides efficient tools for representation learning. For instance, GFNet leverages FFT for efficient global token mixing with log-linear complexity \cite{gfnet}, while FcaNet reinterprets channel attention as multi-spectral compression \cite{fcanet}. Recently, spectral methods have advanced dense prediction: FDConv enhances dynamic convolutions by constructing frequency-diverse kernels \cite{fdconv}, and FreqFusion utilizes adaptive filtering to sharpen boundaries during upsampling \cite{freqfusion}. Wavelet-based approaches like WTConv further expand receptive fields via sub-band convolutions \cite{wtconv}.
-
-Despite these advances, existing designs remain \emph{task- or component-specific}—often restricted to classification backbones or fusion layers. Critically, they typically overlook the stage-dependent nature of frequency perception (i.e., the varying spectral needs across backbone, neck, and head) and lack mechanisms to explicitly decouple and differentially process low- versus high-frequency components. Our work bridges this gap by introducing a generic decomposition--reconstruction operator that adapts frequency-aware modulation to the specific role of each stage, ensuring discriminative spectral cues are preserved and enhanced with minimal overhead.
+  We review prior work from three angles that are most relevant to our goal.
+  
+  \subsection{Efficient Detector Architectures}
+  
+  Real-time detection advances largely through architectural optimizations in backbones and feature pyramids. One-stage YOLO-style detectors \cite{yolov1,yolov11,yolo26} balance accuracy and latency via advanced block designs and multi-scale prediction, while lightweight enhancements often employ multi-kernel perception or large-receptive-field modeling to boost representational diversity in cluttered scenes \cite{fbrt-yolo,elan}. 
+  
+  Concurrently, Transformer-based detectors \cite{detr} eliminate hand-crafted anchors for end-to-end prediction, with recent efficient variants (e.g., RT-DETR \cite{rt-detr}, DINO \cite{dino}) achieving competitive performance under constrained budgets. Despite these strides, a common tension persists for small objects across both families: enhancing fine-detail sensitivity typically incurs significant computational overhead or requires specific architectural intrusions (e.g., large kernels or U-shaped designs \cite{mobileuvit}), complicating the deployment of a uniformly effective solution.
+  
+  \subsection{Small Object Detection}
+  
+  Small objects suffer from inherent information scarcity, occupying minimal pixel area and easily vanishing during downsampling and coarse fusion. Classical detectors like Faster R-CNN and SSD \cite{fasterrcnn,ssd} revealed the difficulty of preserving these weak cues under deep feature hierarchies. To mitigate this, extensive research has focused on strengthening multi-scale fusion (e.g., FPN and its variants \cite{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking}), introducing finer pyramid levels, and designing cross-layer pyramid interaction modules to enhance small-scale feature representation \cite{du2024cfpt,bai2018sod}.
+  
+  Recently, the focus has shifted toward \emph{detail-aware} enrichment. For instance, HS-FPN utilizes high-frequency responses as mask weights to highlight tiny objects \cite{hs-fpn}, while context modeling techniques employ large receptive fields to distinguish targets from background clutter \cite{lsnet,fbrt-yolo}. However, many of these approaches focus on either spatial fusion or receptive-field engineering, while the \emph{mechanism of how fine details are suppressed and should be reconstructed} is often left implicit, and portability across heterogeneous detector designs is not always validated.
+  
+  \subsection{Frequency-Domain Modeling for Dense Prediction}
+  
+  Frequency-domain analysis provides efficient tools for representation learning. For instance, GFNet leverages FFT for efficient global token mixing with log-linear complexity \cite{gfnet}, while FcaNet reinterprets channel attention as multi-spectral compression \cite{fcanet}. Recently, spectral methods have advanced dense prediction: FDConv enhances dynamic convolutions by constructing frequency-diverse kernels \cite{fdconv}, and FreqFusion utilizes adaptive filtering to sharpen boundaries during upsampling \cite{freqfusion}. Wavelet-based approaches further expand receptive fields or preserve downsampling fidelity via sub-band transforms \cite{wtconv,haar,wavelet-transformer}.
+  
+  Despite these advances, existing designs remain \emph{task- or component-specific}—often restricted to classification backbones or fusion layers. Critically, they typically overlook the stage-dependent nature of frequency perception (i.e., the varying spectral needs across backbone, neck, and head) and lack mechanisms to explicitly decouple and differentially process low- versus high-frequency components, even in recent frequency-aware detection frameworks \cite{chen2026freq-detr}. Our work bridges this gap by introducing a generic holistic operator that adapts frequency-aware modulation to the specific role of each stage, ensuring discriminative spectral cues are preserved and enhanced with minimal overhead.
 %-------------------晚点我需要好好调整
 
 \section{Method}
@@ -775,7 +776,9 @@ We provide a full comparison against state-of-the-art detectors on VisDrone in T
 
 
 %%需要更改
-We employ TIDE to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. Our frequency-guided variants (marked with $^{+}$) consistently reduce miss errors and improve localization for small objects. Among them, the most pronounced improvements are observed for DERNet-S/M (AP$_S$ gains of \textbf{25.0\%} and \textbf{14.1\%} over YOLOv11-S/M) and RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} (\textbf{25.2\%} and \textbf{35.3\%} AP$_S$ gains over RTMDet-T/S), highlighting the advantages of our frequency-guided design.
+We employ TIDE\cite{das2024tide} to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. Our frequency-guided design achieves significant performance improvements for small object detection, with RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} (\textbf{25.2\%} and \textbf{35.3\%} AP$_S$ gains over RTMDet-T/S) showing the most pronounced gains. Our frequency-guided variants consistently reduce localization errors (Loc) and improve classification accuracy for small objects. This is primarily attributed to the enhancement of high-frequency edge energy in the frequency domain, which effectively refines the localization precision of small objects.
+
+\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
@@ -783,9 +786,7 @@ We employ TIDE to decompose detection errors into distinct categories (Table~\re
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
-\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-
-We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models stay about \textbf{0.05} higher at Backbone-P5 and within \textbf{0.85-1.0} in Neck/Head, indicating stronger detail retention for small objects.
+We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models show an average incremental improvement of about \textbf{0.05} in high-frequency energy ratio across all stages from backbone to head, indicating stronger detail retention for small objects.
 
 \section{Conclusion}
 
