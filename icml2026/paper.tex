@@ -781,7 +781,7 @@ We employ TIDE\cite{das2024tide} to decompose detection errors into distinct cat
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
+  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
   \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
@@ -1111,6 +1111,26 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 \end{table}
 
 Overall, increasing either K or S consistently increases compute and parameters, with the steepest GFLOPs growth observed at the highest-resolution neck layer (P3$\rightarrow$P2). In our main configuration, we adopt small K and S (e.g., S=1 with limited orientations) to balance efficiency and detail enhancement.
+\begin{figure*}[t]
+  \centering
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{0}
+  \begin{tabular}{@{}c@{}c@{}c@{}c@{}c@{}}
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000063_08000_d_0000009.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000127_00265_d_0000120.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000127_01002_d_0000123.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000272_01500_d_0000004.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000272_02000_d_0000005.jpg} \\
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000272_02500_d_0000006.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000278_02951_d_0000008.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000321_00000_d_0000015.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/9999938_00000_d_0000179.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/9999947_00000_d_0000008.jpg} \\[0.7ex]
+  \end{tabular}
+
+  \caption{Successful detection cases where DERNet-S accurately detects and localizes small and distant objects.}
+  \label{fig:successful_cases}
+\end{figure*}
 
 \begin{figure*}[t]
   \centering
@@ -1134,14 +1154,21 @@ Overall, increasing either K or S consistently increases compute and parameters,
   \label{fig:qualitative_analysis}
 \end{figure*}
 
-\section{Appendix F: Error Analysis of Small Object Detection}
-\label{sec:appendix_f_error_analysis}
+\section{Appendix F: Successful Detection Cases}
+\label{sec:appendix_f_successful_cases}
+
+
+
+Figure~\ref{fig:successful_cases} showcases a series of inherently challenging small-object detection cases: some images contain distant and low-resolution targets that occupy only a few pixels; others exhibit strong background clutter or low contrast between objects and their surroundings; yet others involve partially occluded or densely packed instances that are hard to distinguish. Despite these difficulties, DERNet-S consistently produces accurate detections with tight bounding boxes around the objects of interest. This demonstrates that our frequency-guided representation learner is able to robustly capture and localize small and distant targets even under adverse imaging conditions.
+
+\section{Appendix G: Error Analysis of Small Object Detection}
+\label{sec:appendix_g_error_analysis}
 
 Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
 
 
-\section{Appendix G: Training Configurations for Other Architectures}
-\label{sec:appendix_g_training_configs}
+\section{Appendix H: Training Configurations for Other Architectures}
+\label{sec:appendix_h_training_configs}
 
 Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models, ensuring a fair and comparable experimental setup across all models.
 
@@ -1214,7 +1241,7 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
 % appendix.  Apart from this possible change, the style (font size, spacing,
 % margins, page numbering, etc.) should be kept the same as the main body.
 
-\section{Appendix H: Detailed Formulations for WDG}
+\section{Appendix I: Detailed Formulations for WDG}
 \label{sec:appendix_wdg_details}
 
 This appendix provides the complete mathematical formulations for the Wavelet-Difference Gate (WDG) module, including the Haar wavelet transform and the Re-parameterized Central-Difference Convolution (RepCDC).
@@ -1279,7 +1306,7 @@ By subtracting the center value, RepCDC emphasizes the difference between the ce
  \end{algorithmic}
  \end{algorithm}
 
-\section{Appendix I: Detailed Formulations for LGE}
+\section{Appendix J: Detailed Formulations for LGE}
 \label{sec:appendix_lge_details}
 
 This appendix provides the complete mathematical formulations for the Log-Gabor Enhancer (LGE) module, including the Log-Gabor filter construction and the WTConv variant.
@@ -1381,7 +1408,7 @@ The base path provides direct spatial-domain processing, while the wavelet path 
  \end{algorithmic}
  \end{algorithm}
 
-\section{Appendix J: Detailed Formulations for FDHead}
+\section{Appendix K: Detailed Formulations for FDHead}
 \label{sec:appendix_fdhead_details}
 
 This appendix provides the complete mathematical formulations for the Frequency-Driven Head (FDHead), including the DEConv re-parameterization and the P2 high-frequency gate.
@@ -1454,7 +1481,7 @@ where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the 
  \end{algorithmic}
  \end{algorithm}
 
-\section{Appendix K: Comparison with State-of-the-art}
+\section{Appendix L: Comparison with State-of-the-art}
 \label{sec:appendix_sota}
 
 Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors on VisDrone2019, reporting mAP$_{50}$, small-object AP (AP$_S$), parameters, and GFLOPs.
@@ -1506,7 +1533,7 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
 
 
 \clearpage
-\section{Appendix L: Comparison of Frequency-Domain Methods in Object Detection}
+\section{Appendix M: Comparison of Frequency-Domain Methods in Object Detection}
 \label{sec:appendix_l_comparison}
 
 Table~\ref{tab:frequency_methods_comparison} positions our work relative to existing frequency-domain approaches in object detection.
@@ -1649,7 +1676,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 
 
   \clearpage
-\section{Appendix M: Per-Class Performance Visualization}
+\section{Appendix N: Per-Class Performance Visualization}
 \label{sec:appendix_j_perclass}
 
 \begin{figure}[H]
