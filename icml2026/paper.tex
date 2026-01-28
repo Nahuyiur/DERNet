@@ -73,12 +73,6 @@
 % Use the following line for the initial blind version submitted for review:
 \usepackage{icml2026}
 
-% For preprint, use
-% \usepackage[preprint]{icml2026}
-
-% If accepted, instead use the following line for the camera-ready submission:
-% \usepackage[accepted]{icml2026}
-
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{mathtools}
@@ -294,7 +288,10 @@ Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / 
 Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
 \begin{equation}
 \label{eq:der_operator}
-\mathbf{X}^{+} = \mathrm{DER}(\mathbf{X}) \triangleq \mathcal{R}\Bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\Bigr),\quad (\mathbf{X}_{L},\mathbf{X}_{H})=\mathcal{D}(\mathbf{X}).
+\begin{aligned}
+\mathbf{X}^{+} &= \mathrm{DER}(\mathbf{X}),\\
+              &= \mathcal{R}\Bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\Bigr),\quad (\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})\,.
+\end{aligned}
 \end{equation}
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals while preserving a stable base path.
  
@@ -302,19 +299,37 @@ Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal
 We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The unification comes from satisfying the same interface and constraints, not from using an identical transform at every stage.
 
 \begin{algorithm}[ht]
-\caption{DER insertion across backbone, neck, and head (unified interface).}
+\caption{DER insertion across backbone, neck, and head.}
 \label{alg:der_insertion}
-\footnotesize
-\begin{algorithmic}[1]
-  \STATE \textbf{Input:} image $\mathbf{I}$, detector $(\mathcal{B},\mathcal{N},\mathcal{H})$
-  \STATE \textbf{Goals:} backbone anti-alias / low-frequency cleaning; neck directional high-frequency residual recovery; head boundary-aligned regression gain
-  \STATE \textbf{DER:} $\mathrm{DER}(\mathbf{X})$: $(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$; $\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$; $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$; $\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$
-  \STATE \textbf{Backbone:} (before stride) $\{\mathbf{C}_\ell\}\leftarrow\mathcal{B}(\mathbf{I})$; apply $\mathrm{DER}_{\mathrm{WDG}}$ at high-res bottlenecks (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points})
-  \STATE \textbf{Neck:} (before fusion smoothing) $\{\mathbf{P}_\ell\}\leftarrow\mathcal{N}(\{\mathbf{C}_\ell\})$; apply $\mathrm{DER}_{\mathrm{LGE}}$ at designated fusion outputs (Appendix~\ref{sec:appendix_c_implementation_details})
-  \STATE \textbf{Head:} (finest-level regression) $\widehat{\mathbf{Y}}\leftarrow\mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ via boundary-sensitive regression gating
+\scriptsize
+\begin{algorithmic}
+  \STATE \textbf{Input:} image $\mathbf{I}$; detector $(\mathcal{B},\mathcal{N},\mathcal{H})$
+  \STATE \textbf{Output:} enhanced prediction $\widehat{\mathbf{Y}}$
+  \STATE \textbf{Definitions:}
+  \STATE \hspace{1.0em}$\mathcal{B}$: backbone,\; $\mathcal{N}$: neck,\; $\mathcal{H}$: detection head
+  \STATE \hspace{1.0em}$\mathrm{DER}_{\mathrm{WDG}}$: backbone DER (WDG),\; $\mathrm{DER}_{\mathrm{LGE}}$: neck DER (LGE),\; $\mathrm{DER}_{\mathrm{FDHead}}$: head DER (FDHead)
+  \STATE \hspace{1.0em}$\{\mathbf{C}_\ell\}$: backbone feature maps,\; $\{\mathbf{P}_\ell\}$: neck feature maps
+  \STATE \hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})$: low/high-frequency components of a generic feature $\mathbf{X}$
+  \STATE \textbf{Goals:}
+  \STATE \hspace{1.0em}backbone: anti-aliasing and low-frequency cleaning before stride
+  \STATE \hspace{1.0em}neck: directional high-frequency residual recovery before fusion smoothing
+  \STATE \hspace{1.0em}head: boundary-aligned regression gain at the finest level
+  \STATE \textbf{DER interface:}
+  \STATE \hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$ \COMMENT{decompose into low/high-frequency}
+  \STATE \hspace{1.0em}$\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$, $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$ \COMMENT{stage-specific enhancement}
+  \STATE \hspace{1.0em}$\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$ \COMMENT{reconstruct enhanced feature}
+  \STATE $\{\mathbf{C}_\ell\} \leftarrow \mathcal{B}(\mathbf{I})$ \COMMENT{compute backbone features}
+  \FOR{each high-resolution bottleneck $\mathbf{C}_\ell$}
+    \STATE $\mathbf{C}_\ell \leftarrow \mathrm{DER}_{\mathrm{WDG}}(\mathbf{C}_\ell)$ \COMMENT{apply WDG before stride}
+  \ENDFOR
+  \STATE $\{\mathbf{P}_\ell\} \leftarrow \mathcal{N}(\{\mathbf{C}_\ell\})$ \COMMENT{compute neck features}
+  \FOR{each designated fusion output $\mathbf{P}_\ell$}
+    \STATE $\mathbf{P}_\ell \leftarrow \mathrm{DER}_{\mathrm{LGE}}(\mathbf{P}_\ell)$ \COMMENT{apply LGE before fusion smoothing}
+  \ENDFOR
+  \STATE $\widehat{\mathbf{Y}} \leftarrow \mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ \COMMENT{apply FDHead at finest-level regression}
 \end{algorithmic}
 \end{algorithm}
-
+\vspace{-0.1cm}
 \noindent\textbf{Claim (Operational Decoupling).}  
 DER decouples feature modeling from resolution reduction by construction: it is inserted \emph{before} stride, fusion smoothing, and regression refinement, such that spectral modulation occurs at the stage where resolution is still available. As a result, resolution change does not silently determine which spectral cues survive; instead, DER explicitly shapes the spectrum prior to these irreversible operations.
 
@@ -410,7 +425,10 @@ We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; 
 At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the greatest relative area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We therefore replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
 \begin{equation}
 \label{eq:wtconv_main}
-\mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \sum_{i=1}^{L} \mathcal{S}_i\,\mathrm{IDWT}_i\!\bigl(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z}))\bigr),
+\begin{aligned}
+\mathrm{WTConv}(\mathbf{z}) &= \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) \\
+                            &\quad + \sum_{i=1}^{L} \mathcal{S}_i\,\mathrm{IDWT}_i\!\bigl(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z}))\bigr)\,.
+\end{aligned}
 \end{equation}
 where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are learnable scales (see Appendix~\ref{sec:appendix_lge_details}). By operating in the wavelet domain, WTConv aggregates multi-scale context with a larger effective receptive field while keeping parameters compact---critical for capturing the sparse but informative boundary pixels of small objects. We apply LGE-W only at this single layer to balance overhead and benefit.
  
@@ -557,7 +575,7 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
 We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}. \textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
 
 We report both accuracy and efficiency, including precision, recall, mAP50, APs, as well as the number of parameters, GFLOPs, model size, and FPS in the following tables.
-\begin{table}[H]
+\begin{table}[ht]
   \centering
   \caption{Configuration of Experiment Environments.}
   \label{tab:config}
@@ -753,14 +771,11 @@ We provide a full comparison against state-of-the-art detectors on VisDrone in T
 %---------------------
 \section{Analyses and Discussion}
 
-
 \subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
 
 
 %%需要更改
 We employ TIDE to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. Our frequency-guided variants (marked with $^{+}$) consistently reduce miss errors and improve localization for small objects. Among them, the most pronounced improvements are observed for DERNet-S/M (AP$_S$ gains of \textbf{25.0\%} and \textbf{14.1\%} over YOLOv11-S/M) and RTMDet-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} (\textbf{25.2\%} and \textbf{35.3\%} AP$_S$ gains over RTMDet-T/S), highlighting the advantages of our frequency-guided design.
-
-\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\columnwidth]{frequency_ratio_new.png}
@@ -768,6 +783,8 @@ We employ TIDE to decompose detection errors into distinct categories (Table~\re
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
+\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
+
 We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models stay about \textbf{0.05} higher at Backbone-P5 and within \textbf{0.85-1.0} in Neck/Head, indicating stronger detail retention for small objects.
 
 \section{Conclusion}
@@ -1244,8 +1261,8 @@ By subtracting the center value, RepCDC emphasizes the difference between the ce
  \begin{algorithm}[H]
  \caption{WDG forward pass (Wavelet-Difference Gate).}
  \label{alg:wdg}
- \footnotesize
- \begin{algorithmic}[1]
+ \scriptsize
+\begin{algorithmic}
    \STATE \textbf{Input:} $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, expansion ratio $e$
    \STATE \textbf{Output:} $\mathbf{y}\in\mathbb{R}^{C\times H\times W}$
    \STATE $\mathbf{x}' \leftarrow f_{1\times1}(\mathbf{x})$ \COMMENT{project to $C'=\lfloor eC\rfloor$}
@@ -1290,7 +1307,9 @@ The Log-Gabor function has two key properties that distinguish it from hand-craf
 LGE-W replaces the local mixing operator $f_{\mathrm{mix}}$ with a Wavelet-Transform Convolution (WTConv), which performs multi-level subband mixing in the Haar domain:
 \begin{equation}
 \label{eq:wtconv_appendix}
+{\scriptsize
 \mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
+}
 \end{equation}
 where the notation is summarized in Table~\ref{tab:wtconv_notation}.
 
@@ -1317,8 +1336,8 @@ The base path provides direct spatial-domain processing, while the wavelet path 
  \begin{algorithm}[H]
  \caption{LGE / LGE-W forward pass (Log-Gabor Enhancer and WTConv variant).}
  \label{alg:lge}
- \footnotesize
- \begin{algorithmic}[1]
+ \scriptsize
+\begin{algorithmic}
    \STATE \textbf{Input:} $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, orientations $K$, scales $S$
    \STATE \textbf{Learnable:} logits $\boldsymbol{\alpha}\in\mathbb{R}^{S}$, $\boldsymbol{\beta}\in\mathbb{R}^{K}$, gate $\gamma$
    \STATE \textbf{Output:} $\mathbf{y}\in\mathbb{R}^{C\times H\times W}$
@@ -1337,8 +1356,8 @@ The base path provides direct spatial-domain processing, while the wavelet path 
  \begin{algorithm}[H]
  \caption{WTConv forward pass (used in LGE-W).}
  \label{alg:wtconv}
- \footnotesize
- \begin{algorithmic}[1]
+ \scriptsize
+\begin{algorithmic}
    \STATE \textbf{Input:} $\mathbf{z}\in\mathbb{R}^{C\times H\times W}$, levels $L$ (default $1$)
    \STATE \textbf{Output:} $\mathrm{WTConv}(\mathbf{z})\in\mathbb{R}^{C\times H\times W}$
    \STATE $\mathbf{z}_{\mathrm{base}} \leftarrow \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z})$ \COMMENT{spatial depthwise conv + learnable scale}
@@ -1412,8 +1431,8 @@ where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the 
  \begin{algorithm}[H]
  \caption{FDHead forward pass (Frequency-Driven Head).}
  \label{alg:fdhead}
- \footnotesize
- \begin{algorithmic}[1]
+ \scriptsize
+\begin{algorithmic}
    \STATE \textbf{Input:} multi-level features $\{\mathbf{x}_i\}_{i=1}^{N}$ (with $i=1$ being $P2$)
    \STATE \textbf{Output:} box logits $\{\mathbf{b}_i\}$ and class logits $\{\mathbf{p}_i\}$
    \FOR{each level $i=1..N$}
