@@ -474,7 +474,7 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
  \section{Experiment}
 
  \begin{table*}[t]
-  \caption{\textbf{Across-architecture study on VisDrone, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains.}
+  \caption{\textbf{Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains.}
   \label{tab:across_arch}
   \centering
   \setlength\tabcolsep{0.1pt}
@@ -763,7 +763,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 
 \subsection{Comparison with State-of-the-art}
 
-We provide a full comparison against state-of-the-art detectors on VisDrone in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). Under comparable or higher small-object accuracy (AP$_S$), DERNet attains favorable parameter and computational efficiency: DERNet-S/M achieve competitive mAP$_{50}$ and AP$_S$ with markedly fewer parameters and GFLOPs than representative CNN- and transformer-based baselines, highlighting the efficacy of our frequency-guided design for resource-constrained deployment.
+We provide a full comparison against state-of-the-art detectors on VisDrone2019 in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). Under comparable or higher small-object accuracy (AP$_S$), DERNet attains favorable parameter and computational efficiency: DERNet-S/M achieve competitive mAP$_{50}$ and AP$_S$ with markedly fewer parameters and GFLOPs than representative CNN- and transformer-based baselines, highlighting the efficacy of our frequency-guided design for resource-constrained deployment.
 
 
 
@@ -786,7 +786,7 @@ We employ TIDE\cite{das2024tide} to decompose detection errors into distinct cat
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
-We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6.0} and \textbf{1/3.0} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Figure \ref{fig:frequency_ratio} reports ratios from Backbone-P3 to Head. Our models show an average incremental improvement of about \textbf{0.05} in high-frequency energy ratio across all stages from backbone to head, indicating stronger detail retention for small objects.
+We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Fig.~\ref{fig:frequency_ratio} reports ratios from Backbone-C3 to Head. Our models show an average incremental improvement of about \textbf{0.05} in high-frequency energy ratio across all stages from backbone to head, indicating stronger detail retention for small objects.
 
 \section{Conclusion}
 
@@ -1020,7 +1020,7 @@ We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \t
 
 \subsection{Qualitative Visualization Results}
 
-Figure~\ref{fig:freq_qualitative} shows that FFT operates with globally coupled frequency responses and therefore lacks spatial localization, whereas both wavelet and Log-Gabor maintain spatial correspondence that is crucial for boundary alignment. Within this localized regime, wavelet yields region-level high-frequency energy that highlights structured areas and provides compact, stable edge-aware cues suited to backbone and head stages under tight computational budgets, while Log-Gabor produces smoother band-pass responses that more selectively concentrate on edges and textures (Figure~\ref{fig:loggabor_orientations}), making it better aligned with the neck’s role in multi-scale feature aggregation and small-object detail enhancement.
+Fig.~\ref{fig:freq_qualitative} shows that FFT operates with globally coupled frequency responses and therefore lacks spatial localization, whereas both wavelet and Log-Gabor maintain spatial correspondence that is crucial for boundary alignment. Within this localized regime, wavelet yields region-level high-frequency energy that highlights structured areas and provides compact, stable edge-aware cues suited to backbone and head stages under tight computational budgets, while Log-Gabor produces smoother band-pass responses that more selectively concentrate on edges and textures (Fig.~\ref{fig:loggabor_orientations}), making it better aligned with the neck’s role in multi-scale feature aggregation and small-object detail enhancement.
 
 \subsection{Quantitative Analysis Results}
 
@@ -1067,7 +1067,7 @@ Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red
 \section{Appendix E: Top-K Frequency Band/Orientation Ablation}
 \label{sec:appendix_e_topk}
 
-We further analyze the computational cost of varying the \textbf{number of orientations} ($K$) and \textbf{number of frequency bands / scales} ($S$) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and GFLOPs when inserting a single module at each target neck layer.
+We further analyze the computational cost of varying the \textbf{number of orientations} (K) and \textbf{number of frequency bands / scales} (S) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and GFLOPs when inserting a single module at each target neck layer.
 Table~\ref{tab:topk_ablation_cost} summarizes the results.
 
 \begin{table}[h]
@@ -1137,7 +1137,7 @@ Overall, increasing either K or S consistently increases compute and parameters,
 \section{Appendix F: Error Analysis of Small Object Detection}
 \label{sec:appendix_f_error_analysis}
 
-Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
+Fig.~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
 
 
 \section{Appendix G: Training Configurations for Other Architectures}
