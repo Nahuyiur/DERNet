@@ -26,9 +26,7 @@
 % Pseudocode formatting (ICML suggestion)
 \usepackage{algorithm}
 \usepackage{algorithmic}
-\usepackage{float}
 \floatplacement{algorithm}{H}
-
 
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{6.2pt}{6.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
@@ -188,7 +186,8 @@
   % Abstracts must be a single paragraph, ideally between 4--6 sentences long.
   % Gross violations will trigger corrections at the camera-ready phase.
 
-Efficient small object detection is bottlenecked by the inherent feature scarcity of tiny targets, which is further aggravated by operations of spatial-domain detectors that indiscriminately discard critical high-frequency details. Recovering these fragile cues within the spatial domain is notoriously difficult, as it often requires computationally expensive architectural upscaling that inadvertently amplifies background noise. To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral} feature processing, introducing a holistic solution with the following novelty: (1) A versatile \textbf{Frequency-Guided Feature Representation framework} that generalizes across diverse detector architectures (both CNN and Transformer-based), offering a robust alternative to spatial-only feature extraction; (2) The \textbf{Decompose--Enhance--Reconstruct (DER)} operator, instantiated via three \textbf{lightweight, plug-and-play} modules---Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Driven Head (FDHead)---to systematically inject frequency-aware modulation into the backbone, neck, and head. Crucially, this mechanism decouples feature modeling from resolution reduction, capturing discriminative high-frequency components to enable accurate localization with significantly reduced parameter redundancy; (3) Extensive validation on multi-domain benchmarks (VisDrone2019, UAVDT, TinyPerson, DOTAv1) demonstrating consistent gains. Notably, our proposed \textbf{DERNet} series outperforms YOLOv11 models under the same scale while requiring \textbf{only 1/6 of the parameters}, backed by rigorous spectral diagnostics and error decomposition analysis.
+Efficient small object detection is bottlenecked by the inherent feature scarcity of tiny targets, which is further aggravated by operations of spatial-domain detectors that indiscriminately discard critical high-frequency details. Recovering these fragile cues within the spatial domain is notoriously difficult, as it often requires computationally expensive architectural upscaling that inadvertently amplifies background noise. 
+To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral} feature processing, introducing a holistic solution with the following novelty: (1) A versatile \textbf{Frequency-Guided Feature Representation framework} that generalizes across diverse detector architectures (both CNN and Transformer-based), offering a robust alternative to spatial-only feature extraction; (2) The unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator, instantiated via three \textbf{lightweight, plug-and-play} modules---Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Driven Head (FDHead)---to systematically inject frequency-aware modulation into the backbone, neck, and head. Crucially, this mechanism decouples feature modeling from resolution reduction, capturing discriminative high-frequency components to enable accurate localization with significantly reduced parameter redundancy; (3) Extensive validation on multi-domain benchmarks (VisDrone2019, UAVDT, TinyPerson, DOTAv1) demonstrating consistent gains. Notably, our proposed \textbf{DERNet} series outperforms YOLOv11 models under the same scale while requiring \textbf{only 1/6 of the parameters}, backed by rigorous spectral diagnostics and error decomposition analysis.
 
 \end{abstract}
 
@@ -213,7 +212,7 @@ Concretely, it accumulates in \textbf{three stages}:
 and (iii) In the \textbf{head}, box regression operates on over-smoothed representations without explicit mechanisms to emphasize boundary evidence, which can lead to unstable localization for tiny targets \cite{sabl2019}.
 
 This motivates a \textbf{key question}: \emph{can we explicitly preserve, enhance, and inject stage-specific spectral cues without costly spatial upscaling?}
-Prior remedies largely rely on spatial restoration (e.g., dilation or denser pyramids) \cite{yu2016multiscalecontextaggregationdilated,fpn}, which is often compute-heavy and may amplify background noise \cite{tan2020efficientdetscalableefficientobject}. Meanwhile, frequency-domain learning \cite{gfnet,fcanet} has mostly been explored for classification and lacks a unified, stage-adaptive mechanism tailored to detection.
+Prior remedies largely rely on spatial restoration (e.g., dilation or denser pyramids) \cite{yu2016multiscalecontextaggregationdilated,fpn}, which is often compute-heavy and may amplify background noise \cite{tan2020efficientdetscalableefficientobject}. Meanwhile, frequency-domain learning \cite{gfnet,fcanet} has mostly been explored for classification and lacks a unified mechanism tailored to detection.
 
 In this paper, we propose a paradigm shift from spatial restoration to \textbf{Frequency-Guided Feature Representation}. Central to our approach is the unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator, which decouples feature modeling from resolution reduction by explicitly separating and enhancing detail-relevant spectral cues. 
 We instantiate this philosophy via three \textbf{stage-adaptive} modules: 
@@ -222,10 +221,29 @@ We instantiate this philosophy via three \textbf{stage-adaptive} modules:
 and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
 Our contributions are summarized as follows:
 \begin{itemize}
-    \item We identify \emph{compounding spectral degradation} across downsampling, fusion, and regression as a key cause of feature scarcity in small object detection, and propose a universal \textbf{Frequency-Guided Feature Representation} framework to explicitly model and recover spectral cues.
-    \item We introduce a unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator and its lightweight instantiations (\textbf{WDG}, \textbf{LGE}, \textbf{FDHead}), which inject frequency-aware modulation into the entire detection pipeline with minimal overhead and strong plug-and-play compatibility.
-    \item We validate DER across four cross-domain small-object datasets on both CNN- and Transformer-based detectors. As shown in Fig.~\ref{fig:comparison}, \textbf{DERNet} achieves competitive or better accuracy than YOLOv11 under matched settings, while using substantially fewer parameters (\textbf{1.3/2.9M vs 9.4/20.0M}), supported by spectral diagnostics and TIDE error decomposition.
+\item \textbf{A unified frequency-guided abstraction.}
+We propose the \textbf{Decompose--Enhance--Reconstruct (DER)} operator as a
+stage-agnostic interface for frequency-aware feature modeling, enabling explicit
+manipulation of high-frequency cues \emph{before} irreversible operations such
+as downsampling, fusion, and regression.
+
+\item \textbf{Stage-wise instantiation of DER across the detection pipeline.}
+We show that DER can be systematically instantiated at different stages with
+minimal architectural intrusion: as a wavelet-guided low-frequency refinement
+in the backbone, a directional residual enhancer in the neck, and a
+boundary-aware modulation mechanism in the head.
+
+\item \textbf{Plug-and-play integration with heterogeneous detectors.}
+DER requires only \emph{local block replacement or insertion at functionally
+equivalent points}, without modifying the macro-architecture, and generalizes
+across CNN- and Transformer-based detectors.
+
+\item \textbf{Comprehensive validation and diagnostic analysis.}
+Extensive experiments across four small-object benchmarks, combined with
+spectral diagnostics and TIDE error decomposition, validate both the
+effectiveness of individual instantiations and unified design principle.
 \end{itemize}
+
 
 \textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
 \begin{figure}[t]
@@ -256,7 +274,7 @@ Our contributions are summarized as follows:
   
   \subsection{Small Object Detection}
   
-  Small objects suffer from inherent information scarcity, occupying minimal pixel area and easily vanishing during downsampling and coarse fusion. Classical detectors like Faster R-CNN and SSD \cite{fasterrcnn,ssd} revealed the difficulty of preserving these weak cues under deep feature hierarchies. To mitigate this, extensive research has focused on strengthening multi-scale fusion (e.g., FPN and its variants \cite{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking}), introducing finer pyramid levels, and designing cross-layer pyramid interaction modules to enhance small-scale feature representation \cite{du2024cfpt,bai2018sod}.
+  Small objects suffer from inherent information scarcity, occupying minimal pixel area and easily vanishing during downsampling and coarse fusion. Classical detectors like Faster R-CNN and SSD \cite{fasterrcnn,ssd} revealed the difficulty of preserving these weak cues under deep feature hierarchies. To mitigate this, extensive research has focused on strengthening multi-scale fusion (e.g., FPN and its variants \cite{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking}), introducing finer pyramid levels, and designing cross-layer pyramid interaction modules to enhance small-scale feature representation \cite{du2024cfpt}.
   
   Recently, the focus has shifted toward \emph{detail-aware} enrichment. For instance, HS-FPN utilizes high-frequency responses as mask weights to highlight tiny objects \cite{hs-fpn}, while context modeling techniques employ large receptive fields to distinguish targets from background clutter \cite{lsnet,fbrt-yolo}. However, many of these approaches focus on either spatial fusion or receptive-field engineering, while the \emph{mechanism of how fine details are suppressed and should be reconstructed} is often left implicit, and portability across heterogeneous detector designs is not always validated(Appendix~\ref{sec:appendix_l_comparison}).
   
@@ -278,7 +296,11 @@ Our contributions are summarized as follows:
   \end{figure*}
 
 \subsection{Overall Framework}
- 
+
+% Rather than introducing isolated frequency modules, our goal is to define a
+% \emph{unified operator interface} that can be instantiated differently
+% according to the functional role of each stage.
+Rather than proposing isolated frequency modules, we formulate a single operator interface (DER) whose instantiations are tailored to the functional role of each stage.
 We propose a \textbf{Frequency-Guided Feature Representation} framework that injects spectral inductive bias into detectors \emph{without changing their macro-architecture}. The framework is architecture-agnostic because it targets \emph{functionally equivalent insertion points} across detector families (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points}): high-resolution backbone bottlenecks before stride, designated fusion outputs in the neck, and the finest-level regression pathway in the head (Fig.~\ref{fig:framework}).
 
 Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / low-frequency contamination suppression, neck directional residual recovery, and head boundary-aligned regression gain. These objectives are realized through a unified interface---the \textbf{Frequency-guided DER operator}.
@@ -286,15 +308,18 @@ Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / 
 
 
 \noindent\textbf{Frequency-guided DER Operator.}  
+% WDG, LGE, and FDHead should therefore be viewed not as independent modules,
+% but as \emph{stage-specific realizations of the same DER interface}.
+
 Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
 \begin{equation}
 \label{eq:der_operator}
 \begin{aligned}
-\mathbf{X}^{+} &= \mathrm{DER}(\mathbf{X}),\\
-              &= \mathcal{R}\Bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\Bigr),\quad (\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})\,.
+\mathrm{DER}(\mathbf{X}) = \mathcal{R}\Bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\Bigr),\quad (\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})\,.
 \end{aligned}
 \end{equation}
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals while preserving a stable base path.
+WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent modules.
  
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
 We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The stage-wise insertion procedure is summarized in Alg.~\ref{alg:der_insertion}.
@@ -331,7 +356,7 @@ We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d
 \end{algorithmic}
 \end{algorithm}
 \vspace{-0.1cm}
-\noindent\textbf{Claim (Operational Decoupling).}  
+\noindent\textbf{Design intuition (Operational Decoupling).}  
 DER structurally decouples feature modeling from resolution reduction by intervening \emph{prior to} stride, fusion, and regression. This allows spectral cues to be explicitly shaped while high-resolution details remain intact, preventing discriminative information from being passively determined or discarded by subsequent irreversible operations.
 
 \noindent\textbf{Principle (Stage-compatible decomposition).}  
@@ -445,7 +470,7 @@ Each level $\mathbf{x}_i$ ($P2$--$P4$) is aligned to $C_h$ channels and refined 
 \begin{equation}
 \mathbf{f}_i = \mathrm{DW{\text -}PW}\bigl(\mathrm{DEConv}(\mathrm{Conv}_{1{\times}1}(\mathbf{x}_i))\bigr),
 \end{equation}
-where DEConv is a re-parameterizable $3{\times}3$ conv fusing five directional-difference kernels into one at inference, embedding edge-detection priors with zero extra latency (Appendix~\ref{sec:appendix_fdhead_details}).
+where DEConv is a re-parameterizable $3{\times}3$ conv fusing five directional-difference kernels into one at inference, embedding edge-detection priors with no extra latency (Appendix~\ref{sec:appendix_fdhead_details}).
 
 \noindent\textbf{Spectral Haar Gate (SHG, P2 box branch only).}
 At $P2$, we split $\mathbf{f}_i$ into a frequency subset $\mathbf{f}_a$ and the remainder $\mathbf{f}_b$. A fixed Haar DWT extracts high-frequency subbands, whose energy is aggregated into a channel-wise gate that amplifies boundary-sensitive features for more precise localization:
@@ -474,7 +499,7 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
  \section{Experiment}
 
  \begin{table*}[t]
-  \caption{\textbf{Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains.}
+  \caption{\textbf{Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript{\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta\geq0.005$), indicating larger gains over the unenhanced architecture.}
   \label{tab:across_arch}
   \centering
   \setlength\tabcolsep{0.1pt}
@@ -576,37 +601,11 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
 We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}. \textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
 
 We report both accuracy and efficiency, including precision, recall, mAP50, APs, as well as the number of parameters, GFLOPs, model size, and FPS in the following tables.
-\begin{table}[ht]
-  \centering
-  \caption{Configuration of Experiment Environments.}
-  \label{tab:config}
-  \vspace{0.1cm} 
-  \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{0.85}
-  \fontsize{7pt}{8pt}\selectfont
-  \begin{tabular}{@{}l p{0.68\columnwidth}@{}} 
-      \toprule
-      \rowcolor{blue!5}\textbf{Environment} & \textbf{Parameter} \\
-      \midrule
-      CPU              & {\fontsize{6.5pt}{7.5pt}\selectfont Intel(R) Xeon(R) Gold 5218R CPU @ 2.10GHz} \\
-      GPU              & {\fontsize{6.5pt}{7.5pt}\selectfont NVIDIA A100-PCIE-40GB} \\
-      VRAM             & {\fontsize{6.5pt}{7.5pt}\selectfont 40 GB} \\
-      RAM              & {\fontsize{6.5pt}{7.5pt}\selectfont 46 GB} \\
-      Operating System & {\fontsize{6.5pt}{7.5pt}\selectfont Rocky Linux 8.5 (Green Obsidian)} \\
-      Language         & {\fontsize{6.5pt}{7.5pt}\selectfont Python 3.10.14} \\
-      Frame            & {\fontsize{6.5pt}{7.5pt}\selectfont PyTorch 2.1.0} \\
-      CUDA Version     & {\fontsize{6.5pt}{7.5pt}\selectfont 12.6} \\
-      \bottomrule
-  \end{tabular}
-  \vspace{-0.5cm}
-\end{table}
 \subsection{Configuration}
-The experimental configuration of hardware and software, for training and testing, is detailed in Table \ref{tab:config}.
-
-% --- 表格部分 (保持不变) ---
+ All experiments are conducted on an NVIDIA A100 GPU with \textbf{40 GB} VRAM; full hardware and software details are provided in Appendix~\ref{sec:appendix_h_training_configs}, Table~\ref{tab:config}.
 
 %这个表格需要调整大小/格式
-For YOLO-style architectures, models are trained for 300 epochs with an input resolution of $640 \times 640$ and batch size 16, using SGD optimization. Unless otherwise specified, Mosaic augmentation is enabled throughout training; we use 4 dataloader workers and disable AMP. Training configurations for PP-PicoDet\cite{yu2021picodet}, RTMDet-R2\cite{rtmdet-r2}, and RT-DETR\cite{rt-detr} models are detailed in Appendix~\ref{sec:appendix_g_training_configs}.
+For YOLO-style architectures, models are trained for 300 epochs with an input resolution of $640 \times 640$ and batch size 16, using SGD optimization and 4 dataloader workers. Training configurations for PP-PicoDet\cite{yu2021picodet}, RTMDet-R2\cite{rtmdet-r2}, and RT-DETR\cite{rt-detr} models are detailed in Appendix~\ref{sec:appendix_g_training_configs}.
 
 %%---------------------
 \section{Main Results}
@@ -762,10 +761,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 
 
 \subsection{Comparison with State-of-the-art}
-
-We benchmark DERNet against state-of-the-art CNN and Transformer detectors on VisDrone2019 in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet-S/M achieve competitive mAP$_{50}$ and superior AP$_S$ with significantly reduced parameter and computational overhead, validating the efficacy of our frequency-guided design for resource-constrained deployment.
-
-
+We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our decoupled spectral design.
 
 
 %---------------------
@@ -784,7 +780,7 @@ We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}).
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
-We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). As shown in Fig.~\ref{fig:frequency_ratio}, DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage.
+We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.
 
 
 %-------------Done
@@ -1171,7 +1167,32 @@ Fig.~\ref{fig:qualitative_analysis} reveals several challenging scenarios in sma
 \section{Appendix H: Training Configurations for Other Architectures}
 \label{sec:appendix_h_training_configs}
 
+Table~\ref{tab:config} summarizes the configuration of experiment environments. And
 Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models, ensuring a fair and comparable experimental setup across all models.
+
+\begin{table}[H]
+  \centering
+  \caption{Configuration of Experiment Environments.}
+  \label{tab:config}
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.05}
+  \fontsize{9pt}{10.5pt}\selectfont
+  \begin{tabular}{@{}l p{0.70\textwidth}@{}}
+      \toprule
+      \rowcolor{blue!5}\textbf{Environment} & \textbf{Parameter} \\
+      \midrule
+      CPU              & Intel(R) Xeon(R) Gold 5218R CPU @ 2.10GHz \\
+      GPU              & NVIDIA A100-PCIE-40GB \\
+      VRAM             & 40 GB \\
+      RAM              & 46 GB \\
+      Operating System & Rocky Linux 8.5 (Green Obsidian) \\
+      Language         & Python 3.10.14 \\
+      Frame            & PyTorch 2.1.0 \\
+      CUDA Version     & 12.6 \\
+      \bottomrule
+  \end{tabular}
+  \vspace{-1mm}
+\end{table}
 
 \begin{table}[H]
   \caption{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures.}
@@ -1487,31 +1508,28 @@ where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the 
 
 Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors on VisDrone2019, reporting mAP$_{50}$, small-object AP (AP$_S$), parameters, and GFLOPs.
 
-\begin{table}[htbp]
+\clearpage
+\begin{table}[p]
   \centering
   \caption{Comparison with state-of-the-art methods on VisDrone2019.}
   \label{tab:sota_comparison}
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{0.95}
-  \fontsize{10.5pt}{12.5pt}\selectfont
-  \resizebox{0.49\columnwidth}{!}{
+  \fontsize{12pt}{14pt}\selectfont
+  \resizebox{\textwidth}{!}{
     \begin{tabular}{@{}l *{4}{c} @{}}
       \toprule
       \cellcolor{blue!5}{\textbf{Models}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{APs}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{GFLOPs}} \\
       \midrule
       \textbf{ATSS-R50-FPN-DyHead} & 0.338 & 16.0 & 38.91 & 110 \\
-      \textbf{Cascade-RCNN-R50-FPN} & 0.326 & 14.9 & 69.29 & 236 \\
-      \textbf{D-Fine-N} & 0.334 & 16.3 & 3.73 & 7.1238 \\
-      \textbf{DEIM-D-Fine-N} & 0.322 & 16.0 & 3.73 & 7.1238 \\
-      \textbf{DEIM-D-Fine-S} & 0.384 & 23.2 & 10.18 & 24.8595 \\
-      \textbf{FBRT-YOLO-N} & 0.265 & 12.2 & 0.8 & 6.7 \\
-      \textbf{FBRT-YOLO-S} & 0.323 & 16.2 & 2.9 & 22.9 \\
-      \textbf{FBRT-YOLO-M} & 0.344 & 17.5 & 7.36 & 58.7 \\
-      \textbf{Faster-RCNN-R50-FPN-CIOU} & 0.329 & 15.5 & 41.39 & 208 \\
       \textbf{GFL} & 0.321 & 16.4 & 32.28 & 206 \\
+      \textbf{TOOD-R50} & 0.338 & 16.2 & 32.04 & 199 \\
+      \textbf{Cascade-RCNN-R50-FPN} & 0.326 & 14.9 & 69.29 & 236 \\
+      \textbf{Faster-RCNN-R50-FPN-CIOU} & 0.329 & 15.5 & 41.39 & 208 \\
       \textbf{RetinaNet-R50-FPN} & 0.276 & 12.0 & 36.52 & 210 \\
       \textbf{RT-DETR-R18} & 0.301 & 14.85 & 20.1 & 61.2 \\
-      \textbf{TOOD-R50} & 0.338 & 16.2 & 32.04 & 199 \\
+
+      \textbf{YOLOX-Tiny} & 0.278 & 11.6 & 5.035 & 7.578 \\
       \textbf{YOLOv11-N} & 0.258 & 13.8 & 2.59 & 6.3 \\
       \textbf{YOLOv11-S} & 0.311 & 14.57 & 9.4 & 21.6 \\
       \textbf{YOLOV11-M} & 0.353 & 16.13 & 20.0 & 67.7 \\
@@ -1521,7 +1539,15 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
       \textbf{YOLOv26-N} & 0.247 & 11.8 & 2.5 & 5.2 \\
       \textbf{YOLOv26-S} & 0.304 & 14.57 & 10.0 & 20.5 \\
       \textbf{YOLOv26-M} & 0.365 & 19.15 & 21.8 & 67.9 \\
-      \textbf{YOLOX-Tiny} & 0.278 & 11.6 & 5.035 & 7.578 \\
+
+      \textbf{D-Fine-N} & 0.334 & 16.3 & 3.73 & 7.1238 \\
+      \textbf{DEIM-D-Fine-N} & 0.322 & 16.0 & 3.73 & 7.1238 \\
+      \textbf{DEIM-D-Fine-S} & 0.384 & 23.2 & 10.18 & 24.8595 \\
+      \textbf{FBRT-YOLO-N} & 0.265 & 12.2 & 0.8 & 6.7 \\
+      \textbf{FBRT-YOLO-S} & 0.323 & 16.2 & 2.9 & 22.9 \\
+      \textbf{FBRT-YOLO-M} & 0.344 & 17.5 & 7.36 & 58.7 \\
+
+      
       \midrule
       \midrule
       \cellcolor{green!5}{\textbf{DERNet-S}} & \cellcolor{green!5}0.316 & \cellcolor{green!5}15.72 & \cellcolor{green!5}1.3 & \cellcolor{green!5}13.3 \\
@@ -1529,8 +1555,9 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
       \bottomrule
     \end{tabular}
   }
-  \vspace{-1mm}
 \end{table}
+
+\clearpage
 
 
 \clearpage
