@@ -318,8 +318,8 @@ Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$,
 \mathrm{DER}(\mathbf{X}) = \mathcal{R}\Bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\Bigr),\quad (\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})\,.
 \end{aligned}
 \end{equation}
-Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals while preserving a stable base path.
-WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent modules.
+Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals into the stable base path.
+WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent add-on modules.
  
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
 We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The stage-wise insertion procedure is summarized in Alg.~\ref{alg:der_insertion}.
@@ -355,7 +355,7 @@ We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d
   \STATE $\widehat{\mathbf{Y}} \leftarrow \mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ \COMMENT{apply FDHead at finest-level regression}
 \end{algorithmic}
 \end{algorithm}
-\vspace{-0.1cm}
+\vspace{-0.2cm}
 \noindent\textbf{Design intuition (Operational Decoupling).}  
 DER structurally decouples feature modeling from resolution reduction by intervening \emph{prior to} stride, fusion, and regression. This allows spectral cues to be explicitly shaped while high-resolution details remain intact, preventing discriminative information from being passively determined or discarded by subsequent irreversible operations.
 
@@ -375,7 +375,7 @@ WDG projects the input $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$ to a hidden
 \label{eq:wdg_proj}
 (\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) = \mathrm{DWT}\bigl(f_{1\times 1}(\mathbf{x})\bigr),
 \end{equation}
-yielding a low-frequency approximation $\mathbf{x}_{LL}$ and three directional high-frequency subbands at half resolution (see Appendix~\ref{sec:appendix_wdg_details}).
+yielding a low-freq approximation $\mathbf{x}_{LL}$ and three directional high-freq subbands at half resolution (see Appendix~\ref{sec:appendix_wdg_details}).
 
 \noindent\textbf{Edge-aware low-frequency refinement via RepCDC.}  
 The LL subband inherits smoothing bias that suppresses fine gradients critical for small object boundaries. We compensate with a \emph{Re-parameterized Central-Difference Convolution} (RepCDC). Let $\mathbf{W}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}\times 3\times 3}$ be the base kernel and $\boldsymbol{\theta}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}}$ a learnable center-difference parameter; the output is:
@@ -448,13 +448,10 @@ where $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R
 We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Appendix~\ref{sec:appendix_e_topk}) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
 
 \noindent\textbf{Wavelet variant (LGE-W).}
-At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the greatest relative area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We therefore replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
+At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the largest area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We therefore replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
 \begin{equation}
 \label{eq:wtconv_main}
-\begin{aligned}
-\mathrm{WTConv}(\mathbf{z}) &= \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) \\
-                            &\quad + \sum_{i=1}^{L} \mathcal{S}_i\,\mathrm{IDWT}_i\!\bigl(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z}))\bigr)\,.
-\end{aligned}
+\mathrm{WTConv}(\mathbf{z})=\mathcal{S}_0\mathcal{D}_0(\mathbf{z})+\textstyle\sum_{i=1}^{L}\mathcal{S}_i\,\mathrm{IDWT}_i(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z})))\,.
 \end{equation}
 where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are learnable scales (see Appendix~\ref{sec:appendix_lge_details}). By operating in the wavelet domain, WTConv aggregates multi-scale context with a larger effective receptive field while keeping parameters compact---critical for capturing the sparse but informative boundary pixels of small objects. We apply LGE-W only at this single layer to balance overhead and benefit.
  
@@ -601,11 +598,8 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
 We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}. \textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
 
 We report both accuracy and efficiency, including precision, recall, mAP50, APs, as well as the number of parameters, GFLOPs, model size, and FPS in the following tables.
-\subsection{Configuration}
- All experiments are conducted on an NVIDIA A100 GPU with \textbf{40 GB} VRAM; full hardware and software details are provided in Appendix~\ref{sec:appendix_h_training_configs}, Table~\ref{tab:config}.
-
-%这个表格需要调整大小/格式
-For YOLO-style architectures, models are trained for 300 epochs with an input resolution of $640 \times 640$ and batch size 16, using SGD optimization and 4 dataloader workers. Training configurations for PP-PicoDet\cite{yu2021picodet}, RTMDet-R2\cite{rtmdet-r2}, and RT-DETR\cite{rt-detr} models are detailed in Appendix~\ref{sec:appendix_g_training_configs}.
+ \subsection{Configuration}
+ All experiments are conducted on an NVIDIA A100 GPU with \textbf{40 GB} VRAM; training hyperparameters for all four architectures are summarized in Appendix~\ref{sec:appendix_h_training_configs}, Tables~\ref{tab:config} and \ref{tab:training_configs}.
 
 %%---------------------
 \section{Main Results}
@@ -677,7 +671,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 \end{table}
 
 
-\noindent Table~\ref{tab:ablation} details the stepwise integration of our proposed modules into the YOLOv11-S baseline ($0.384/0.311$ mAP$_{50}$ on val/test). Each component contributes consistent gains ($>0.013$), with FDHead yielding the most significant boost ($>0.03$). The full integration culminates in a peak performance of 0.458/0.370 mAP$_{50}$, validating the cumulative efficacy of our design. Notably, the DERNet-S variant, optimized with C3\_Faster and channel reduction, still outperforms the baseline while slashing parameters to just 1.3M.
+\noindent Table~\ref{tab:ablation} details the stepwise integration of our proposed modules into YOLOv11-S baseline ($0.384/0.311$ mAP$_{50}$ on val/test). Each component contributes consistent gains ($>0.013$), with FDHead yielding the most significant boost ($>0.03$). The full integration culminates in a peak performance of 0.458/0.370 mAP$_{50}$, validating the cumulative efficacy of our design. Notably, the DERNet-S variant, optimized with C3\_Faster and channel reduction, still outperforms the baseline while slashing parameters to just 1.3M.
 
 %%-------------------
 
@@ -771,7 +765,7 @@ We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_co
 
 
 %%需要更改
-We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization (Loc) errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This confirms that our spectral recovery mechanism acts not just by boosting scores, but by rectifying the structural degradations that cause small-object failure.
+We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This confirms that our spectral recovery mechanism acts not just by boosting scores, but by rectifying the structural degradations that cause small-object failure.
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 \begin{figure}[ht]
   \centering
@@ -786,7 +780,7 @@ We analyze high-frequency preservation across stages on VisDrone2019 and TinyPer
 %-------------Done
 \section{Conclusion}
 
-This work introduces a \textbf{Frequency-Guided Feature Representation} learning framework for small object detection, centered on a unified \textbf{Decompose--Enhance--Reconstruct} operator that explicitly preserves and reinjects boundary-relevant high-frequency cues before they are diluted by downsampling, fusion, and regression. By instantiating DER with lightweight, stage-specific modules and inserting them at functionally equivalent points, the approach generalizes across \textbf{heterogeneous detector architectures} and yields consistent improvements, with \textbf{DERNet} showing clearer focus and cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}).
+This work introduces a \textbf{Frequency-Guided Feature Representation} learning framework for small object detection, centered on a unified \textbf{Decompose--Enhance--Reconstruct} operator that preserves and reinjects boundary-relevant high-frequency cues before they are diluted by downsampling, fusion, and regression. By instantiating DER with lightweight, stage-specific modules and inserting them at functionally equivalent points, the approach generalizes across \textbf{heterogeneous detector architectures} and yields consistent improvements, with \textbf{DERNet} showing clearer focus and cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}).
 
 While parameter- and FLOP-efficient, some configurations exhibit lower FPS, likely due to reduced parallelism from less GPU-friendly operator patterns. Moreover, cases such as severely occluded, tightly clustered, or extremely small targets remain challenging (Appendix~\ref{sec:appendix_f_error_analysis}, Fig.~\ref{fig:qualitative_analysis}).
 
@@ -1195,7 +1189,7 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
 \end{table}
 
 \begin{table}[H]
-  \caption{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures.}
+  \caption{Training configurations for YOLOv11, PP-PicoDet, RTMDet-R2, and RT-DETR architectures.}
   \label{tab:training_configs}
   \centering
   \setlength{\tabcolsep}{2pt}
@@ -1219,6 +1213,15 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
     & \cellcolor{blue!5}\scriptsize\textbf{Augmentation}
     & \cellcolor{blue!5}\scriptsize\textbf{Workers} \\
     \midrule
+
+    \textbf{YOLOv11-S}
+    & 300 & 640 & 16 & SGD & Cosine
+    & Mosaic
+    & 4 \\
+    \textbf{YOLOv11-M}
+    & 300 & 640 & 16 & SGD & Cosine
+    & Mosaic
+    & 4 \\
 
     \textbf{PP-PicoDet-S}
     & 300 & 416 & 12 & Momentum & Cosine
