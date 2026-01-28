@@ -279,7 +279,7 @@ Our contributions are summarized as follows:
 
 \subsection{Overall Framework}
  
-We propose a \textbf{Frequency-Guided Feature Representation} framework that injects spectral inductive bias into detectors \emph{without changing their macro-architecture}. The framework is architecture-agnostic because it targets \emph{functionally equivalent insertion points} across detector families (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points}): high-resolution backbone bottlenecks before stride, designated fusion outputs in the neck, and the finest-level regression pathway in the head.
+We propose a \textbf{Frequency-Guided Feature Representation} framework that injects spectral inductive bias into detectors \emph{without changing their macro-architecture}. The framework is architecture-agnostic because it targets \emph{functionally equivalent insertion points} across detector families (Appendix~\ref{sec:appendix_c_implementation_details}, Table~\ref{tab:unified_insertion_points}): high-resolution backbone bottlenecks before stride, designated fusion outputs in the neck, and the finest-level regression pathway in the head (Fig.~\ref{fig:framework}).
 
 Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / low-frequency contamination suppression, neck directional residual recovery, and head boundary-aligned regression gain. These objectives are realized through a unified interface---the \textbf{Frequency-guided DER operator}.
 
@@ -297,10 +297,10 @@ Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$,
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals while preserving a stable base path.
  
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
-We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The unification comes from satisfying the same interface and constraints, not from using an identical transform at every stage.
+We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The stage-wise insertion procedure is summarized in Alg.~\ref{alg:der_insertion}.
 
 \begin{algorithm}[ht]
-\caption{DER insertion across backbone, neck, and head.}
+\caption{DER insertion across the architecture.}
 \label{alg:der_insertion}
 \scriptsize
 \begin{algorithmic}
@@ -763,8 +763,7 @@ For YOLO-style architectures, models are trained for 300 epochs with an input re
 
 \subsection{Comparison with State-of-the-art}
 
-We provide a full comparison against state-of-the-art detectors on VisDrone2019 in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). Under comparable or higher small-object accuracy (AP$_S$), DERNet attains favorable parameter and computational efficiency: DERNet-S/M achieve competitive mAP$_{50}$ and AP$_S$ with markedly fewer parameters and GFLOPs than representative CNN- and transformer-based baselines, highlighting the efficacy of our frequency-guided design for resource-constrained deployment.
-
+We benchmark DERNet against state-of-the-art CNN and Transformer detectors on VisDrone2019 in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet-S/M achieve competitive mAP$_{50}$ and superior AP$_S$ with significantly reduced parameter and computational overhead, validating the efficacy of our frequency-guided design for resource-constrained deployment.
 
 
 
@@ -776,8 +775,7 @@ We provide a full comparison against state-of-the-art detectors on VisDrone2019 
 
 
 %%需要更改
-We employ TIDE\cite{das2024tide} to decompose detection errors into distinct categories (Table~\ref{tab:tide}), focusing on small object performance. Our frequency-guided design achieves significant performance improvements for small object detection, with RTMDet-R2-T\textsuperscript{\tiny +}/S\textsuperscript{\tiny +} (\textbf{25.2\%} and \textbf{35.3\%} AP$_S$ gains over RTMDet-R2-T/S) showing the most pronounced gains. Our frequency-guided variants consistently reduce localization errors (Loc) and improve classification accuracy for small objects. This is primarily attributed to the enhancement of high-frequency edge energy in the frequency domain, which effectively refines the localization precision of small objects.
-
+We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization (Loc) errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This confirms that our spectral recovery mechanism acts not just by boosting scores, but by rectifying the structural degradations that cause small-object failure.
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 \begin{figure}[ht]
   \centering
@@ -786,8 +784,10 @@ We employ TIDE\cite{das2024tide} to decompose detection errors into distinct cat
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
-We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). Fig.~\ref{fig:frequency_ratio} reports ratios from Backbone-C3 to Head. Our models show an average incremental improvement of about \textbf{0.05} in high-frequency energy ratio across all stages from backbone to head, indicating stronger detail retention for small objects.
+We analyze high-frequency preservation across backbone, neck, and head layers on VisDrone2019 (Left) and TinyPerson (Right) via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio (high-frequency energy / total energy). As shown in Fig.~\ref{fig:frequency_ratio}, DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage.
 
+
+%-------------Done
 \section{Conclusion}
 
 This work introduces a \textbf{Frequency-Guided Feature Representation} learning framework for small object detection, centered on a unified \textbf{Decompose--Enhance--Reconstruct} operator that explicitly preserves and reinjects boundary-relevant high-frequency cues before they are diluted by downsampling, fusion, and regression. By instantiating DER with lightweight, stage-specific modules and inserting them at functionally equivalent points, the approach generalizes across \textbf{heterogeneous detector architectures} and yields consistent improvements, with \textbf{DERNet} showing clearer focus and cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}).
@@ -801,14 +801,15 @@ Future work will pursue system-aware implementations (e.g., operator fusion, re-
 
 
 
-%----------------------
-% ... (rest of the document remains the same)
-
 
 %---------------------Impact Statement (required)
 \section*{Impact Statement}
-This paper presents work whose goal is to advance the field of Machine Learning. There are many potential societal consequences of our work, none of which we feel must be specifically highlighted here.
 
+This work focuses on advancing representation learning for small object detection through frequency-guided feature modeling. The proposed framework and modules are generic, architecture-agnostic components intended to improve the efficiency and robustness of visual perception systems, and do not introduce new data sources, behavioral policies, or application-specific decision logic.
+
+Potential downstream applications of improved small object detection include areas such as robotics, remote sensing, and autonomous perception. However, the societal impact of such systems is determined primarily by their deployment context and governing policies rather than by the feature representation techniques studied in this paper. As a methodological contribution, this work does not prescribe or advocate any particular application domain.
+
+We do not foresee inherent negative societal consequences arising uniquely from the proposed approach. As with all computer vision systems, responsible use, including compliance with privacy, safety, and regulatory considerations, remains the responsibility of system developers and practitioners deploying these models in real-world settings.
 
 %---------------------添加参考文献
 \clearpage
