@@ -350,3 +350,39 @@ abstract = {Recent advancements in unmanned aerial vehicle (UAV) and remote sens
   booktitle = {International Conference on Machine Learning (ICML)},
   year      = {2024}
 }
+
+@InProceedings{rtmdet-r2,
+author="Xiang, Haifeng
+and Jing, Naifeng
+and Jiang, Jianfei
+and Guo, Hongbo
+and Sheng, Weiguang
+and Mao, Zhigang
+and Wang, Qin",
+editor="Liu, Qingshan
+and Wang, Hanzi
+and Ma, Zhanyu
+and Zheng, Weishi
+and Zha, Hongbin
+and Chen, Xilin
+and Wang, Liang
+and Ji, Rongrong",
+title="RTMDet-R2: An Improved Real-Time Rotated Object Detector",
+booktitle="Pattern Recognition and Computer Vision",
+year="2024",
+publisher="Springer Nature Singapore",
+address="Singapore",
+pages="352--364",
+abstract="Object detection in remote sensing images is challenging due to the absence of visible features and variations in object orientation. Efficient detection of objects in such images can be achieved using rotated object detectors that utilize oriented bounding boxes. However, existing rotated object detectors often struggle to maintain high accuracy while processing high-resolution remote sensing images in real time. In this paper, we present RTMDet-R2, an improved real-time rotated object detector. RTMDet-R2 incorporates an enhanced path PAFPN to effectively fuse multi-level features and employs a task interaction decouple head to alleviate the imbalance between regression and classification tasks. To further enhance performance, we propose the ProbIoU-aware dynamic label assignment strategy, which enables efficient and accurate label assignment during the training. As a result, RTMDet-R2-m and RTMDet-R2-l achieve 79.10{\%} and 79.46{\%} mAP, respectively, on the DOTA 1.0 dataset using single-scale training and testing, outperforming the majority of other rotated object detectors. Moreover, RTMDet-R2-s and RTMDet-R2-t achieve 78.43{\%} and 77.27{\%} mAP, respectively, while achieving inference frame rates of 175 and 181 FPS at a resolution of 1024{\thinspace}{\texttimes}{\thinspace}1024 on an RTX 3090 GPU with TensorRT and FP16-precision. Furthermore, RTMDet-R2-t achieves 90.63/97.44{\%} mAP on the HRSC2016 dataset. The code and models are available at https://github.com/Zeba-Xie/RTMDet-R2.",
+isbn="978-981-99-8555-5"
+}
+
+@article{yu2021picodet,
+  title   = {PP-PicoDet: A Better Real-Time Object Detector on Mobile Devices},
+  author  = {Yu, Guanghua and Chang, Qinyao and Lv, Wenyu and Xu, Chang and Cui, Cheng and Ji, Wei and Dang, Qingqing and Deng, Kaipeng and Wang, Guanzhong and Du, Yuning and Lai, Baohua and Liu, Qiwen and Hu, Xiaoguang and Yu, Dianhai and Ma, Yanjun},
+  journal = {arXiv preprint arXiv:2111.00902},
+  year    = {2021},
+  month   = nov,
+  url     = {https://doi.org/10.48550/arXiv.2111.00902},
+  note    = {Version: v1}
+}
