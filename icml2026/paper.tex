@@ -986,7 +986,7 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet),
 \section{Appendix D: Justification of Frequency-Domain Method Choices}
 \label{sec:appendix_d_frequency_choice}
 
-\begin{figure*}[t]
+\begin{figure}[H]
   \centering
   \setlength{\tabcolsep}{2pt}
   \renewcommand{\arraystretch}{0}
@@ -999,9 +999,9 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet),
   \end{tabular}
   \caption{\textbf{Qualitative comparison of frequency-domain methods on a VisDrone2019 image.} (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions).}
   \label{fig:freq_qualitative}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[H]
   \centering
   \setlength{\tabcolsep}{2pt}
   \renewcommand{\arraystretch}{0}
@@ -1014,7 +1014,7 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet, PP-PicoDet),
   \end{tabular}
   \caption{\textbf{Log-Gabor directional selectivity demonstration.} (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison.}
   \label{fig:loggabor_orientations}
-\end{figure*}
+\end{figure}
 
 We justify using \textbf{wavelet} in the backbone (WDG) and head (FDHead) and \textbf{Log-Gabor} in the neck (LGE/LGE-W) via qualitative visualizations and quantitative analyses on VisDrone2019 images. 
 
@@ -1145,7 +1145,7 @@ Figure~\ref{fig:qualitative_analysis} reveals several challenging scenarios in s
 
 Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models, ensuring a fair and comparable experimental setup across all models.
 
-\begin{table*}[t]
+\begin{table}[H]
   \caption{Training configurations for PP-PicoDet, RTMDet-R2, and RT-DETR architectures.}
   \label{tab:training_configs}
   \centering
@@ -1207,7 +1207,7 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
     \bottomrule
   \end{tabular}
   \vspace{-1mm}
-\end{table*}
+\end{table}
 
 % The $\mathtt{\backslash onecolumn}$ command above can be kept in place if you
 % prefer a one-column appendix, or can be removed if you prefer a two-column
@@ -1504,28 +1504,9 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
   \vspace{-1mm}
 \end{table}
 
-\clearpage
-\section{Appendix L: Per-Class Performance Visualization}
-\label{sec:appendix_j_perclass}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\columnwidth]{perclass_vis.png}
-\caption{Per-class performance comparison on VisDrone2019 validation set and test set.}
-\label{fig:perclass_val}
-\end{figure}
 
 \clearpage
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\columnwidth]{perclass_tp.png}
-\caption{Per-class performance comparison on TinyPerson validation set and test set.}
-\label{fig:perclass_test}
-\end{figure}
-
-
-\clearpage
-\section{Appendix M: Comparison of Frequency-Domain Methods in Object Detection}
+\section{Appendix L: Comparison of Frequency-Domain Methods in Object Detection}
 \label{sec:appendix_l_comparison}
 
 Table~\ref{tab:frequency_methods_comparison} positions our work relative to existing frequency-domain approaches in object detection.
@@ -1665,6 +1646,42 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
   
   This design highlights that effective frequency modeling in detection is not only a matter of \emph{what} operator is used,
   but also \emph{where and how} it is integrated across stages.
+
+
+  \clearpage
+\section{Appendix M: Per-Class Performance Visualization}
+\label{sec:appendix_j_perclass}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{perclass_vis.png}
+\caption{Per-class performance comparison on VisDrone2019 validation set and test set.}
+\label{fig:perclass_val}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{perclass_tp.png}
+\caption{Per-class performance comparison on TinyPerson validation set and test set.}
+\label{fig:perclass_test}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{perclass_uavdt.png}
+\caption{Per-class performance comparison on UAVDT validation set and test set.}
+\label{fig:perclass_test}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{perclass_dotav1.png}
+\caption{Per-class performance comparison on Dotav1 validation set.}
+\label{fig:perclass_test}
+\end{figure}
   
  
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
