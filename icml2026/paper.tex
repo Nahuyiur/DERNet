@@ -15,6 +15,7 @@
 \usepackage[table]{xcolor}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{tabularx}
 \usepackage{pgf}
 
 % hyperref makes hyperlinks in the resulting PDF.
@@ -29,7 +30,9 @@
 \floatplacement{algorithm}{H}
 
 % Attempt to make hyperref and algorithmic work together better:
-\newcommand{\mapcell}[2]{\makebox[5.0em][l]{\hspace{1.1em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{6.2pt}{6.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}\fi}}
+\newcommand{\mapcell}[2]{#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{19pt}{21pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
+% For Table~\ref{tab:ablation}: reduce left padding inside mAP cells
+\newcommand{\mapcellA}[2]{\makebox[5.0em][l]{\hspace{0.15em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{13pt}{14pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}}
 \newcommand{\mapcellS}[2]{\fontsize{4pt}{5pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.15ex}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 \newcommand{\tidedown}{\raisebox{-0.15ex}{\scalebox{0.46}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}}
 \newcommand{\tideupAB}[2]{\raisebox{-0.15ex}{\fontsize{2pt}{2.5pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}
@@ -67,6 +70,12 @@
 \newcommand{\vh}[1]{{\fontsize{4.2pt}{3.2pt}\selectfont\bfseries #1}}
 \newcommand{\costcell}[2]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
 \newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{#3}\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
+
+% tabularx helpers: weighted stretch columns (centered)
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{y}{>{\hsize=.75\hsize\centering\arraybackslash}X}  % narrow metric
+\newcolumntype{m}{>{\hsize=1.35\hsize\centering\arraybackslash}X} % wide mAP50
+\newcolumntype{e}{>{\hsize=1.05\hsize\centering\arraybackslash}X} % efficiency
 
 % Use the following line for the initial blind version submitted for review:
 \usepackage{icml2026}
@@ -219,14 +228,14 @@ We instantiate this philosophy via three \textbf{stage-adaptive} modules:
 (1) a \textbf{Wavelet-Difference Gate (WDG)} in the backbone to refine the low-frequency approximation while using high-frequency subbands as a content-adaptive gate, thereby reducing low-frequency contamination without amplifying high-frequency noise;
 (2) a \textbf{Log-Gabor Enhancer (LGE)} in the neck to re-activate directional high-frequency residuals before multi-scale fusion, mitigating the tendency of fusion to bias toward dominant semantics and dilute fine details; 
 and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
-Our contributions are summarized as follows:
-\vspace*{-8pt}
+Our contributions are summarized as follows:\vspace*{-18pt}
 \begin{itemize}
-  \setlength{\topsep}{-6pt}
-  \setlength{\partopsep}{0pt}
-  \setlength{\itemsep}{2pt}
+  \setlength{\topsep}{-14pt}
+  \setlength{\partopsep}{-9pt}
+  \setlength{\itemsep}{1pt}
   \setlength{\parskip}{0pt}
   \setlength{\parsep}{0pt}
+  \setlength{\leftmargin}{0pt}
 \item \textbf{A unified frequency-guided abstraction.}
 We propose the \textbf{Decompose--Enhance--Reconstruct (DER)} operator as a
 stage-agnostic interface for frequency-aware feature modeling, enabling explicit
@@ -248,11 +257,8 @@ across CNN- and Transformer-based detectors.
 Extensive experiments across four small-object benchmarks, combined with
 spectral diagnostics and TIDE error decomposition, validate both the
 effectiveness of individual instantiations and unified design principles.
-\end{itemize}
-\vspace*{-8pt}
-
-
-\textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
+\end{itemize}\vspace*{-20pt}
+\noindent\textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{comparison_new.png}
@@ -265,6 +271,7 @@ effectiveness of individual instantiations and unified design principles.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{framework.pdf}
+  \vspace{-0.2cm}
   \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
   \label{fig:framework}
   \vspace{-0.5cm}
@@ -315,14 +322,17 @@ Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / 
 % WDG, LGE, and FDHead should therefore be viewed not as independent modules,
 % but as \emph{stage-specific realizations of the same DER interface}.
 
-Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface, where $(\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})$:
+Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
 \begin{equation}
 \label{eq:der_operator}
-\mathrm{DER}(\mathbf{X}) = \mathcal{R}\bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\bigr).
+\begin{gathered}
+\mathrm{DER}(\mathbf{X}) = \mathcal{R}\bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\bigr)\\
+(\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})
+\end{gathered}
 \end{equation}
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals into the stable base path.
 WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent add-on modules.
-\begin{algorithm}[t]
+\begin{algorithm}[ht]
   \caption{DER insertion across the architecture.}
   \label{alg:der_insertion}
   \scriptsize
@@ -619,59 +629,62 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \centering
   \caption{Ablation study on YOLO-style architectures.}
   \label{tab:ablation}
-  \setlength{\tabcolsep}{6pt}  % 列间距（略放宽一点）
-  \renewcommand{\arraystretch}{1.05}
-  \fontsize{12pt}{14pt}\selectfont
+  \setlength{\tabcolsep}{3.5pt}  % 列间距（稍微再大一点）
+  \renewcommand{\arraystretch}{1.52}
+  \fontsize{14pt}{16pt}\selectfont
   \resizebox{\columnwidth}{!}{  % 不再超出列宽，只放大字体
     % 列结构：4个模块列（略小字） + 6个Performance列 + 3个Efficiency列（整体更大字体）
-    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash\small}p{1.2em}} *{9}{>{\large}c} @{}}
+    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash\LARGE}p{1.2em}}
+      >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
+      >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
+      >{\LARGE}c >{\LARGE}c >{\LARGE}c @{}}
       \toprule
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
-      & \multicolumn{6}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Efficiency}}} \\
+      & \multicolumn{6}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Efficiency}}} \\
       % 补充：Performance和Efficiency下方的横线（精准覆盖对应列）
       \cmidrule(lr){5-10} \cmidrule(lr){11-13}
       % 表格第2行：模块列第二个字母 + Val/Test 二级标题 + Efficiency列空
       \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
-      & \multicolumn{3}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{10pt}{11pt}\selectfont\textbf{Test}}} & & & \\
+      & \multicolumn{3}{c}{{\fontsize{17pt}{19pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{17pt}{19pt}\selectfont\textbf{Test}}} & & & \\
       % 补充：Val/Test下方的横线
       \cmidrule(lr){5-7} \cmidrule(lr){8-10}
       % 表格第3行：模块列第三个字母 + Val/Test具体指标 + Efficiency具体指标
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
-      & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{10pt}{11pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{10pt}{11pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{10pt}{11pt}\selectfont\textbf{Model size/MB}} \\
+      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{9pt}{10pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{9pt}{10pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{9pt}{10pt}\selectfont\textbf{Model size/MB}} \\
       \midrule
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
-      & 0.496 & 0.377 & \mapcell{0.384}{} & 0.421 & 0.337 & \mapcell{0.311}{} & 9.4 & 21.6 & 18.3 \\
+      & 0.496 & 0.377 & \mapcellA{0.384}{} & 0.421 & 0.337 & \mapcellA{0.311}{} & 9.4 & 21.6 & 18.3 \\
       % 表格第5行：仅P2H启用
       \checkmark & $\times$ & $\times$ & $\times$
-      & 0.516 & 0.408 & \mapcell{0.423}{} & 0.453 & 0.354 & \mapcell{0.337}{} & 6.4 & 24.7 & 12.5 \\
+      & 0.516 & 0.408 & \mapcellA{0.423}{} & 0.453 & 0.354 & \mapcellA{0.337}{} & 6.4 & 24.7 & 12.5 \\
       % 表格第6行：P2H+WDG启用
       \checkmark & \checkmark & $\times$ & $\times$
-      & 0.543 & 0.420 & \mapcell{0.438}{0.015} & 0.455 & 0.371 & \mapcell{0.354}{0.017} & 6.6 & 23.5 & 13.2 \\
+      & 0.543 & 0.420 & \mapcellA{0.438}{0.015} & 0.455 & 0.371 & \mapcellA{0.354}{0.017} & 6.6 & 23.5 & 13.2 \\
       % 表格第7行：P2H+LGE启用
       \checkmark & $\times$ & \checkmark & $\times$
-      & 0.547 & 0.412 & \mapcell{0.436}{0.013} & 0.465 & 0.373 & \mapcell{0.355}{0.018} & 6.5 & 25.4 & 12.8 \\
+      & 0.547 & 0.412 & \mapcellA{0.436}{0.013} & 0.465 & 0.373 & \mapcellA{0.355}{0.018} & 6.5 & 25.4 & 12.8 \\
       % 表格第8行：P2H+FDH启用
       \checkmark & $\times$ & $\times$ & \checkmark
-      & 0.551 & 0.435 & \mapcell{0.454}{0.031} & 0.478 & 0.375 & \mapcell{0.364}{0.027} & 3.8 & 30.5 & 8.4 \\
+      & 0.551 & 0.435 & \mapcellA{0.454}{0.031} & 0.478 & 0.375 & \mapcellA{0.364}{0.027} & 3.8 & 30.5 & 8.4 \\
       % 表格第9行：P2H+WDG+LGE启用
       \checkmark & \checkmark & \checkmark & $\times$
-      & 0.547 & 0.419 & \mapcell{0.445}{0.022} & 0.466 & 0.376 & \mapcell{0.360}{0.023} & 3.9 & 25.5 & 8.2 \\
+      & 0.547 & 0.419 & \mapcellA{0.445}{0.022} & 0.466 & 0.376 & \mapcellA{0.360}{0.023} & 3.9 & 25.5 & 8.2 \\
       % 表格第10行：P2H+WDG+FDH启用
       \checkmark & \checkmark & $\times$ & \checkmark
-      & 0.559 & 0.435 & \mapcell{0.464}{0.041} & 0.487 & 0.383 & \mapcell{0.370}{0.033} & 3.9 & 28.5 & 8.6 \\
+      & 0.559 & 0.435 & \mapcellA{0.464}{0.041} & 0.487 & 0.383 & \mapcellA{0.370}{0.033} & 3.9 & 28.5 & 8.6 \\
       % 表格第11行：P2H+LGE+FDH启用
       \checkmark & $\times$ & \checkmark & \checkmark
-      & 0.549 & 0.437 & \mapcell{0.457}{0.034} & 0.470 & 0.378 & \mapcell{0.365}{0.028} & 3.8 & 28.3 & 8.4 \\
+      & 0.549 & 0.437 & \mapcellA{0.457}{0.034} & 0.470 & 0.378 & \mapcellA{0.365}{0.028} & 3.8 & 28.3 & 8.4 \\
       % 表格第12行：所有模块启用
       \checkmark & \checkmark & \checkmark & \checkmark
-      & 0.552 & 0.429 & \mapcell{0.458}{0.035} & 0.484 & 0.381 & \mapcell{0.370}{0.033} & 3.8 & 26.3 & 8.6 \\
+      & 0.552 & 0.429 & \mapcellA{0.458}{0.035} & 0.484 & 0.381 & \mapcellA{0.370}{0.033} & 3.8 & 26.3 & 8.6 \\
       % 表格第13行：DERNet-S版本
       \multicolumn{4}{c}{\textbf{DERNet-S}}
-      & \cellcolor{blue!5}0.503 & \cellcolor{blue!5}0.382 & \cellcolor{blue!5}\mapcell{0.398}{0.014} & \cellcolor{blue!5}0.420 & \cellcolor{blue!5}0.344 & \cellcolor{blue!5}\mapcell{0.316}{0.005} & \cellcolor{blue!5}1.3 & \cellcolor{blue!5}13.3 & \cellcolor{blue!5}3.4 \\
+      & \cellcolor{blue!5}0.503 & \cellcolor{blue!5}0.382 & \cellcolor{blue!5}\mapcellA{0.398}{0.014} & \cellcolor{blue!5}0.420 & \cellcolor{blue!5}0.344 & \cellcolor{blue!5}\mapcellA{0.316}{0.005} & \cellcolor{blue!5}1.3 & \cellcolor{blue!5}13.3 & \cellcolor{blue!5}3.4 \\
       \bottomrule
     \end{tabular}
   }
@@ -729,6 +742,34 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
       \vspace{-0.5cm}
   \end{table*}
 \subsection{Across-architecture Study}
+
+    
+\noindent As shown in Table~\ref{tab:across_arch}, for CNN-based models, YOLO-style detectors achieve comparable or superior performance to baseline while reducing parameters by over 85\%; RTMDet-R2 variants exceed original versions on most datasets, with RTMDet-R2-S\textsuperscript{\tiny +} achieving a notable 0.076 mAP$_{50}$ gain on TinyPerson test set and 0.04 on both TinyPerson and DOTAv1 val set. Transformer-based detectors also show significant improvements, with RT-DETR-R18\textsuperscript{\tiny +} reducing parameters by 31.3\% and achieving a 0.075 accuracy gain on UAVDT val set. These results indicate that our frequency-guided design offers consistent accuracy gains under tight parameter and GFLOPs budgets across both CNN and Transformer architectures.
+
+
+\subsection{Comparison with State-of-the-art}
+We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our decoupled spectral design.
+
+
+%---------------------
+\section{Analyses and Discussion}
+
+\subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
+
+%%需要更改
+We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This confirms that our spectral recovery mechanism acts not just by boosting scores, but by rectifying the structural degradations that cause small-object failure.
+
+
+\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
+
+We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace*{-0.5cm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.3cm}
+\end{figure}\vspace*{-0.2cm}
 \begin{figure*}[b]
   \centering
   \setlength{\tabcolsep}{0pt}%
@@ -758,34 +799,6 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
   \label{fig:visualization}
 \end{figure*}
-    
-\noindent As shown in Table~\ref{tab:across_arch}, for CNN-based models, YOLO-style detectors achieve comparable or superior performance to baseline while reducing parameters by over 85\%; RTMDet-R2 variants exceed original versions on most datasets, with RTMDet-R2-S\textsuperscript{\tiny +} achieving a notable 0.076 mAP$_{50}$ gain on TinyPerson test set and 0.04 on both TinyPerson and DOTAv1 val set. Transformer-based detectors also show significant improvements, with RT-DETR-R18\textsuperscript{\tiny +} reducing parameters by 31.3\% and achieving a 10.5\% relative accuracy gain on UAVDT val set. These results indicate that our frequency-guided design offers consistent accuracy gains under tight parameter and GFLOPs budgets across both CNN and Transformer architectures.
-
-
-\subsection{Comparison with State-of-the-art}
-We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our decoupled spectral design.
-
-
-%---------------------
-\section{Analyses and Discussion}
-
-\subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
-
-%%需要更改
-We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This confirms that our spectral recovery mechanism acts not just by boosting scores, but by rectifying the structural degradations that cause small-object failure.
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
-  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.1cm}
-\end{figure}
-
-\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-
-We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.
-
-
 %-------------Done
 \section{Conclusion}
 
