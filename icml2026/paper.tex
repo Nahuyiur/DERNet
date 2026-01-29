@@ -205,7 +205,7 @@ To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral
 %-------------------
 Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels)\cite{lin2014microsoft}. We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
 
-This degradation is evident in Fig.~\ref{fig:frequency}: tiny objects exhibit a higher high-frequency energy ratio, yet these components decay rapidly after downsampling and feature fusion. 
+This degradation is evident in Fig.~\ref{fig:frequency}: tiny objects exhibit a higher high-frequency energy ratio, but these components decay rapidly after downsampling and feature fusion. 
 Concretely, it accumulates in \textbf{three stages}:
 (i) In the \textbf{backbone}, strided downsampling is rarely anti-aliased, which induces spectral aliasing and mixes attenuated high-frequency cues into low-frequency components, causing contaminated features that propagate downstream \cite{zhang2019shiftinvariant};
 (ii) in the \textbf{neck}, multi-scale fusion (e.g., summation/concatenation) further favors dominant low-frequency semantics, diluting the already fragile detail residuals;
@@ -241,7 +241,7 @@ across CNN- and Transformer-based detectors.
 \item \textbf{Comprehensive validation and diagnostic analysis.}
 Extensive experiments across four small-object benchmarks, combined with
 spectral diagnostics and TIDE error decomposition, validate both the
-effectiveness of individual instantiations and unified design principle.
+effectiveness of individual instantiations and unified design principles.
 \end{itemize}
 \vspace{-0.2cm}
 
