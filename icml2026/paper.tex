@@ -86,7 +86,7 @@
 \usepackage{amsthm}
 \usepackage{etoolbox}
 
-% Make all displayed equations slightly smaller and tighten vertical spacing
+% Make all displayed equations slightly smaller
 \AtBeginEnvironment{equation}{\small}
 \AtBeginEnvironment{align}{\small}
 \AtBeginEnvironment{align*}{\small}
@@ -228,7 +228,8 @@ We instantiate this philosophy via three \textbf{stage-adaptive} modules:
 (1) a \textbf{Wavelet-Difference Gate (WDG)} in the backbone to refine the low-frequency approximation while using high-frequency subbands as a content-adaptive gate, thereby reducing low-frequency contamination without amplifying high-frequency noise;
 (2) a \textbf{Log-Gabor Enhancer (LGE)} in the neck to re-activate directional high-frequency residuals before multi-scale fusion, mitigating the tendency of fusion to bias toward dominant semantics and dilute fine details; 
 and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
-Our contributions are summarized as follows:\vspace*{-18pt}
+Our contributions are summarized as follows:
+\vspace{-0.4em}
 \begin{itemize}
   \setlength{\topsep}{-14pt}
   \setlength{\partopsep}{-9pt}
@@ -257,7 +258,8 @@ across CNN- and Transformer-based detectors.
 Extensive experiments across four small-object benchmarks, combined with
 spectral diagnostics and TIDE error decomposition, validate both the
 effectiveness of individual instantiations and unified design principles.
-\end{itemize}\vspace*{-20pt}
+\end{itemize}
+\vspace{-0.4em}
 \noindent\textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
 \begin{figure}[t]
 \centering
@@ -308,7 +310,44 @@ effectiveness of individual instantiations and unified design principles.
   \label{fig:wdg}
   \vspace{-0.5cm}
   \end{figure*}
-
+  \begin{algorithm}[ht]
+    \caption{DER insertion across the architecture.}
+    \label{alg:der_insertion}
+    \scriptsize
+    \begingroup
+    \setlength{\fboxsep}{1.2pt}
+    \newcommand{\algbox}[2]{\colorbox{#1}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{#2}}}
+    \begin{algorithmic}
+      \STATE \algbox{black!4}{\textbf{Input:} image $\mathbf{I}$; detector $(\mathcal{B},\mathcal{N},\mathcal{H})$}
+      \STATE \algbox{black!4}{\textbf{Output:} enhanced prediction $\widehat{\mathbf{Y}}$}
+      \STATE \algbox{gray!10}{\textbf{Definitions:}}
+      \STATE \algbox{gray!10}{\hspace{1.0em}$\mathcal{B}$: backbone,\; $\mathcal{N}$: neck,\; $\mathcal{H}$: detection head}
+      \STATE \algbox{gray!10}{\hspace{1.0em}$\{\mathbf{C}_\ell\}$: backbone feature maps,\; $\{\mathbf{P}_\ell\}$: neck feature maps}
+      \STATE \algbox{gray!10}{\hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})$: low/high-frequency components of a generic feature $\mathbf{X}$}
+      \STATE \algbox{yellow!10}{\textbf{Goals:}}
+      \STATE \algbox{yellow!10}{\hspace{1.0em}backbone: anti-aliasing and low-frequency cleaning before stride}
+      \STATE \algbox{yellow!10}{\hspace{1.0em}neck: directional high-frequency residual recovery before fusion smoothing}
+      \STATE \algbox{yellow!10}{\hspace{1.0em}head: boundary-aligned regression gain at the finest level}
+      \STATE \algbox{cyan!8}{\textbf{DER interface:}}
+      \STATE \algbox{cyan!8}{\hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$ \COMMENT{decompose into low/high-frequency}}
+      \STATE \algbox{cyan!8}{\hspace{1.0em}$\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$, $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$ \COMMENT{stage-specific enhancement}}
+      \STATE \algbox{cyan!8}{\hspace{1.0em}$\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$ \COMMENT{reconstruct enhanced feature}}
+      \STATE \algbox{blue!6}{\textbf{Backbone module (WDG).}}
+      \STATE \algbox{blue!6}{$\{\mathbf{C}_\ell\} \leftarrow \mathcal{B}(\mathbf{I})$ \COMMENT{compute backbone features}}
+      \FOR{each high-resolution bottleneck $\mathbf{C}_\ell$}
+        \STATE \algbox{blue!6}{$\mathbf{C}_\ell \leftarrow \mathrm{DER}_{\mathrm{WDG}}(\mathbf{C}_\ell)$ \COMMENT{apply WDG before stride}}
+      \ENDFOR
+      \STATE \algbox{violet!7}{\textbf{Neck module (LGE).}}
+      \STATE \algbox{violet!7}{$\{\mathbf{P}_\ell\} \leftarrow \mathcal{N}(\{\mathbf{C}_\ell\})$ \COMMENT{compute neck features}}
+      \FOR{each designated fusion output $\mathbf{P}_\ell$}
+        \STATE \algbox{violet!7}{$\mathbf{P}_\ell \leftarrow \mathrm{DER}_{\mathrm{LGE}}(\mathbf{P}_\ell)$ \COMMENT{apply LGE before fusion smoothing}}
+      \ENDFOR
+    \STATE \algbox{red!10}{\textbf{Head module (FDHead).}}
+    \STATE \algbox{red!10}{$\widehat{\mathbf{Y}} \leftarrow \mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ \COMMENT{apply FDHead at finest-level regression}}
+    \end{algorithmic}
+    \endgroup
+    \end{algorithm}
+    \vspace{-0.5cm}
 \subsection{Overall Framework}
 
 % Rather than introducing isolated frequency modules, our goal is to define a
@@ -323,56 +362,21 @@ Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / 
 % but as \emph{stage-specific realizations of the same DER interface}.
 
 Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:der_operator}
 \begin{gathered}
 \mathrm{DER}(\mathbf{X}) = \mathcal{R}\bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\bigr)\\
 (\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})
 \end{gathered}
+\vspace{-0.2cm}
 \end{equation}
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals into the stable base path.
 WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent add-on modules.
-\begin{algorithm}[ht]
-  \caption{DER insertion across the architecture.}
-  \label{alg:der_insertion}
-  \scriptsize
-  \begingroup
-  \setlength{\fboxsep}{1.2pt}
-  \newcommand{\algbox}[2]{\colorbox{#1}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{#2}}}
-  \begin{algorithmic}
-    \STATE \algbox{black!4}{\textbf{Input:} image $\mathbf{I}$; detector $(\mathcal{B},\mathcal{N},\mathcal{H})$}
-    \STATE \algbox{black!4}{\textbf{Output:} enhanced prediction $\widehat{\mathbf{Y}}$}
-    \STATE \algbox{gray!10}{\textbf{Definitions:}}
-    \STATE \algbox{gray!10}{\hspace{1.0em}$\mathcal{B}$: backbone,\; $\mathcal{N}$: neck,\; $\mathcal{H}$: detection head}
-    \STATE \algbox{gray!10}{\hspace{1.0em}$\{\mathbf{C}_\ell\}$: backbone feature maps,\; $\{\mathbf{P}_\ell\}$: neck feature maps}
-    \STATE \algbox{gray!10}{\hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})$: low/high-frequency components of a generic feature $\mathbf{X}$}
-    \STATE \algbox{yellow!10}{\textbf{Goals:}}
-    \STATE \algbox{yellow!10}{\hspace{1.0em}backbone: anti-aliasing and low-frequency cleaning before stride}
-    \STATE \algbox{yellow!10}{\hspace{1.0em}neck: directional high-frequency residual recovery before fusion smoothing}
-    \STATE \algbox{yellow!10}{\hspace{1.0em}head: boundary-aligned regression gain at the finest level}
-    \STATE \algbox{cyan!8}{\textbf{DER interface:}}
-    \STATE \algbox{cyan!8}{\hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$ \COMMENT{decompose into low/high-frequency}}
-    \STATE \algbox{cyan!8}{\hspace{1.0em}$\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$, $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$ \COMMENT{stage-specific enhancement}}
-    \STATE \algbox{cyan!8}{\hspace{1.0em}$\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$ \COMMENT{reconstruct enhanced feature}}
-    \STATE \algbox{blue!6}{\textbf{Backbone module (WDG).}}
-    \STATE \algbox{blue!6}{$\{\mathbf{C}_\ell\} \leftarrow \mathcal{B}(\mathbf{I})$ \COMMENT{compute backbone features}}
-    \FOR{each high-resolution bottleneck $\mathbf{C}_\ell$}
-      \STATE \algbox{blue!6}{$\mathbf{C}_\ell \leftarrow \mathrm{DER}_{\mathrm{WDG}}(\mathbf{C}_\ell)$ \COMMENT{apply WDG before stride}}
-    \ENDFOR
-    \STATE \algbox{violet!7}{\textbf{Neck module (LGE).}}
-    \STATE \algbox{violet!7}{$\{\mathbf{P}_\ell\} \leftarrow \mathcal{N}(\{\mathbf{C}_\ell\})$ \COMMENT{compute neck features}}
-    \FOR{each designated fusion output $\mathbf{P}_\ell$}
-      \STATE \algbox{violet!7}{$\mathbf{P}_\ell \leftarrow \mathrm{DER}_{\mathrm{LGE}}(\mathbf{P}_\ell)$ \COMMENT{apply LGE before fusion smoothing}}
-    \ENDFOR
-  \STATE \algbox{red!10}{\textbf{Head module (FDHead).}}
-  \STATE \algbox{red!10}{$\widehat{\mathbf{Y}} \leftarrow \mathrm{DER}_{\mathrm{FDHead}}(\mathcal{H}(\{\mathbf{P}_\ell\}))$ \COMMENT{apply FDHead at finest-level regression}}
-  \end{algorithmic}
-  \endgroup
-  \end{algorithm}
+
 
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
 We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The stage-wise insertion procedure is summarized in Alg.~\ref{alg:der_insertion}.
-
 
 \noindent\textbf{Design intuition (Operational Decoupling).}  
 DER structurally decouples feature modeling from resolution reduction by intervening \emph{prior to} stride, fusion, and regression. This allows spectral cues to be explicitly shaped while high-resolution details remain intact, preventing discriminative information from being passively determined or discarded by subsequent irreversible operations.
@@ -389,38 +393,48 @@ Backbone bottlenecks are where small object boundaries are most vulnerable: subs
 
 \noindent\textbf{Wavelet decomposition.}  
 WDG projects the input $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$ to a hidden space and applies 2D Haar DWT:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wdg_proj}
 (\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) = \mathrm{DWT}\bigl(f_{1\times 1}(\mathbf{x})\bigr),
+\vspace{-0.2cm}
 \end{equation}
 yielding a low-freq approximation $\mathbf{x}_{LL}$ and three directional high-freq subbands at half resolution (see Appendix~\ref{sec:appendix_wdg_details}).
 
 \noindent\textbf{Edge-aware low-frequency refinement via RepCDC.}  
 The LL subband inherits smoothing bias that suppresses fine gradients critical for small object boundaries. We compensate with a \emph{Re-parameterized Central-Difference Convolution} (RepCDC). Let $\mathbf{W}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}\times 3\times 3}$ be the base kernel and $\boldsymbol{\theta}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}}$ a learnable center-difference parameter; the output is:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wdg_repcdc}
 \mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
+\vspace{-0.2cm}
 \end{equation}
 where $\mathbf{z}=\mathbf{x}_{LL}$. By subtracting the center response, RepCDC embeds a \emph{learned edge detector} into the convolution---unlike standard or depthwise kernels that weight all positions uniformly. This synergizes with the wavelet decomposition: the LL subband provides a denoised canvas free of high-frequency noise, while RepCDC re-injects the gradient information that was attenuated during averaging. At inference, the modified kernel fuses into a single $3{\times}3$ convolution with \textbf{zero additional latency}.
 
 \noindent\textbf{High-frequency gated modulation.}  
 Rather than treating high-frequency subbands as auxiliary features to be fused, WDG repurposes them as a \emph{self-derived attention prior}. We concatenate $\{\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\}$ and project to a scalar gate per location:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wdg_gate}
 \mathbf{g} = \sigma\!\left(\mathrm{BN}\bigl(f_{1\times 1}([\mathbf{x}_{LH};\mathbf{x}_{HL};\mathbf{x}_{HH}])\bigr)\right) \in (0,1)^{\frac{H}{2}\times\frac{W}{2}}.
+\vspace{-0.2cm}
 \end{equation}
 Crucially, $\mathbf{g}$ is computed from the \emph{same decomposition} used for refinement, forming a \textbf{closed-loop} where boundary evidence directly steers low-frequency enhancement:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wdg_modulate}
 \widetilde{\mathbf{x}}_{LL} = \mathbf{y}_{LL} \odot (1 + \mathbf{g}).
+\vspace{-0.2cm}
 \end{equation}
 The additive form $(1+\mathbf{g})$ preserves baseline magnitude while amplifying boundary-critical regions---no external attention module or additional feature stream is required. Positioned at the backbone bottleneck, this gating mechanism ensures that \emph{before} any resolution-reducing stride, the network has already allocated extra representational capacity to locations with strong edge evidence, directly counteracting the information loss that would otherwise disproportionately harm small objects.
 
 \noindent\textbf{Reconstruction and residual output.}  
 We keep the original HF subbands unchanged and reconstruct via inverse Haar transform:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wdg_recon}
 \mathbf{y} = f_{1\times 1}^{\mathrm{out}}\!\left(\mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})\right).
+\vspace{-0.2cm}
 \end{equation}
 A residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$ is applied when channels match. All refinement operates at $\frac{H}{2}{\times}\frac{W}{2}$, adding $<$5\% FLOPs; WDG thus serves as a drop-in bottleneck at high-resolution stages (C2/C3) where small objects occupy the largest relative area.
 
@@ -446,30 +460,38 @@ Top-down fusion averages out orientation-specific high-frequency components, dil
 
 \noindent\textbf{Log-Gabor filter bank.}
 Given $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, we apply a fixed Log-Gabor filter bank via depthwise convolution:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:lgn_lgf}
 \mathbf{h}^{(c)}_{s,k} = \mathbf{x}^{(c)} * \mathbf{g}_{s,k},
-\end{equation}
+\vspace{-0.2cm}
+ \end{equation}
 where $\mathbf{g}_{s,k}$ is a non-learnable kernel indexed by scale $s$ and orientation $k$ (see Appendix~\ref{sec:appendix_lge_details}). Log-Gabor kernels exhibit \emph{zero DC response} and \emph{optimal bandwidth} in the log-frequency domain, making them more robust to scale variation than single-order edge filters (Sobel, Laplacian). Fixed filters make LGE add no learnable filter parameters, preventing memorization of dataset-specific textures.
 
 \noindent\textbf{Learnable aggregation.}
 LGE aggregates the $K{\times}S$ subbands with learnable orientation/scale importance:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:lgn_agg}
 \mathbf{h}^{(c)} = \sum_{s=1}^{S}\sum_{k=1}^{K} \operatorname{softmax}(\boldsymbol{\alpha})_{s}\,\operatorname{softmax}(\boldsymbol{\beta})_{k}\,\mathbf{h}^{(c)}_{s,k},
+\vspace{-0.2cm}
 \end{equation}
 where $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R}^{K}$ are learnable logits. A sigmoid-gated global scale $\gamma$ and a local mixing operator $f_{\mathrm{mix}}$ (depthwise $3{\times}3$ conv) produce the final residual:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:lgn_out}
 \mathbf{y} = \mathbf{x}_{\mathrm{skip}} + f_{\mathrm{mix}}\bigl(\sigma(\gamma)\,\mathbf{h}\bigr).
+\vspace{-0.2cm}
 \end{equation}
 We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Appendix~\ref{sec:appendix_e_topk}) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
 
 \noindent\textbf{Wavelet variant (LGE-W).}
 At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the largest area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We therefore replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wtconv_main}
 \mathrm{WTConv}(\mathbf{z})=\mathcal{S}_0\mathcal{D}_0(\mathbf{z})+\textstyle\sum_{i=1}^{L}\mathcal{S}_i\,\mathrm{IDWT}_i(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z})))\,.
+\vspace{-0.2cm}
 \end{equation}
 where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are learnable scales (see Appendix~\ref{sec:appendix_lge_details}). By operating in the wavelet domain, WTConv aggregates multi-scale context with a larger effective receptive field while keeping parameters compact---critical for capturing the sparse but informative boundary pixels of small objects. We apply LGE-W only at this single layer to balance overhead and benefit.
  
@@ -482,8 +504,10 @@ FDHead extends the frequency-guided paradigm to the detection head by using wave
 
 \noindent\textbf{Shared prediction stem.}
 Each level $\mathbf{x}_i$ ($P2$--$P4$) is aligned to $C_h$ channels and refined by a shared stack:
+\vspace{-0.2cm}
 \begin{equation}
 \mathbf{f}_i = \mathrm{DW{\text -}PW}\bigl(\mathrm{DEConv}(\mathrm{Conv}_{1{\times}1}(\mathbf{x}_i))\bigr),
+\vspace{-0.2cm}
 \end{equation}
 where DEConv is a re-parameterizable $3{\times}3$ conv fusing five directional-difference kernels into one at inference, embedding edge-detection priors with no extra latency (Appendix~\ref{sec:appendix_fdhead_details}).
 
@@ -503,10 +527,12 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
  
  \noindent\textbf{Box/class prediction and decoding.}
  FDHead predicts per-location class logits and distributional box offsets (DFL) as
+ \vspace{-0.2cm}
  \begin{equation}
  \label{eq:fdhead_pred}
  \mathbf{b}_i = \mathrm{Scale}_i\bigl(\mathcal{H}_{\mathrm{box}}(\widetilde{\mathbf{f}}_i)\bigr),\qquad
  \mathbf{p}_i = \mathcal{H}_{\mathrm{cls}}(\mathbf{f}_i),
+ \vspace{-0.2cm}
  \end{equation}
  and decodes boxes by $\widehat{\mathbf{B}}=\mathrm{dist2bbox}(\mathrm{DFL}(\mathbf{b}),\mathbf{A})\cdot\mathbf{s}$ with anchors $\mathbf{A}$ and strides $\mathbf{s}$. This design targets small objects by frequency-gating only the finest level while keeping the remaining head computation shared and lightweight.
 
@@ -624,8 +650,8 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
 
 \subsection{Ablation Study on YOLO-style architectures}
 
-
-\begin{table}[htbp]
+\vspace{-0.3cm}
+\begin{table}[ht]
   \centering
   \caption{Ablation study on YOLO-style architectures.}
   \label{tab:ablation}
@@ -688,7 +714,7 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
       \bottomrule
     \end{tabular}
   }
-  \vspace{-0.1cm}
+  \vspace{-0.3cm}
 \end{table}
 
 
@@ -753,7 +779,13 @@ We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_co
 
 %---------------------
 \section{Analyses and Discussion}
-
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.5cm}
+\end{figure}
 \subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
 
 %%需要更改
@@ -763,13 +795,7 @@ We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}).
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 
 We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace*{-0.5cm}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
-  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.3cm}
-\end{figure}\vspace*{-0.2cm}
+
 \begin{figure*}[b]
   \centering
   \setlength{\tabcolsep}{0pt}%
@@ -1296,14 +1322,17 @@ This appendix provides the complete mathematical formulations for the Wavelet-Di
 \subsection{Haar Discrete Wavelet Transform}
 
 The 2D Haar DWT decomposes each spatial $2{\times}2$ block into four subbands using the Haar matrix $\mathbf{H}_2 = \begin{pmatrix} 1 & 1\\ 1 & -1 \end{pmatrix}$. For each channel $c$ and spatial location $(u,v)$, the forward and inverse transforms are:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:haar_dwt_idwt_appendix}
 \begin{aligned}
 \mathbf{S}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2\,\mathbf{X}^{(c)}_{u,v}\,\mathbf{H}_2^{\top} \quad \text{(DWT)},\\
 \mathbf{X}^{(c)}_{u,v} &= \tfrac{1}{2}\,\mathbf{H}_2^{\top}\,\mathbf{S}^{(c)}_{u,v}\,\mathbf{H}_2 \quad \text{(IDWT)},
 \end{aligned}
+\vspace{-0.2cm}
 \end{equation}
 where $\mathbf{X}^{(c)}_{u,v} \in \mathbb{R}^{2\times 2}$ is the local spatial block and $\mathbf{S}^{(c)}_{u,v} = \begin{pmatrix}\mathbf{x}^{(c)}_{LL,u,v} & \mathbf{x}^{(c)}_{LH,u,v}\\ \mathbf{x}^{(c)}_{HL,u,v} & \mathbf{x}^{(c)}_{HH,u,v}\end{pmatrix}$ collects the four subbands. Expanding the matrix multiplication yields the element-wise expressions:
+\vspace{-0.2cm}
 \begin{equation}
 \begin{aligned}
 \mathbf{x}_{LL} &= \tfrac{1}{2}(x_{00} + x_{01} + x_{10} + x_{11}), \\
@@ -1311,23 +1340,28 @@ where $\mathbf{X}^{(c)}_{u,v} \in \mathbb{R}^{2\times 2}$ is the local spatial b
 \mathbf{x}_{HL} &= \tfrac{1}{2}(x_{00} + x_{01} - x_{10} - x_{11}), \\
 \mathbf{x}_{HH} &= \tfrac{1}{2}(x_{00} - x_{01} - x_{10} + x_{11}),
 \end{aligned}
+\vspace{-0.2cm}
 \end{equation}
 where $x_{ij}$ denotes the pixel at row $i$, column $j$ within the $2{\times}2$ block. The LL subband is a local average (low-pass), while LH, HL, and HH capture horizontal, vertical, and diagonal gradients (high-pass) respectively.
 
 \subsection{Re-parameterized Central-Difference Convolution (RepCDC)}
 
 RepCDC enhances edge sensitivity by modifying the center coefficient of a standard $3{\times}3$ convolution kernel. Let $\mathbf{W} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}} \times 3 \times 3}$ be the base kernel and $\boldsymbol{\theta} \in \mathbb{R}^{C_{\mathrm{out}} \times C_{\mathrm{in}}}$ be a learnable center-difference parameter. The output at spatial location $(p,q)$ for output channel $o$ is:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wdg_repcdc_appendix}
 \mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
+\vspace{-0.2cm}
 \end{equation}
 where $\mathbf{z}$ is the input feature map. This is equivalent to constructing an effective kernel $\widetilde{\mathbf{W}}$ where:
+\vspace{-0.2cm}
 \begin{equation}
 \widetilde{\mathbf{W}}^{(o,c)}_{i,j} = 
 \begin{cases}
 \mathbf{W}^{(o,c)}_{0,0} - \boldsymbol{\theta}^{(o,c)}, & \text{if } i=j=0, \\
 \mathbf{W}^{(o,c)}_{i,j}, & \text{otherwise}.
 \end{cases}
+\vspace{-0.2cm}
 \end{equation}
 By subtracting the center value, RepCDC emphasizes the difference between the center pixel and its neighbors, effectively embedding a gradient operator into the convolution. During deployment, $\widetilde{\mathbf{W}}$ is precomputed and used as a standard convolution kernel, incurring no additional inference cost.
 
@@ -1361,6 +1395,7 @@ This appendix provides the complete mathematical formulations for the Log-Gabor 
 \subsection{Log-Gabor Filter Construction}
 
 The Log-Gabor kernel $\mathbf{g}_{s,k}$ is constructed in the spatial domain by rotating a centered coordinate grid and applying a log-normal radial envelope with a cosine angular term. For orientation index $k \in \{0,\ldots,K{-}1\}$ and scale index $s \in \{0,\ldots,S{-}1\}$:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:loggabor_appendix}
 \begin{gathered}
@@ -1368,6 +1403,7 @@ The Log-Gabor kernel $\mathbf{g}_{s,k}$ is constructed in the spatial domain by 
 r = \sqrt{{u'}^{2}+{v'}^{2}}+\varepsilon,\quad \theta = \mathrm{atan2}(v',u'),\\
 \mathbf{g}_{s,k}(u,v) = \exp\!\left(-\frac{[\log(r/\rho_s)]^{2}}{2\,[\log 2]^{2}}\right)\cos\theta,
 \end{gathered}
+\vspace{-0.2cm}
 \end{equation}
 where $\phi_k = k\pi/K$ is the orientation angle, $\rho_s = 0.5 + s \cdot 0.3$ is the scale parameter, and $\varepsilon$ is a small constant for numerical stability. The denominator $2[\log 2]^2 \approx 0.961$ arises from setting the bandwidth parameter $\sigma = 2\rho_s$, which yields one octave of frequency coverage per scale.
 
@@ -1380,6 +1416,7 @@ The Log-Gabor function has two key properties that distinguish it from hand-craf
 \subsection{Wavelet-Transform Convolution (WTConv)}
 
 LGE-W replaces the local mixing operator $f_{\mathrm{mix}}$ with a Wavelet-Transform Convolution (WTConv), which performs multi-level subband mixing in the Haar domain:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:wtconv_appendix}
 {\scriptsize
@@ -1463,9 +1500,11 @@ This appendix provides the complete mathematical formulations for the Frequency-
 \subsection{DEConv Re-parameterization}
 
 The DEConv block aggregates five directional-difference kernels into a single convolution at inference:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:deconv_appendix}
 \mathrm{DEConv}(\mathbf{u}) = \varphi\Bigl(\bigl(\sum_{m=1}^{5} \mathbf{K}_{m}\bigr) * \mathbf{u} + \sum_{m=1}^{5}\mathbf{b}_{m}\Bigr),
+\vspace{-0.2cm}
 \end{equation}
 where $\varphi(\cdot)$ denotes normalization and activation. The five kernels $\mathbf{K}_{m}\in\mathbb{R}^{C\times C\times 3\times 3}$ are summarized in Table~\ref{tab:deconv_kernels}.
 
@@ -1490,6 +1529,7 @@ At inference, all five kernels are merged into a single $3{\times}3$ convolution
 \subsection{P2 High-Frequency Gate}
 
 The P2 gate estimates boundary confidence from wavelet subband energy. Let $\mathbf{f}_1=[\mathbf{f}_a,\mathbf{f}_b]$ with $\mathbf{f}_a\in\mathbb{R}^{C_f\times H\times W}$ being the gated channel subset. The complete formulation is:
+\vspace{-0.2cm}
 \begin{equation}
 \label{eq:hfgate_appendix}
 \begin{gathered}
@@ -1498,6 +1538,7 @@ The P2 gate estimates boundary confidence from wavelet subband energy. Let $\mat
 \mathbf{s} = \operatorname{GAP}(\mathbf{h}),\qquad \mathbf{g} = \sigma\bigl(\mathrm{Conv}_{1\times 1}^{(2)}(\mathrm{SiLU}(\mathrm{Conv}_{1\times 1}^{(1)}(\mathbf{s})))\bigr),\\
 \widetilde{\mathbf{f}}_a = \mathbf{f}_a\odot(1+\alpha\,\mathbf{g}),
 \end{gathered}
+\vspace{-0.2cm}
 \end{equation}
 where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the three high-frequency subbands, $\operatorname{GAP}(\cdot)$ averages over spatial dimensions, and the channel gate uses two $1\times 1$ convolutions with a SiLU nonlinearity and sigmoid output. The gated feature $\widetilde{\mathbf{f}}_1=[\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$ is then fed only to the box branch.
 
