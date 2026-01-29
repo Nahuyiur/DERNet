@@ -216,7 +216,8 @@ To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral
 %-------------------
 Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels)\cite{lin2014microsoft}. We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
 
-As shown in Fig.~\ref{fig:frequency}, high-frequency components dominate tiny objects yet decay rapidly after downsampling and fusion, leading to \textbf{compounding spectral degradation} across (i) backbone, (ii) neck, and (iii) head:
+As shown in Fig.~\ref{fig:frequency}, high-frequency components dominate tiny objects yet decay rapidly after downsampling and fusion, leading to \textbf{compounding spectral degradation} across the \textbf{backbone}, \textbf{neck}, and \textbf{head} stages of the detection pipeline.
+
 (i) In the \textbf{backbone}, strided downsampling is rarely anti-aliased, which induces spectral aliasing and mixes attenuated high-frequency cues into low-frequency components, causing contaminated features that propagate downstream \cite{zhang2019shiftinvariant};
 (ii) in the \textbf{neck}, multi-scale fusion (e.g., summation/concatenation) further favors dominant low-frequency semantics, diluting the already fragile detail residuals;
 and (iii) in the \textbf{head}, box regression operates on over-smoothed representations without explicit mechanisms to emphasize boundary evidence, which can lead to unstable localization for tiny targets \cite{sabl2019}.
@@ -257,7 +258,7 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
 
 \end{itemize}
 \vspace{-0.5cm}
-\noindent\textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
+\noindent\textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-F425.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{comparison_new.png}
@@ -344,7 +345,7 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
     \end{algorithmic}
     \endgroup
     \end{algorithm}
-    \vspace{-0.3cm}
+    \vspace{-0.1cm}
 \subsection{Overall Framework}
 
 % Rather than introducing isolated frequency modules, our goal is to define a
@@ -509,12 +510,14 @@ where DEConv is a re-parameterizable $3{\times}3$ conv fusing five directional-d
 
 \noindent\textbf{Spectral Haar Gate (SHG, P2 box branch only).}
 At $P2$, we split $\mathbf{f}_i$ into a frequency subset $\mathbf{f}_a$ and the remainder $\mathbf{f}_b$. A fixed Haar DWT extracts high-frequency subbands, whose energy is aggregated into a channel-wise gate that amplifies boundary-sensitive features for more precise localization:
-\begin{align}
+\begin{equation}
 \label{eq:fdhead_hfgate}
-\mathbf{h} &= \textstyle\sum_{k\in\{LH,HL,HH\}} \operatorname{softmax}(\boldsymbol{\omega})_k\,|\mathbf{f}_k|,\nonumber\\
-\mathbf{s} &= \operatorname{GAP}(\mathbf{h}),\quad \mathbf{g} = \mathrm{Gate}(\mathbf{s}),\quad
+\begin{gathered}
+\mathbf{h} = \textstyle\sum_{k\in\{LH,HL,HH\}} \operatorname{softmax}(\boldsymbol{\omega})_k\,|\mathbf{f}_k|,\\
+\mathbf{s} = \operatorname{GAP}(\mathbf{h}),\quad \mathbf{g} = \mathrm{Gate}(\mathbf{s}),\quad
 \widetilde{\mathbf{f}}_a = \mathbf{f}_a\odot(1+\alpha\,\mathbf{g}),
-\end{align}
+\end{gathered}
+\end{equation}
 where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\cdot)$ is a lightweight channel gate implemented as $1\times 1$ conv $\rightarrow$ SiLU $\rightarrow$ $1\times 1$ conv $\rightarrow$ sigmoid. The gated $[\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$ is fed \emph{only to the box branch}; classification uses $\mathbf{f}_i$ directly.
 
 \noindent$\cdot$ \emph{Box-only modulation.} We keep classification on the ungated feature to preserve stable low-frequency semantics, while injecting SHG only into the regression stream where boundary sharpness is the dominant cue for precise offsets.
@@ -632,7 +635,7 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
     
     \bottomrule
     \end{tabular}}
-    \vspace{-0.5cm}
+    \vspace{-0.2cm}
     \end{table*}
  \subsection{Datasets and Metrics}
 We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}. \textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
@@ -652,7 +655,7 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \caption{Ablation study on YOLO-style architectures.}
   \label{tab:ablation}
   \setlength{\tabcolsep}{3.5pt}  % 列间距（稍微再大一点）
-  \renewcommand{\arraystretch}{1.52}
+  \renewcommand{\arraystretch}{1.75}
   \fontsize{14pt}{16pt}\selectfont
   \resizebox{\columnwidth}{!}{  % 不再超出列宽，只放大字体
     % 列结构：4个模块列（略小字） + 6个Performance列 + 3个Efficiency列（整体更大字体）
@@ -724,7 +727,7 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \label{tab:tide}
   \centering
   \setlength\tabcolsep{1.8pt}
-  \renewcommand{\arraystretch}{0.92}
+  \renewcommand{\arraystretch}{1.18}
   \fontsize{3pt}{4pt}\selectfont
   \resizebox{\textwidth}{!}{
       \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}*{8}{>{\raggedright\arraybackslash}p{0.5cm}}>{\raggedright\arraybackslash}p{0.95cm}@{}}
@@ -761,7 +764,7 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
       \noalign{\vspace{-1.5ex}}
       \bottomrule
       \end{tabular}}
-      \vspace{-0.5cm}
+      \vspace{-0.2cm}
   \end{table*}
 \subsection{Across-architecture Study}
 
@@ -770,7 +773,7 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
 
 
 \subsection{Comparison with State-of-the-art}
-We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our decoupled spectral design.
+We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our decoupled spectral design.
 
 
 %---------------------
@@ -782,7 +785,7 @@ We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}).
 
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 
-We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace*{-0.5cm}
+We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace{-0.2cm}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
@@ -822,11 +825,11 @@ We analyze high-frequency preservation across stages on VisDrone2019 and TinyPer
 %-------------Done
 \section{Conclusion}
 
-We present DER, a unified frequency-guided operator interface for small-object detection, and show that its stage-specific instantiations (WDG/LGE/FDHead) improve accuracy-efficiency trade-offs across heterogeneous detectors. DERNet delivers cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}) while using substantially fewer parameters.
+We present DER, a unified frequency-guided operator interface for small-object detection, and show that its stage-specific instantiations (WDG/LGE/FDHead) improve accuracy-efficiency trade-offs across heterogeneous detectors. By decoupling feature modeling from resolution reduction in the backbone, neck, and head, DER provides a plug-and-play abstraction that consistently boosts small-object AP across four benchmarks without expensive architectural overhauls. DERNet delivers cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}) while using substantially fewer parameters.
 
 While parameter- and FLOP-efficient, some configurations exhibit lower FPS, likely due to reduced parallelism from less GPU-friendly operator patterns. Moreover, cases such as severely occluded, tightly clustered, or extremely small targets remain challenging (Appendix~\ref{sec:appendix_g_error_analysis}, Fig.~\ref{fig:qualitative_analysis}).
 
-Future work will pursue system-aware implementations (e.g., operator fusion, re-parameterization, and kernel-level optimization) to better align DER-style modules with modern accelerators, and extend frequency-guided representation learning to broader \textbf{small-object-dense} vision tasks such as instance segmentation, tracking, and counting.
+Future work will pursue system-aware implementations (e.g., operator fusion, re-parameterization, and kernel-level optimization) to better align DER-style modules with modern accelerators, and extend frequency-guided representation learning to broader \textbf{small-object-dense} vision tasks such as instance segmentation, tracking, and counting. We also view DER as a step toward a more principled spectral theory of detection, where architectural choices can be compared and optimized directly in terms of how they preserve, re-distribute, or destroy high-frequency evidence.
 %----------------------这个地方是热力图
 
 
