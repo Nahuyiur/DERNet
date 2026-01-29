@@ -220,9 +220,10 @@ We instantiate this philosophy via three \textbf{stage-adaptive} modules:
 (2) a \textbf{Log-Gabor Enhancer (LGE)} in the neck to re-activate directional high-frequency residuals before multi-scale fusion, mitigating the tendency of fusion to bias toward dominant semantics and dilute fine details; 
 and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
 Our contributions are summarized as follows:
-\vspace{-2pt}
+\vspace*{-8pt}
 \begin{itemize}
-  \setlength{\topsep}{2pt}
+  \setlength{\topsep}{-6pt}
+  \setlength{\partopsep}{0pt}
   \setlength{\itemsep}{2pt}
   \setlength{\parskip}{0pt}
   \setlength{\parsep}{0pt}
@@ -248,7 +249,7 @@ Extensive experiments across four small-object benchmarks, combined with
 spectral diagnostics and TIDE error decomposition, validate both the
 effectiveness of individual instantiations and unified design principles.
 \end{itemize}
-\vspace{-2pt}
+\vspace*{-8pt}
 
 
 \textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
@@ -311,22 +312,17 @@ We propose a \textbf{Frequency-Guided Feature Representation} framework that inj
 
 Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / low-frequency contamination suppression, neck directional residual recovery, and head boundary-aligned regression gain. These objectives are realized through a unified interface---the \textbf{Frequency-guided DER operator}.
 
-
-
-\noindent\textbf{Frequency-guided DER Operator.}  
 % WDG, LGE, and FDHead should therefore be viewed not as independent modules,
 % but as \emph{stage-specific realizations of the same DER interface}.
 
-Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
+Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface, where $(\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})$:
 \begin{equation}
 \label{eq:der_operator}
-\begin{aligned}
-\mathrm{DER}(\mathbf{X}) = \mathcal{R}\Bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\Bigr),\quad (\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})\,.
-\end{aligned}
+\mathrm{DER}(\mathbf{X}) = \mathcal{R}\bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\bigr).
 \end{equation}
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals into the stable base path.
 WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent add-on modules.
-\begin{algorithm}[ht]
+\begin{algorithm}[t]
   \caption{DER insertion across the architecture.}
   \label{alg:der_insertion}
   \scriptsize
@@ -363,7 +359,7 @@ WDG/LGE/FDHead should be read as stage-specific realizations of this DER interfa
   \end{algorithmic}
   \endgroup
   \end{algorithm}
-  \vspace{-0.2cm}
+
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
 We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. The stage-wise insertion procedure is summarized in Alg.~\ref{alg:der_insertion}.
 
@@ -775,17 +771,18 @@ We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_co
 
 \subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
 
-
 %%需要更改
 We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This confirms that our spectral recovery mechanism acts not just by boosting scores, but by rectifying the structural degradations that cause small-object failure.
-\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
   \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
   \label{fig:frequency_ratio}
   \vspace{-0.1cm}
 \end{figure}
+
+\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
+
 We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.
 
 
@@ -1373,7 +1370,7 @@ LGE-W replaces the local mixing operator $f_{\mathrm{mix}}$ with a Wavelet-Trans
 \begin{equation}
 \label{eq:wtconv_appendix}
 {\scriptsize
-\mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}\bigl(\mathrm{DWT}_i(\mathbf{z})\bigr)\right),
+\mathrm{WTConv}(\mathbf{z}) = \mathcal{S}_0\,\mathcal{D}_0(\mathbf{z}) + \mathrm{IDWT}\!\left(\sum_{i=1}^{L} \mathcal{S}_i\,\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z}))\right),
 }
 \end{equation}
 where the notation is summarized in Table~\ref{tab:wtconv_notation}.
@@ -1724,7 +1721,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{perclass_vis.png}
+\includegraphics[width=0.85\columnwidth]{../images/perclass_vis.png}
 \caption{Per-class performance comparison on VisDrone2019 validation set and test set.}
 \label{fig:perclass_val}
 \end{figure}
@@ -1732,7 +1729,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 \clearpage
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{perclass_tp.png}
+\includegraphics[width=0.85\columnwidth]{../images/perclass_tp.png}
 \caption{Per-class performance comparison on TinyPerson validation set and test set.}
 \label{fig:perclass_test}
 \end{figure}
@@ -1740,7 +1737,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 \clearpage
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{perclass_uavdt.png}
+\includegraphics[width=0.85\columnwidth]{../images/perclass_uavdt.png}
 \caption{Per-class performance comparison on UAVDT validation set and test set.}
 \label{fig:perclass_test}
 \end{figure}
@@ -1748,7 +1745,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 \clearpage
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{perclass_dotav1.png}
+\includegraphics[width=0.85\columnwidth]{../images/perclass_dotav1.png}
 \caption{Per-class performance comparison on Dotav1 validation set.}
 \label{fig:perclass_test}
 \end{figure}
