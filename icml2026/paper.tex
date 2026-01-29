@@ -266,20 +266,20 @@ effectiveness of individual instantiations and unified design principles.
 \includegraphics[width=\columnwidth]{comparison_new.png}
 \caption{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.}
 \label{fig:comparison}
-\vspace{-0.5cm}
+\vspace{-0.6cm}
 \end{figure}
 
 %---------------------Done
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{framework.pdf}
-  \vspace{-0.2cm}
-  \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
-  \label{fig:framework}
-  \vspace{-0.5cm}
-  \end{figure*}
-  \section{Related Work}
 
+  \section{Related Work}
+  \begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{framework.pdf}
+    \vspace{-0.2cm}
+    \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
+    \label{fig:framework}
+    \vspace{-0.5cm}
+    \end{figure*}
   We review prior work from three angles that are most relevant to our goal.
   
   \subsection{Efficient Detector Architectures}
@@ -491,7 +491,6 @@ At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ l
 \begin{equation}
 \label{eq:wtconv_main}
 \mathrm{WTConv}(\mathbf{z})=\mathcal{S}_0\mathcal{D}_0(\mathbf{z})+\textstyle\sum_{i=1}^{L}\mathcal{S}_i\,\mathrm{IDWT}_i(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z})))\,.
-\vspace{-0.2cm}
 \end{equation}
 where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are learnable scales (see Appendix~\ref{sec:appendix_lge_details}). By operating in the wavelet domain, WTConv aggregates multi-scale context with a larger effective receptive field while keeping parameters compact---critical for capturing the sparse but informative boundary pixels of small objects. We apply LGE-W only at this single layer to balance overhead and benefit.
  
@@ -779,13 +778,6 @@ We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_co
 
 %---------------------
 \section{Analyses and Discussion}
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
-  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.5cm}
-\end{figure}
 \subsection{Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}
 
 %%需要更改
@@ -795,7 +787,13 @@ We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}).
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 
 We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace*{-0.5cm}
-
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.7cm}
+\end{figure}
 \begin{figure*}[b]
   \centering
   \setlength{\tabcolsep}{0pt}%
@@ -841,6 +839,7 @@ Future work will pursue system-aware implementations (e.g., operator fusion, re-
 
 
 %---------------------Impact Statement (required)
+\clearpage
 \section*{Impact Statement}
 
 This work focuses on advancing representation learning for small object detection through frequency-guided feature modeling. The proposed framework and modules are generic, architecture-agnostic components intended to improve the efficiency and robustness of visual perception systems, and do not introduce new data sources, behavioral policies, or application-specific decision logic.
