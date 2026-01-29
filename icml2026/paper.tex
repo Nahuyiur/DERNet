@@ -220,30 +220,36 @@ We instantiate this philosophy via three \textbf{stage-adaptive} modules:
 (2) a \textbf{Log-Gabor Enhancer (LGE)} in the neck to re-activate directional high-frequency residuals before multi-scale fusion, mitigating the tendency of fusion to bias toward dominant semantics and dilute fine details; 
 and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
 Our contributions are summarized as follows:
+\vspace{-2pt}
 \begin{itemize}
+  \setlength{\topsep}{2pt}
+  \setlength{\itemsep}{2pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\parsep}{0pt}
 \item \textbf{A unified frequency-guided abstraction.}
 We propose the \textbf{Decompose--Enhance--Reconstruct (DER)} operator as a
 stage-agnostic interface for frequency-aware feature modeling, enabling explicit
 manipulation of high-frequency cues \emph{before} irreversible operations such
 as downsampling, fusion, and regression.
-\vspace{-0.2cm}
+
 \item \textbf{Stage-wise instantiation of DER across the detection pipeline.}
 We show that DER can be systematically instantiated at different stages with
 minimal architectural intrusion: as a wavelet-guided low-frequency refinement
 in the backbone, a directional residual enhancer in the neck, and a
 boundary-aware modulation mechanism in the head.
-\vspace{-0.2cm}
+
 \item \textbf{Plug-and-play integration with heterogeneous detectors.}
 DER requires only \emph{local block replacement or insertion at functionally
 equivalent points}, without modifying the macro-architecture, and generalizes
 across CNN- and Transformer-based detectors.
-\vspace{-0.2cm}
+
 \item \textbf{Comprehensive validation and diagnostic analysis.}
 Extensive experiments across four small-object benchmarks, combined with
 spectral diagnostics and TIDE error decomposition, validate both the
 effectiveness of individual instantiations and unified design principles.
 \end{itemize}
-\vspace{-0.2cm}
+\vspace{-2pt}
+
 
 \textbf{Code is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-2C58.}
 \begin{figure}[t]
@@ -320,7 +326,7 @@ Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$,
 \end{equation}
 Here $\mathcal{D}$ is a lightweight local decomposition, $\mathcal{E}_L/\mathcal{E}_H$ are minimal stage-specific operators, and $\mathcal{R}$ injects enhanced signals into the stable base path.
 WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent add-on modules.
-\begin{algorithm}[H]
+\begin{algorithm}[ht]
   \caption{DER insertion across the architecture.}
   \label{alg:der_insertion}
   \scriptsize
@@ -617,12 +623,12 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \centering
   \caption{Ablation study on YOLO-style architectures.}
   \label{tab:ablation}
-  \setlength{\tabcolsep}{4pt}  % 列间距
-  \renewcommand{\arraystretch}{0.95}
-  \fontsize{10.5pt}{12.5pt}\selectfont
-  \resizebox{0.98\columnwidth}{!}{
-    % 列结构：4个模块列 + 6个Performance列 + 3个Efficiency列
-    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash}p{1.2em}} *{9}{c} @{}}
+  \setlength{\tabcolsep}{6pt}  % 列间距（略放宽一点）
+  \renewcommand{\arraystretch}{1.05}
+  \fontsize{12pt}{14pt}\selectfont
+  \resizebox{\columnwidth}{!}{  % 不再超出列宽，只放大字体
+    % 列结构：4个模块列（略小字） + 6个Performance列 + 3个Efficiency列（整体更大字体）
+    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash\small}p{1.2em}} *{9}{>{\large}c} @{}}
       \toprule
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
@@ -638,7 +644,7 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
       & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}}
       & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Model size/MB}} \\
+      & \cellcolor{blue!5}{\fontsize{10pt}{11pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{10pt}{11pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{10pt}{11pt}\selectfont\textbf{Model size/MB}} \\
       \midrule
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
@@ -733,24 +739,24 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \renewcommand{\arraystretch}{0}%
   \fontsize{5pt}{6pt}\selectfont
   \begin{tabular}{@{}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{}}
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/gt_vis_clip.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_vis_baseline.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_vis_improved.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_vis.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/f_feature_deep_vis.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_vis.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_vis.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_vis_baseline_clip.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_vis_improved_clip.png} \\
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/gt_tp_clip.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_tp_baseline.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/heatmap_tp_improved.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_tp.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/f_feature_deep_tp.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_tp.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_tp.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_tp_baseline_clip.png} & 
-  \includegraphics[width=0.10\textwidth,height=0.10\textwidth]{../images/prediction_tp_improved_clip.png} \\[0.7ex]
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/gt_vis_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_vis_baseline.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_vis_improved.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/f_feature_deep_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_vis_baseline_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_vis_improved_clip.png} \\
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/gt_tp_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_tp_baseline.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_tp_improved.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/f_feature_deep_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_tp_baseline_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_tp_improved_clip.png} \\[0.7ex]
   \textbf{GT} & \textbf{Heatmaps (Baseline)} & \textbf{Heatmaps (DERNet-S)} & \textbf{Feature (Baseline)} & \textbf{Feature (DERNet-S)} & \textbf{Spectrum (Baseline)} & \textbf{Spectrum (DERNet-S)} & \textbf{Results (Baseline)} & \textbf{Results (DERNet-S)} \\
   \end{tabular}
   \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
@@ -1113,16 +1119,16 @@ Overall, increasing either K or S consistently increases compute and parameters,
   \setlength{\tabcolsep}{0pt}
   \renewcommand{\arraystretch}{0}
   \begin{tabular}{@{}c@{}c@{}c@{}c@{}c@{}}
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000063_08000_d_0000009.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000127_00265_d_0000120.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000127_01002_d_0000123.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000272_01500_d_0000004.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000272_02000_d_0000005.jpg} \\
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000272_02500_d_0000006.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000278_02951_d_0000008.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/0000321_00000_d_0000015.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/9999938_00000_d_0000179.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_appendix/resized/9999947_00000_d_0000008.jpg} \\[0.7ex]
+      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_2_0000063_08000_d_0000009.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_7_0000087_00299_d_0000002.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_9_9999947_00000_d_0000008.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_10_0000320_04050_d_0000012.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg} \\
+      \includegraphics[width=0.19\textwidth]{../images/good_case/uavdt_6_dji5400701_6.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf.395f1133e50b8ab6808b7f0fb824b32a.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_4_youtube_V0005_I0001760_jpg.rf.b12f1ea40906cf1e8ea6d3d90c4bf384.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be8c9b73748661b8313f5.jpg} &
+      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636bf2732dd59b19e8c6059e.jpg} \\[0.7ex]
   \end{tabular}
 
   \caption{Successful detection cases where DERNet-S accurately detects and localizes small and distant objects.}
