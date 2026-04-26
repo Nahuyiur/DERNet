@@ -1,0 +1,317 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{sod_applications}
+\citation{lin2014microsoft}
+\citation{zhang2019shiftinvariant}
+\citation{sabl2019}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{yu2016multiscalecontextaggregationdilated,fpn}
+\citation{tan2020efficientdetscalableefficientobject}
+\citation{gfnet,fcanet}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {Motivation of frequency-domain bias in small-object detection.} High-frequency energy ratio (HF/total) across object scales, where HF is defined by 2D FFT components whose radial distance from the spectrum center exceeds 33\% of the maximum radius.\relax }}{2}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:frequency}{{1}{2}{\textbf {Motivation of frequency-domain bias in small-object detection.} High-frequency energy ratio (HF/total) across object scales, where HF is defined by 2D FFT components whose radial distance from the spectrum center exceeds 33\% of the maximum radius.\relax }{figure.caption.2}{}}
+\newlabel{fig:frequency@cref}{{[figure][1][]1}{[1][1][]2}}
+\citation{yolov1,yolov11,yolo26}
+\citation{fbrt-yolo,elan}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.\relax }}{3}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:comparison}{{2}{3}{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.\relax }{figure.caption.3}{}}
+\newlabel{fig:comparison@cref}{{[figure][2][]2}{[1][2][]3}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf  {Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf  {systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.\relax }}{3}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:framework}{{3}{3}{\textbf {Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf {Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf {systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.\relax }{figure.caption.4}{}}
+\newlabel{fig:framework@cref}{{[figure][3][]3}{[1][2][]3}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Efficient Detector Architectures}{3}{subsection.2.1}\protected@file@percent }
+\citation{detr}
+\citation{rt-detr}
+\citation{dino}
+\citation{mobileuvit}
+\citation{fasterrcnn,ssd}
+\citation{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking}
+\citation{du2024cfpt}
+\citation{hs-fpn}
+\citation{lsnet,fbrt-yolo}
+\citation{gfnet}
+\citation{fcanet}
+\citation{fdconv}
+\citation{freqfusion}
+\citation{wtconv,haar,wavelet-transformer}
+\citation{chen2026freq-detr}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Small Object Detection}{4}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Frequency-Domain Modeling for Dense Prediction}{4}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overall Framework}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection.\relax }}{5}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:wdg}{{4}{5}{\textbf {Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection.\relax }{figure.caption.5}{}}
+\newlabel{fig:wdg@cref}{{[figure][4][]4}{[1][4][]5}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces DER insertion across the architecture.\relax }}{5}{algorithm.1}\protected@file@percent }
+\newlabel{alg:der_insertion}{{1}{5}{DER insertion across the architecture.\relax }{algorithm.1}{}}
+\newlabel{alg:der_insertion@cref}{{[algorithm][1][]1}{[1][4][]5}}
+\newlabel{eq:der_operator}{{1}{5}{Overall Framework}{equation.3.1}{}}
+\newlabel{eq:der_operator@cref}{{[equation][1][]1}{[1][5][]5}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Wavelet-Difference Gate (WDG)}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:wdg_proj}{{2}{6}{Wavelet-Difference Gate (WDG)}{equation.3.2}{}}
+\newlabel{eq:wdg_proj@cref}{{[equation][2][]2}{[1][6][]6}}
+\newlabel{eq:wdg_repcdc}{{3}{6}{Wavelet-Difference Gate (WDG)}{equation.3.3}{}}
+\newlabel{eq:wdg_repcdc@cref}{{[equation][3][]3}{[1][6][]6}}
+\newlabel{eq:wdg_gate}{{4}{6}{Wavelet-Difference Gate (WDG)}{equation.3.4}{}}
+\newlabel{eq:wdg_gate@cref}{{[equation][4][]4}{[1][6][]6}}
+\newlabel{eq:wdg_modulate}{{5}{6}{Wavelet-Difference Gate (WDG)}{equation.3.5}{}}
+\newlabel{eq:wdg_modulate@cref}{{[equation][5][]5}{[1][6][]6}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.\relax }}{7}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:lge}{{5}{7}{\textbf {Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.\relax }{figure.caption.6}{}}
+\newlabel{fig:lge@cref}{{[figure][5][]5}{[1][7][]7}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Architecture of the Frequency-Driven Head (FDHead).\relax }}{7}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:fdhead}{{6}{7}{Architecture of the Frequency-Driven Head (FDHead).\relax }{figure.caption.7}{}}
+\newlabel{fig:fdhead@cref}{{[figure][6][]6}{[1][7][]7}}
+\newlabel{eq:wdg_recon}{{6}{7}{Wavelet-Difference Gate (WDG)}{equation.3.6}{}}
+\newlabel{eq:wdg_recon@cref}{{[equation][6][]6}{[1][7][]7}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}{7}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:lgn_lgf}{{7}{7}{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}{equation.3.7}{}}
+\newlabel{eq:lgn_lgf@cref}{{[equation][7][]7}{[1][7][]7}}
+\newlabel{eq:lgn_agg}{{8}{8}{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}{equation.3.8}{}}
+\newlabel{eq:lgn_agg@cref}{{[equation][8][]8}{[1][8][]8}}
+\newlabel{eq:lgn_out}{{9}{8}{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}{equation.3.9}{}}
+\newlabel{eq:lgn_out@cref}{{[equation][9][]9}{[1][8][]8}}
+\newlabel{eq:wtconv_main}{{10}{8}{Log-Gabor Enhancer (LGE) and WTConv Variant (LGE-W)}{equation.3.10}{}}
+\newlabel{eq:wtconv_main@cref}{{[equation][10][]10}{[1][8][]8}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Frequency-Driven Head (FDHead)}{8}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:fdhead_hfgate}{{12}{8}{Frequency-Driven Head (FDHead)}{equation.3.12}{}}
+\newlabel{eq:fdhead_hfgate@cref}{{[equation][12][]12}{[1][8][]8}}
+\newlabel{eq:fdhead_pred}{{13}{8}{Frequency-Driven Head (FDHead)}{equation.3.13}{}}
+\newlabel{eq:fdhead_pred@cref}{{[equation][13][]13}{[1][8][]8}}
+\citation{du2019visdrone}
+\citation{yu2020scale}
+\citation{du2018unmanned}
+\citation{xia2018dota}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces \textbf  {Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript  {\fontsize  {6pt}{7pt}\selectfont  +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta \geq 0.005$), indicating larger gains over the unenhanced architecture.\relax }}{9}{table.caption.8}\protected@file@percent }
+\newlabel{tab:across_arch}{{1}{9}{\textbf {Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript {\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta \geq 0.005$), indicating larger gains over the unenhanced architecture.\relax }{table.caption.8}{}}
+\newlabel{tab:across_arch@cref}{{[table][1][]1}{[1][9][]9}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiment}{9}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Datasets and Metrics}{9}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Configuration}{9}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Main Results}{9}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Ablation Study on YOLO-style architectures}{9}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Across-architecture Study}{9}{subsection.5.2}\protected@file@percent }
+\citation{fbrt-yolo}
+\citation{tide}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Ablation study on YOLO-style architectures.\relax }}{10}{table.caption.9}\protected@file@percent }
+\newlabel{tab:ablation}{{2}{10}{Ablation study on YOLO-style architectures.\relax }{table.caption.9}{}}
+\newlabel{tab:ablation@cref}{{[table][2][]2}{[1][9][]10}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces \textbf  {TIDE error decomposition.} Values are reported as A/B for paired settings in each row.\relax }}{10}{table.caption.10}\protected@file@percent }
+\newlabel{tab:tide}{{3}{10}{\textbf {TIDE error decomposition.} Values are reported as A/B for paired settings in each row.\relax }{table.caption.10}{}}
+\newlabel{tab:tide@cref}{{[table][3][]3}{[1][9][]10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Comparison with State-of-the-art}{10}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Analyses and Discussion}{10}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Error Decomposition with TIDE: Disentangling Miss, Localization, and False Positives}{10}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}{11}{subsection.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).\relax }}{11}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:frequency_ratio}{{7}{11}{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).\relax }{figure.caption.11}{}}
+\newlabel{fig:frequency_ratio@cref}{{[figure][7][]7}{[1][11][]11}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{11}{section.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).\relax }}{11}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:visualization}{{8}{11}{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).\relax }{figure.caption.12}{}}
+\newlabel{fig:visualization@cref}{{[figure][8][]8}{[1][11][]11}}
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{tide}{{1}{2020}{{Bolya et~al.}}{{Bolya, Foley, Hays, and Hoffman}}}
+\bibcite{detr}{{2}{2020}{{Carion et~al.}}{{Carion, Massa, Synnaeve, Usunier, Kirillov, and Zagoruyko}}}
+\bibcite{chen2026freq-detr}{{3}{2026}{{Chen et~al.}}{{Chen, Liu, Sun, and Wang}}}
+\bibcite{freqfusion}{{4}{2024}{{Chen et~al.}}{{Chen, Fu, Gu, Yan, Harada, and Huang}}}
+\bibcite{fdconv}{{5}{2025}{{Chen et~al.}}{{Chen, Gu, Li, Yan, and Fu}}}
+\bibcite{du2018unmanned}{{6}{2018}{{Du et~al.}}{{Du, Qi, Yu, Yang, Duan, Li, Zhang, Huang, and Tian}}}
+\bibcite{du2019visdrone}{{7}{2019}{{Du et~al.}}{{Du, Zhu, Wen, Bian, Lin, Hu, Peng, Zheng, Wang, Zhang, et~al.}}}
+\bibcite{du2024cfpt}{{8}{2024}{{Du et~al.}}{{Du, Hu, Zhao, Jin, and Ma}}}
+\bibcite{wtconv}{{9}{2025}{{Finder et~al.}}{{Finder, Amoyal, Treister, and Freifeld}}}
+\bibcite{yolov11}{{10}{2024}{{Khanam and Hussain}}{{}}}
+\bibcite{li2024rethinking}{{11}{2024}{{Li}}{{}}}
+\bibcite{wavelet-transformer}{{12}{2025}{{Li et~al.}}{{Li, Jiao, Liu, Yang, Zhu, Liu, Li, and Ma}}}
+\bibcite{lin2014microsoft}{{13}{2014}{{Lin et~al.}}{{Lin, Maire, Belongie, Bourdev, Girshick, Hays, Perona, Ramanan, Zitnick, and Doll{\'a}r}}}
+\bibcite{fpn}{{14}{2017}{{Lin et~al.}}{{Lin, Doll{\'a}r, Girshick, He, Hariharan, and Belongie}}}
+\bibcite{liu2018pathaggregationnetworkinstance}{{15}{2018}{{Liu et~al.}}{{Liu, Qi, Qin, Shi, and Jia}}}
+\bibcite{ssd}{{16}{2016}{{Liu et~al.}}{{Liu, Anguelov, Erhan, Szegedy, Reed, Fu, and Berg}}}
+\bibcite{fcanet}{{17}{2021}{{Qin et~al.}}{{Qin, Zhang, Wu, and Li}}}
+\bibcite{gfnet}{{18}{2023}{{Rao et~al.}}{{Rao, Zhao, Zhu, Zhou, and Lu}}}
+\bibcite{yolov1}{{19}{2016}{{Redmon et~al.}}{{Redmon, Divvala, Girshick, and Farhadi}}}
+\bibcite{fasterrcnn}{{20}{2015}{{Ren et~al.}}{{Ren, He, Girshick, and Sun}}}
+\bibcite{yolo26}{{21}{2026}{{Sapkota et~al.}}{{Sapkota, Cheppally, Sharda, and Karkee}}}
+\bibcite{hs-fpn}{{22}{2025}{{Shi et~al.}}{{Shi, Hu, Ren, Ye, Yuan, Ouyang, He, Ji, and Guo}}}
+\bibcite{tan2020efficientdetscalableefficientobject}{{23}{2020}{{Tan et~al.}}{{Tan, Pang, and Le}}}
+\bibcite{mobileuvit}{{24}{2025}{{Tang et~al.}}{{Tang, Nian, Ding, Ma, Quan, Dong, Yang, Liu, and Zhou}}}
+\bibcite{sod_applications}{{25}{2020}{{Tong et~al.}}{{Tong, Wu, and Zhou}}}
+\bibcite{lsnet}{{26}{2025}{{Wang et~al.}}{{Wang, Chen, Lin, Han, and Ding}}}
+\bibcite{sabl2019}{{27}{2020}{{Wang et~al.}}{{Wang, Zhang, Cao, Chen, Pang, Gong, Shi, Loy, and Lin}}}
+\bibcite{xia2018dota}{{28}{2018}{{Xia et~al.}}{{Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo, and Zhang}}}
+\bibcite{fbrt-yolo}{{29}{2025}{{Xiao et~al.}}{{Xiao, Xu, Xin, and Li}}}
+\bibcite{haar}{{30}{2023}{{Xu et~al.}}{{Xu, Liao, Zhang, Li, He, and Wu}}}
+\bibcite{yu2016multiscalecontextaggregationdilated}{{31}{2016}{{Yu and Koltun}}{{}}}
+\bibcite{yu2020scale}{{32}{2020}{{Yu et~al.}}{{Yu, Gong, Jiang, Ye, and Han}}}
+\bibcite{dino}{{33}{2022{a}}{{Zhang et~al.}}{{Zhang, Li, Liu, Zhang, Su, Zhu, Ni, and Shum}}}
+\bibcite{zhang2019shiftinvariant}{{34}{2019}{{Zhang}}{{}}}
+\bibcite{elan}{{35}{2022{b}}{{Zhang et~al.}}{{Zhang, Zeng, Guo, and Zhang}}}
+\bibcite{rt-detr}{{36}{2024}{{Zhao et~al.}}{{Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Appendix A: Stability Analysis}{16}{appendix.A}\protected@file@percent }
+\newlabel{sec:appendix_a_stability}{{A}{16}{Appendix A: Stability Analysis}{appendix.A}{}}
+\newlabel{sec:appendix_a_stability@cref}{{[appendix][1][2147483647]A}{[1][15][]16}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone2019 validation set. Results are reported as mean${\pm }$std over three runs.\relax }}{16}{table.caption.15}\protected@file@percent }
+\newlabel{tab:stability}{{4}{16}{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone2019 validation set. Results are reported as mean${\pm }$std over three runs.\relax }{table.caption.15}{}}
+\newlabel{tab:stability@cref}{{[table][4][2147483647]4}{[1][16][]16}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Appendix B: Computational Cost Breakdown}{16}{appendix.B}\protected@file@percent }
+\newlabel{sec:appendix_b_computational_cost}{{B}{16}{Appendix B: Computational Cost Breakdown}{appendix.B}{}}
+\newlabel{sec:appendix_b_computational_cost@cref}{{[appendix][2][2147483647]B}{[1][16][]16}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Small-Scale Models (S-Series)}{16}{subsection.B.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Cost breakdown for key modules in YOLOv11-S (Baseline).\relax }}{16}{table.caption.16}\protected@file@percent }
+\newlabel{tab:costSBaseline}{{5}{16}{Cost breakdown for key modules in YOLOv11-S (Baseline).\relax }{table.caption.16}{}}
+\newlabel{tab:costSBaseline@cref}{{[table][5][2147483647]5}{[1][16][]16}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Cost breakdown for substituted/inserted modules in DERNet-S.\relax }}{16}{table.caption.17}\protected@file@percent }
+\newlabel{tab:costSImproved}{{6}{16}{Cost breakdown for substituted/inserted modules in DERNet-S.\relax }{table.caption.17}{}}
+\newlabel{tab:costSImproved@cref}{{[table][6][2147483647]6}{[1][16][]16}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Medium-Scale Models (M-Series)}{17}{subsection.B.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Cost breakdown for key modules in YOLOv11-M (Baseline).\relax }}{17}{table.caption.18}\protected@file@percent }
+\newlabel{tab:costMBaseline}{{7}{17}{Cost breakdown for key modules in YOLOv11-M (Baseline).\relax }{table.caption.18}{}}
+\newlabel{tab:costMBaseline@cref}{{[table][7][2147483647]7}{[1][17][]17}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Cost breakdown for substituted/inserted modules in DERNet-M.\relax }}{17}{table.caption.19}\protected@file@percent }
+\newlabel{tab:costMImproved}{{8}{17}{Cost breakdown for substituted/inserted modules in DERNet-M.\relax }{table.caption.19}{}}
+\newlabel{tab:costMImproved@cref}{{[table][8][2147483647]8}{[1][17][]17}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Appendix C: Implementation Details}{17}{appendix.C}\protected@file@percent }
+\newlabel{sec:appendix_c_implementation_details}{{C}{17}{Appendix C: Implementation Details}{appendix.C}{}}
+\newlabel{sec:appendix_c_implementation_details@cref}{{[appendix][3][2147483647]C}{[1][17][]17}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families.\relax }}{17}{table.caption.20}\protected@file@percent }
+\newlabel{tab:unified_insertion_points}{{9}{17}{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families.\relax }{table.caption.20}{}}
+\newlabel{tab:unified_insertion_points@cref}{{[table][9][2147483647]9}{[1][17][]17}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Appendix D: Justification of Frequency-Domain Method Choices}{18}{appendix.D}\protected@file@percent }
+\newlabel{sec:appendix_d_frequency_choice}{{D}{18}{Appendix D: Justification of Frequency-Domain Method Choices}{appendix.D}{}}
+\newlabel{sec:appendix_d_frequency_choice@cref}{{[appendix][4][2147483647]D}{[1][18][]18}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces \textbf  {Qualitative comparison of frequency-domain methods on a VisDrone2019 image.} (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions).\relax }}{18}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:freq_qualitative}{{9}{18}{\textbf {Qualitative comparison of frequency-domain methods on a VisDrone2019 image.} (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions).\relax }{figure.caption.21}{}}
+\newlabel{fig:freq_qualitative@cref}{{[figure][9][2147483647]9}{[1][18][]18}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces \textbf  {Log-Gabor directional selectivity demonstration.} (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison.\relax }}{18}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:loggabor_orientations}{{10}{18}{\textbf {Log-Gabor directional selectivity demonstration.} (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison.\relax }{figure.caption.22}{}}
+\newlabel{fig:loggabor_orientations@cref}{{[figure][10][2147483647]10}{[1][18][]18}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Qualitative Visualization Results}{18}{subsection.D.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Quantitative Analysis Results}{18}{subsection.D.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). Time (ms) is per single forward pass.\relax }}{19}{table.caption.23}\protected@file@percent }
+\newlabel{tab:freq_quantitative}{{10}{19}{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). Time (ms) is per single forward pass.\relax }{table.caption.23}{}}
+\newlabel{tab:freq_quantitative@cref}{{[table][10][2147483647]10}{[1][18][]19}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Qualitative comparison of key properties of frequency-domain methods.\relax }}{19}{table.caption.24}\protected@file@percent }
+\newlabel{tab:freq_properties}{{11}{19}{Qualitative comparison of key properties of frequency-domain methods.\relax }{table.caption.24}{}}
+\newlabel{tab:freq_properties@cref}{{[table][11][2147483647]11}{[1][19][]19}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Appendix E: Top-K Frequency Band/Orientation Ablation}{19}{appendix.E}\protected@file@percent }
+\newlabel{sec:appendix_e_topk}{{E}{19}{Appendix E: Top-K Frequency Band/Orientation Ablation}{appendix.E}{}}
+\newlabel{sec:appendix_e_topk@cref}{{[appendix][5][2147483647]E}{[1][19][]19}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces \textbf  {Top-K frequency band/orientation ablation (single-module setting).} K is the number of orientations and S is the number of scales. Each cell reports Params and GFLOPs, with +$\Delta $mAP50 shown in parentheses.\relax }}{19}{table.caption.25}\protected@file@percent }
+\newlabel{tab:topk_ablation_cost}{{12}{19}{\textbf {Top-K frequency band/orientation ablation (single-module setting).} K is the number of orientations and S is the number of scales. Each cell reports Params and GFLOPs, with +$\Delta $mAP50 shown in parentheses.\relax }{table.caption.25}{}}
+\newlabel{tab:topk_ablation_cost@cref}{{[table][12][2147483647]12}{[1][19][]19}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Appendix F: Successful Detection Cases}{19}{appendix.F}\protected@file@percent }
+\newlabel{sec:appendix_f_successful_cases}{{F}{19}{Appendix F: Successful Detection Cases}{appendix.F}{}}
+\newlabel{sec:appendix_f_successful_cases@cref}{{[appendix][6][2147483647]F}{[1][19][]19}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Successful detection cases where DERNet-S accurately detects and localizes small and distant objects.\relax }}{20}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:successful_cases}{{11}{20}{Successful detection cases where DERNet-S accurately detects and localizes small and distant objects.\relax }{figure.caption.26}{}}
+\newlabel{fig:successful_cases@cref}{{[figure][11][2147483647]11}{[1][19][]20}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Qualitative comparison between ground truth and DERNet-S predictions on challenging small object detection scenarios. The first row shows ground truth annotations, while the second row shows DERNet-S model predictions.\relax }}{20}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:qualitative_analysis}{{12}{20}{Qualitative comparison between ground truth and DERNet-S predictions on challenging small object detection scenarios. The first row shows ground truth annotations, while the second row shows DERNet-S model predictions.\relax }{figure.caption.27}{}}
+\newlabel{fig:qualitative_analysis@cref}{{[figure][12][2147483647]12}{[1][19][]20}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}Appendix G: Error Analysis of Small Object Detection}{20}{appendix.G}\protected@file@percent }
+\newlabel{sec:appendix_g_error_analysis}{{G}{20}{Appendix G: Error Analysis of Small Object Detection}{appendix.G}{}}
+\newlabel{sec:appendix_g_error_analysis@cref}{{[appendix][7][2147483647]G}{[1][20][]20}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Appendix H: Training Configurations for Other Architectures}{20}{appendix.H}\protected@file@percent }
+\newlabel{sec:appendix_h_training_configs}{{H}{20}{Appendix H: Training Configurations for Other Architectures}{appendix.H}{}}
+\newlabel{sec:appendix_h_training_configs@cref}{{[appendix][8][2147483647]H}{[1][20][]20}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Configuration of Experiment Environments.\relax }}{20}{table.caption.28}\protected@file@percent }
+\newlabel{tab:config}{{13}{20}{Configuration of Experiment Environments.\relax }{table.caption.28}{}}
+\newlabel{tab:config@cref}{{[table][13][2147483647]13}{[1][20][]20}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Training configurations for YOLOv11, PP-PicoDet, RTMDet-R2, and RT-DETR architectures.\relax }}{21}{table.caption.29}\protected@file@percent }
+\newlabel{tab:training_configs}{{14}{21}{Training configurations for YOLOv11, PP-PicoDet, RTMDet-R2, and RT-DETR architectures.\relax }{table.caption.29}{}}
+\newlabel{tab:training_configs@cref}{{[table][14][2147483647]14}{[1][20][]21}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Appendix I: Detailed Formulations for WDG}{21}{appendix.I}\protected@file@percent }
+\newlabel{sec:appendix_wdg_details}{{I}{21}{Appendix I: Detailed Formulations for WDG}{appendix.I}{}}
+\newlabel{sec:appendix_wdg_details@cref}{{[appendix][9][2147483647]I}{[1][21][]21}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.1}Haar Discrete Wavelet Transform}{21}{subsection.I.1}\protected@file@percent }
+\newlabel{eq:haar_dwt_idwt_appendix}{{14}{21}{Haar Discrete Wavelet Transform}{equation.I.14}{}}
+\newlabel{eq:haar_dwt_idwt_appendix@cref}{{[equation][14][2147483647]14}{[1][21][]21}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.2}Re-parameterized Central-Difference Convolution (RepCDC)}{21}{subsection.I.2}\protected@file@percent }
+\newlabel{eq:wdg_repcdc_appendix}{{16}{21}{Re-parameterized Central-Difference Convolution (RepCDC)}{equation.I.16}{}}
+\newlabel{eq:wdg_repcdc_appendix@cref}{{[equation][16][2147483647]16}{[1][21][]21}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.3}WDG Pseudo-code}{22}{subsection.I.3}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces WDG forward pass (Wavelet-Difference Gate).\relax }}{22}{algorithm.2}\protected@file@percent }
+\newlabel{alg:wdg}{{2}{22}{WDG forward pass (Wavelet-Difference Gate).\relax }{algorithm.2}{}}
+\newlabel{alg:wdg@cref}{{[algorithm][2][2147483647]2}{[1][21][]22}}
+\@writefile{toc}{\contentsline {section}{\numberline {J}Appendix J: Detailed Formulations for LGE}{22}{appendix.J}\protected@file@percent }
+\newlabel{sec:appendix_lge_details}{{J}{22}{Appendix J: Detailed Formulations for LGE}{appendix.J}{}}
+\newlabel{sec:appendix_lge_details@cref}{{[appendix][10][2147483647]J}{[1][22][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.1}Log-Gabor Filter Construction}{22}{subsection.J.1}\protected@file@percent }
+\newlabel{eq:loggabor_appendix}{{18}{22}{Log-Gabor Filter Construction}{equation.J.18}{}}
+\newlabel{eq:loggabor_appendix@cref}{{[equation][18][2147483647]18}{[1][22][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.2}Wavelet-Transform Convolution (WTConv)}{22}{subsection.J.2}\protected@file@percent }
+\newlabel{eq:wtconv_appendix}{{19}{22}{Wavelet-Transform Convolution (WTConv)}{equation.J.19}{}}
+\newlabel{eq:wtconv_appendix@cref}{{[equation][19][2147483647]19}{[1][22][]22}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Notation for WTConv.\relax }}{23}{table.caption.30}\protected@file@percent }
+\newlabel{tab:wtconv_notation}{{15}{23}{Notation for WTConv.\relax }{table.caption.30}{}}
+\newlabel{tab:wtconv_notation@cref}{{[table][15][2147483647]15}{[1][22][]23}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.3}LGE Pseudo-code}{23}{subsection.J.3}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces LGE / LGE-W forward pass (Log-Gabor Enhancer and WTConv variant).\relax }}{23}{algorithm.3}\protected@file@percent }
+\newlabel{alg:lge}{{3}{23}{LGE / LGE-W forward pass (Log-Gabor Enhancer and WTConv variant).\relax }{algorithm.3}{}}
+\newlabel{alg:lge@cref}{{[algorithm][3][2147483647]3}{[1][22][]23}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {4}{\ignorespaces WTConv forward pass (used in LGE-W).\relax }}{23}{algorithm.4}\protected@file@percent }
+\newlabel{alg:wtconv}{{4}{23}{WTConv forward pass (used in LGE-W).\relax }{algorithm.4}{}}
+\newlabel{alg:wtconv@cref}{{[algorithm][4][2147483647]4}{[1][23][]23}}
+\@writefile{toc}{\contentsline {section}{\numberline {K}Appendix K: Detailed Formulations for FDHead}{23}{appendix.K}\protected@file@percent }
+\newlabel{sec:appendix_fdhead_details}{{K}{23}{Appendix K: Detailed Formulations for FDHead}{appendix.K}{}}
+\newlabel{sec:appendix_fdhead_details@cref}{{[appendix][11][2147483647]K}{[1][23][]23}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.1}DEConv Re-parameterization}{23}{subsection.K.1}\protected@file@percent }
+\newlabel{eq:deconv_appendix}{{20}{23}{DEConv Re-parameterization}{equation.K.20}{}}
+\newlabel{eq:deconv_appendix@cref}{{[equation][20][2147483647]20}{[1][23][]23}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces DEConv kernel descriptions.\relax }}{24}{table.caption.31}\protected@file@percent }
+\newlabel{tab:deconv_kernels}{{16}{24}{DEConv kernel descriptions.\relax }{table.caption.31}{}}
+\newlabel{tab:deconv_kernels@cref}{{[table][16][2147483647]16}{[1][23][]24}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.2}P2 High-Frequency Gate}{24}{subsection.K.2}\protected@file@percent }
+\newlabel{eq:hfgate_appendix}{{21}{24}{P2 High-Frequency Gate}{equation.K.21}{}}
+\newlabel{eq:hfgate_appendix@cref}{{[equation][21][2147483647]21}{[1][24][]24}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.3}FDHead Pseudo-code}{24}{subsection.K.3}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {5}{\ignorespaces FDHead forward pass (Frequency-Driven Head).\relax }}{24}{algorithm.5}\protected@file@percent }
+\newlabel{alg:fdhead}{{5}{24}{FDHead forward pass (Frequency-Driven Head).\relax }{algorithm.5}{}}
+\newlabel{alg:fdhead@cref}{{[algorithm][5][2147483647]5}{[1][24][]24}}
+\@writefile{toc}{\contentsline {section}{\numberline {L}Appendix L: Comparison with State-of-the-art}{24}{appendix.L}\protected@file@percent }
+\newlabel{sec:appendix_sota}{{L}{24}{Appendix L: Comparison with State-of-the-art}{appendix.L}{}}
+\newlabel{sec:appendix_sota@cref}{{[appendix][12][2147483647]L}{[1][24][]24}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Comparison with state-of-the-art methods on VisDrone2019.\relax }}{25}{table.caption.32}\protected@file@percent }
+\newlabel{tab:sota_comparison}{{17}{25}{Comparison with state-of-the-art methods on VisDrone2019.\relax }{table.caption.32}{}}
+\newlabel{tab:sota_comparison@cref}{{[table][17][2147483647]17}{[1][25][]25}}
+\@writefile{toc}{\contentsline {section}{\numberline {M}Appendix M: Comparison of Frequency-Domain Methods in Object Detection}{26}{appendix.M}\protected@file@percent }
+\newlabel{sec:appendix_l_comparison}{{M}{26}{Appendix M: Comparison of Frequency-Domain Methods in Object Detection}{appendix.M}{}}
+\newlabel{sec:appendix_l_comparison@cref}{{[appendix][13][2147483647]M}{[1][26][]26}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Comparison of frequency-domain methods in object detection. The comments emphasize the \emph  {limitations} implied by each design choice. Our DERNet framework is highlighted in the last row.\relax }}{26}{table.caption.33}\protected@file@percent }
+\newlabel{tab:frequency_methods_comparison}{{18}{26}{Comparison of frequency-domain methods in object detection. The comments emphasize the \emph {limitations} implied by each design choice. Our DERNet framework is highlighted in the last row.\relax }{table.caption.33}{}}
+\newlabel{tab:frequency_methods_comparison@cref}{{[table][18][2147483647]18}{[1][26][]26}}
+\@writefile{toc}{\contentsline {section}{\numberline {N}Appendix N: Per-Class Performance Visualization}{27}{appendix.N}\protected@file@percent }
+\newlabel{sec:appendix_j_perclass}{{N}{27}{Appendix N: Per-Class Performance Visualization}{appendix.N}{}}
+\newlabel{sec:appendix_j_perclass@cref}{{[appendix][14][2147483647]N}{[1][27][]27}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Per-class performance comparison on VisDrone2019 validation set and test set.\relax }}{27}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:perclass_val}{{13}{27}{Per-class performance comparison on VisDrone2019 validation set and test set.\relax }{figure.caption.34}{}}
+\newlabel{fig:perclass_val@cref}{{[figure][13][2147483647]13}{[1][27][]27}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Per-class performance comparison on TinyPerson validation set and test set.\relax }}{28}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:perclass_tp}{{14}{28}{Per-class performance comparison on TinyPerson validation set and test set.\relax }{figure.caption.35}{}}
+\newlabel{fig:perclass_tp@cref}{{[figure][14][2147483647]14}{[1][28][]28}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Per-class performance comparison on UAVDT validation set and test set.\relax }}{29}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:perclass_uavdt}{{15}{29}{Per-class performance comparison on UAVDT validation set and test set.\relax }{figure.caption.36}{}}
+\newlabel{fig:perclass_uavdt@cref}{{[figure][15][2147483647]15}{[1][29][]29}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Per-class performance comparison on Dotav1 validation set.\relax }}{30}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:perclass_dotav1}{{16}{30}{Per-class performance comparison on Dotav1 validation set.\relax }{figure.caption.37}{}}
+\newlabel{fig:perclass_dotav1@cref}{{[figure][16][2147483647]16}{[1][30][]30}}
+\gdef \@abspage@last{30}
