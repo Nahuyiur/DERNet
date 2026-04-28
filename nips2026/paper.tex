@@ -35,7 +35,17 @@
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\mapcell}[2]{#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{19pt}{21pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 % For Table~\ref{tab:ablation}: reduce left padding inside mAP cells
-\newcommand{\mapcellA}[2]{\makebox[5.0em][l]{\hspace{0.15em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{13pt}{14pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}}
+\newcommand{\mapcellA}[2]{%
+  \makebox[5.0em][l]{%
+    \hspace{0.15em}#1%
+    \if\relax\detokenize{#2}\relax\else
+      \hspace{0.22em}{%
+        % Scale the delta text proportionally with the surrounding font.
+        \scalebox{0.93}{\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}%
+      }%
+    \fi
+  }%
+}
 \newcommand{\mapcellS}[2]{\fontsize{4pt}{5pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.15ex}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 \newcommand{\tidedown}{\raisebox{-0.15ex}{\scalebox{0.46}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}}
 \newcommand{\tideupAB}[2]{\raisebox{-0.15ex}{\fontsize{2pt}{2.5pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}
@@ -458,17 +468,17 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
     \renewcommand{\arraystretch}{0.82}
     \fontsize{5pt}{6pt}\selectfont
     \resizebox{\textwidth}{!}{
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.5em} @{}*{7}{p{0.75cm}}p{0.7cm}p{0.7cm}p{0.7cm}p{0.35cm}p{0.7cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.5em} @{}*{7}{p{0.75cm}}p{0.7cm}p{0.7cm}p{0.7cm}p{0.7cm}@{}}
     \toprule
     \textbf{Architecture}
     & \multicolumn{7}{c}{\tiny\textbf{Performance/mAP50}}
-    & \multicolumn{5}{c}{\centering\tiny\textbf{Efficiency}} \\[-2.2pt]
-    \cmidrule[0.5pt](l{-0.5em}r{1em}){2-8}\cmidrule[0.5pt](l{-0.5em}r{1em}){10-13}
+    & \multicolumn{4}{c}{\centering\tiny\textbf{Efficiency}} \\[-2.2pt]
+    \cmidrule[0.5pt](l{-0.5em}r{1em}){2-8}\cmidrule[0.5pt](l{-0.5em}r{1em}){9-12}
     & \multicolumn{2}{l}{\textbf{VisDrone2019}}
     & \multicolumn{2}{l}{\textbf{UAVDT}}
     & \multicolumn{2}{l}{\textbf{TinyPerson}}
     & \multicolumn{1}{l}{\textbf{DOTAv1}}
-    & & & & & \\[-2.2pt]
+    & & & & \\[-2.2pt]
     \cmidrule[0.5pt](l{-0.5em}r{1em}){2-3}\cmidrule[0.5pt](l{-0.5em}r{1em}){4-5}\cmidrule[0.5pt](l{-0.5em}r{1em}){6-7}\cmidrule[0.5pt](l{-0.5em}r{1em}){8-8}
     & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Val}}
     & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Test}}
@@ -480,70 +490,69 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
     & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Input}}
     & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Params/M}}
     & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{GFLOPs}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{FPS}}
     & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Size/MB}}\\
     \midrule
     
     \textbf{YOLOv11-S}
     & \mapcellSI{0.384}{} & \mapcellSI{0.311}{} & \mapcellSI{0.875}{} & \mapcellSI{0.910}{} & \mapcellSI{0.264}{} & \mapcellSI{0.222}{} & \mapcellSI{0.447}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 9.4 & \fontsize{4pt}{5pt}\selectfont 21.6 & \fontsize{4pt}{5pt}\selectfont 176 & \fontsize{4pt}{5pt}\selectfont 18.3 \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 9.4 & \fontsize{4pt}{5pt}\selectfont 21.6 & \fontsize{4pt}{5pt}\selectfont 18.3 \\
     \textbf{DERNet-S}
     & \mapcellSI{0.398}{0.014} & \mapcellSI{0.316}{0.005} & \mapcellSI{0.844}{} & \mapcellSI{0.909}{} & \mapcellSI{0.298}{0.034} & \mapcellSI{0.252}{0.030} & \mapcellSI{0.420}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{9.4}{1.3}{86.2} & \effcell{21.6}{13.3}{38.4} & \fpscell{162} & \effcell{18.3}{3.4}{81.4} \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{9.4}{1.3}{86.2} & \effcell{21.6}{13.3}{38.4} & \effcell{18.3}{3.4}{81.4} \\
     \textbf{YOLOv11-M}
     & \mapcellSI{0.442}{} & \mapcellSI{0.353}{} & \mapcellSI{0.889}{} & \mapcellSI{0.926}{} & \mapcellSI{0.283}{} & \mapcellSI{0.239}{} & \mapcellSI{0.470}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 20.0 & \fontsize{4pt}{5pt}\selectfont 67.7 & \fontsize{4pt}{5pt}\selectfont 142 & \fontsize{4pt}{5pt}\selectfont 38.7 \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 20.0 & \fontsize{4pt}{5pt}\selectfont 67.7 & \fontsize{4pt}{5pt}\selectfont 38.7 \\
     \textbf{DERNet-M}
     & \mapcellSI{0.447}{0.005} & \mapcellSI{0.362}{0.009} & \mapcellSI{0.875}{} & \mapcellSI{0.903}{} & \mapcellSI{0.324}{0.041} & \mapcellSI{0.274}{0.035} & \mapcellSI{0.452}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{20.0}{2.9}{85.5} & \effcell{67.7}{29.4}{56.6} & \fpscell{134} & \effcell{38.7}{7.1}{81.7} \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{20.0}{2.9}{85.5} & \effcell{67.7}{29.4}{56.6} & \effcell{38.7}{7.1}{81.7} \\
     
     \specialrule{0.45pt}{0pt}{0pt}
     \specialrule{0.15pt}{0.20ex}{0.4ex}
     
     \textbf{RTMDet-R2-T}
     & \mapcellSI{0.375}{} & \mapcellSI{0.309}{} & \mapcellSI{0.817}{} & \mapcellSI{0.859}{} & \mapcellSI{0.275}{} & \mapcellSI{0.240}{} & \mapcellSI{0.497}{}
-    & \fontsize{4pt}{5pt}\selectfont 1024 & \fontsize{4pt}{5pt}\selectfont 6.2 & \fontsize{4pt}{5pt}\selectfont 27.7 & \fontsize{4pt}{5pt}\selectfont 79 & \fontsize{4pt}{5pt}\selectfont 37.1 \\
+    & \fontsize{4pt}{5pt}\selectfont 1024 & \fontsize{4pt}{5pt}\selectfont 6.2 & \fontsize{4pt}{5pt}\selectfont 27.7 & \fontsize{4pt}{5pt}\selectfont 37.1 \\
     \textbf{RTMDet-R2-T}\textsuperscript{\tiny +}
     & \mapcellSI{0.448}{0.073} & \mapcellSI{0.358}{0.049} & \mapcellSI{0.828}{0.011} & \mapcellSI{0.866}{0.007} & \mapcellSI{0.292}{0.017} & \mapcellSI{0.304}{0.064} & \mapcellSI{0.496}{}
-    & \fontsize{4pt}{5pt}\selectfont 1024 & \effcell{6.2}{4.5}{27.4} & \effcell{27.7}{20.8}{24.9} & \fpscell{65} & \effcell{37.1}{29.0}{21.8} \\
+    & \fontsize{4pt}{5pt}\selectfont 1024 & \effcell{6.2}{4.5}{27.4} & \effcell{27.7}{20.8}{24.9} & \effcell{37.1}{29.0}{21.8} \\
     \textbf{RTMDet-R2-S}
     & \mapcellSI{0.391}{} & \mapcellSI{0.325}{} & \mapcellSI{0.853}{} & \mapcellSI{0.884}{} & \mapcellSI{0.290}{} & \mapcellSI{0.244}{} & \mapcellSI{0.527}{}
-    & \fontsize{4pt}{5pt}\selectfont 1024 & \fontsize{4pt}{5pt}\selectfont 11.2 & \fontsize{4pt}{5pt}\selectfont 50.5 & \fontsize{4pt}{5pt}\selectfont 42 & \fontsize{4pt}{5pt}\selectfont 59.9 \\
+    & \fontsize{4pt}{5pt}\selectfont 1024 & \fontsize{4pt}{5pt}\selectfont 11.2 & \fontsize{4pt}{5pt}\selectfont 50.5 & \fontsize{4pt}{5pt}\selectfont 59.9 \\
     \textbf{RTMDet-R2-S}\textsuperscript{\tiny +}
     & \mapcellSI{0.485}{0.094} & \mapcellSI{0.394}{0.069} & \mapcellSI{0.846}{} & \mapcellSI{0.881}{} & \mapcellSI{0.333}{0.043} & \mapcellSI{0.320}{0.076} & \mapcellSI{0.567}{0.040}
-    & \fontsize{4pt}{5pt}\selectfont 1024 & \effcell{11.2}{7.3}{34.8} & \effcell{50.5}{38.3}{24.2} & \fpscell{37} & \effcell{59.9}{40.8}{31.9} \\
+    & \fontsize{4pt}{5pt}\selectfont 1024 & \effcell{11.2}{7.3}{34.8} & \effcell{50.5}{38.3}{24.2} & \effcell{59.9}{40.8}{31.9} \\
     
     \specialrule{0.45pt}{0pt}{0pt}
     \specialrule{0.15pt}{0.20ex}{0.4ex}
     
     \textbf{PP-PicoDet-S}
     & \mapcellSI{0.282}{} & \mapcellSI{0.245}{} & \mapcellSI{0.591}{} & \mapcellSI{0.611}{} & \mapcellSI{0.151}{} & \mapcellSI{0.132}{} & \mapcellSI{0.169}{}
-    & \fontsize{4pt}{5pt}\selectfont 416 & \fontsize{4pt}{5pt}\selectfont 3.5 & \fontsize{4pt}{5pt}\selectfont 2.2 & \fontsize{4pt}{5pt}\selectfont 73 & \fontsize{4pt}{5pt}\selectfont 13.4 \\
+    & \fontsize{4pt}{5pt}\selectfont 416 & \fontsize{4pt}{5pt}\selectfont 3.5 & \fontsize{4pt}{5pt}\selectfont 2.2 & \fontsize{4pt}{5pt}\selectfont 13.4 \\
     \textbf{PP-PicoDet-S}\textsuperscript{\tiny +}
     & \mapcellSI{0.274}{} & \mapcellSI{0.251}{0.006} & \mapcellSI{0.583}{} & \mapcellSI{0.605}{} & \mapcellSI{0.175}{0.024} & \mapcellSI{0.149}{0.017} & \mapcellSI{0.183}{0.014}
-    & \fontsize{4pt}{5pt}\selectfont 416 & \effcell{3.5}{2.7}{22.9} & \effcell{2.2}{1.6}{27.3} & \fpscell{65} & \effcell{13.4}{11.1}{17.2} \\
+    & \fontsize{4pt}{5pt}\selectfont 416 & \effcell{3.5}{2.7}{22.9} & \effcell{2.2}{1.6}{27.3} & \effcell{13.4}{11.1}{17.2} \\
     \textbf{PP-PicoDet-L}
     & \mapcellSI{0.357}{} & \mapcellSI{0.334}{} & \mapcellSI{0.631}{} & \mapcellSI{0.614}{} & \mapcellSI{0.213}{} & \mapcellSI{0.189}{} & \mapcellSI{0.205}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 5.9 & \fontsize{4pt}{5pt}\selectfont 8.4 & \fontsize{4pt}{5pt}\selectfont 67 & \fontsize{4pt}{5pt}\selectfont 22.3 \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 5.9 & \fontsize{4pt}{5pt}\selectfont 8.4 & \fontsize{4pt}{5pt}\selectfont 22.3 \\
     \textbf{PP-PicoDet-L}\textsuperscript{\tiny +}
     & \mapcellSI{0.361}{0.004} & \mapcellSI{0.339}{0.005} & \mapcellSI{0.628}{} & \mapcellSI{0.617}{0.003} & \mapcellSI{0.237}{0.024} & \mapcellSI{0.202}{0.013} & \mapcellSI{0.212}{0.007}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{5.9}{4.5}{23.7} & \effcell{8.4}{6.6}{21.4} & \fpscell{59} & \effcell{22.3}{17.3}{22.4} \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{5.9}{4.5}{23.7} & \effcell{8.4}{6.6}{21.4} & \effcell{22.3}{17.3}{22.4} \\
     
     \specialrule{0.45pt}{0pt}{0pt}
     \specialrule{0.15pt}{0.20ex}{0.4ex}
     
     \textbf{RT-DETR-R18}
     & \mapcellSI{0.362}{} & \mapcellSI{0.301}{} & \mapcellSI{0.717}{} & \mapcellSI{0.691}{} & \mapcellSI{0.127}{} & \mapcellSI{0.117}{} & \mapcellSI{0.204}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 20.1 & \fontsize{4pt}{5pt}\selectfont 61.2 & \fontsize{4pt}{5pt}\selectfont 83 & \fontsize{4pt}{5pt}\selectfont 307.8 \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 20.1 & \fontsize{4pt}{5pt}\selectfont 61.2 & \fontsize{4pt}{5pt}\selectfont 307.8 \\
     \textbf{RT-DETR-R18}\textsuperscript{\tiny +}
     & \mapcellSI{0.358}{} & \mapcellSI{0.299}{} & \mapcellSI{0.792}{0.075} & \mapcellSI{0.749}{0.058} & \mapcellSI{0.147}{0.020} & \mapcellSI{0.162}{0.045} & \mapcellSI{0.213}{0.009}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{20.1}{13.8}{31.3} & \effcell{61.2}{45.4}{25.8} & \fpscell{77} & \effcell{307.8}{213.0}{30.8} \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{20.1}{13.8}{31.3} & \effcell{61.2}{45.4}{25.8} & \effcell{307.8}{213.0}{30.8} \\
     \textbf{RT-DETR-R50}
     & \mapcellSI{0.467}{} & \mapcellSI{0.395}{} & \mapcellSI{0.837}{} & \mapcellSI{0.843}{} & \mapcellSI{0.214}{} & \mapcellSI{0.181}{} & \mapcellSI{0.209}{}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 42.8 & \fontsize{4pt}{5pt}\selectfont 137.5 & \fontsize{4pt}{5pt}\selectfont 62 & \fontsize{4pt}{5pt}\selectfont 654.9 \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \fontsize{4pt}{5pt}\selectfont 42.8 & \fontsize{4pt}{5pt}\selectfont 137.5 & \fontsize{4pt}{5pt}\selectfont 654.9 \\
     \textbf{RT-DETR-R50}\textsuperscript{\tiny +}
     & \mapcellSI{0.465}{} & \mapcellSI{0.392}{} & \mapcellSI{0.884}{0.047} & \mapcellSI{0.882}{0.039} & \mapcellSI{0.243}{0.029} & \mapcellSI{0.227}{0.046} & \mapcellSI{0.220}{0.011}
-    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{42.8}{32.0}{25.2} & \effcell{137.5}{89.1}{35.2} & \fpscell{58} & \effcell{654.9}{459.4}{29.8} \\
+    & \fontsize{4pt}{5pt}\selectfont 640 & \effcell{42.8}{32.0}{25.2} & \effcell{137.5}{89.1}{35.2} & \effcell{654.9}{459.4}{29.8} \\
     
     \bottomrule
     \end{tabular}}
@@ -566,31 +575,31 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
   \centering
   \caption{Ablation study on YOLO-style architectures.}
   \label{tab:ablation}
-  \setlength{\tabcolsep}{3.5pt}  % 列间距（稍微再大一点）
-  \renewcommand{\arraystretch}{1.75}
-  \fontsize{14pt}{16pt}\selectfont
+  \setlength\tabcolsep{1.0pt}
+  \renewcommand{\arraystretch}{0.82}
+  \fontsize{5pt}{6pt}\selectfont
   \resizebox{\columnwidth}{!}{  % 不再超出列宽，只放大字体
     % 列结构：4个模块列（略小字） + 6个Performance列 + 3个Efficiency列（整体更大字体）
-    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash\LARGE}p{1.2em}}
-      >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
-      >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
-      >{\LARGE}c >{\LARGE}c >{\LARGE}c @{}}
+    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash}p{1.2em}}
+      >{\centering\arraybackslash}p{3.6em} >{\centering\arraybackslash}p{3.6em} >{\centering\arraybackslash}p{6.6em}
+      >{\centering\arraybackslash}p{3.6em} >{\centering\arraybackslash}p{3.6em} >{\centering\arraybackslash}p{6.6em}
+      c c c @{}}
       \toprule
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
-      & \multicolumn{6}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Efficiency}}} \\
+      & \multicolumn{6}{c}{\tiny\textbf{Performance}} & \multicolumn{3}{c}{\centering\tiny\textbf{Efficiency}} \\
       % 补充：Performance和Efficiency下方的横线（精准覆盖对应列）
-      \cmidrule(lr){5-10} \cmidrule(lr){11-13}
+      \cmidrule[0.5pt](lr){5-10} \cmidrule[0.5pt](lr){11-13}
       % 表格第2行：模块列第二个字母 + Val/Test 二级标题 + Efficiency列空
       \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
-      & \multicolumn{3}{c}{{\fontsize{17pt}{19pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{17pt}{19pt}\selectfont\textbf{Test}}} & & & \\
+      & \multicolumn{3}{c}{\tiny\textbf{Val}} & \multicolumn{3}{c}{\tiny\textbf{Test}} & & & \\
       % 补充：Val/Test下方的横线
-      \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+      \cmidrule[0.5pt](lr){5-7} \cmidrule[0.5pt](lr){8-10}
       % 表格第3行：模块列第三个字母 + Val/Test具体指标 + Efficiency具体指标
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
-      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{9pt}{10pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{9pt}{10pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{9pt}{10pt}\selectfont\textbf{Model size/MB}} \\
+      & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Model size/MB}} \\
       \midrule
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
@@ -1151,7 +1160,7 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
   \centering
   \setlength{\tabcolsep}{2pt}
   \renewcommand{\arraystretch}{1.0}
-  \fontsize{8pt}{9pt}\selectfont
+  \fontsize{5pt}{6pt}\selectfont
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}
   >{\centering\arraybackslash}p{0.055\textwidth}
   >{\centering\arraybackslash}p{0.085\textwidth}
@@ -1468,56 +1477,68 @@ where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the 
 
 Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors on VisDrone2019, reporting mAP$_{50}$, small-object AP (AP$_S$), parameters, and GFLOPs.
 
-\clearpage
-\begin{table}[p]
+\begin{table*}[t]
   \centering
   \caption{Comparison with state-of-the-art methods on VisDrone2019.}
   \label{tab:sota_comparison}
-  \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{0.95}
-  \fontsize{12pt}{14pt}\selectfont
+  \setlength{\tabcolsep}{0.1pt}
+  \renewcommand{\arraystretch}{0.82}
+  \setlength{\heavyrulewidth}{0.45pt}
+  \setlength{\lightrulewidth}{0.15pt}
+  \setlength{\cmidrulewidth}{0.15pt}
+  \fontsize{5pt}{6pt}\selectfont
+
   \resizebox{\textwidth}{!}{
-    \begin{tabular}{@{}l *{4}{c} @{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{18em}
+                    *{4}{>{\centering\arraybackslash}p{1.65cm}}@{}}
       \toprule
-      \cellcolor{blue!5}{\textbf{Models}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{mAP50}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{APs}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{8pt}{9pt}\selectfont\textbf{GFLOPs}} \\
+      \rowcolor{blue!5}
+      \textbf{Models}
+      & \fontsize{3.5pt}{4pt}\selectfont\textbf{mAP50}
+      & \fontsize{3.5pt}{4pt}\selectfont\textbf{APs}
+      & \fontsize{3.5pt}{4pt}\selectfont\textbf{Params/M}
+      & \fontsize{3.5pt}{4pt}\selectfont\textbf{GFLOPs} \\
       \midrule
-      \textbf{ATSS-R50-FPN-DyHead} & 0.338 & 16.0 & 38.91 & 110 \\
-      \textbf{GFL} & 0.321 & 16.4 & 32.28 & 206 \\
-      \textbf{TOOD-R50} & 0.338 & 16.2 & 32.04 & 199 \\
-      \textbf{Cascade-RCNN-R50-FPN} & 0.326 & 14.9 & 69.29 & 236 \\
-      \textbf{Faster-RCNN-R50-FPN-CIOU} & 0.329 & 15.5 & 41.39 & 208 \\
-      \textbf{RetinaNet-R50-FPN} & 0.276 & 12.0 & 36.52 & 210 \\
-      \textbf{RT-DETR-R18} & 0.301 & 14.85 & 20.1 & 61.2 \\
 
-      \textbf{YOLOX-Tiny} & 0.278 & 11.6 & 5.035 & 7.578 \\
-      \textbf{YOLOv11-N} & 0.258 & 13.8 & 2.59 & 6.3 \\
-      \textbf{YOLOv11-S} & 0.311 & 14.57 & 9.4 & 21.6 \\
-      \textbf{YOLOV11-M} & 0.353 & 16.13 & 20.0 & 67.7 \\
-      \textbf{YOLOv12-N} & 0.259 & 13.5 & 2.56 & 6.3 \\
-      \textbf{YOLOv12-S} & 0.312 & 15.8 & 9.23 & 21.2 \\
-      \textbf{YOLOv12-M} & 0.336 & 17.4 & 9.23 & 21.2 \\
-      \textbf{YOLOv26-N} & 0.247 & 11.8 & 2.5 & 5.2 \\
-      \textbf{YOLOv26-S} & 0.304 & 14.57 & 10.0 & 20.5 \\
-      \textbf{YOLOv26-M} & 0.365 & 19.15 & 21.8 & 67.9 \\
+      \textbf{\mbox{ATSS-R50-FPN-DyHead}} & 0.338 & 16.0 & 38.91 & 110 \\
+      \textbf{\mbox{GFL}} & 0.321 & 16.4 & 32.28 & 206 \\
+      \textbf{\mbox{TOOD-R50}} & 0.338 & 16.2 & 32.04 & 199 \\
+      \textbf{\mbox{Cascade-RCNN-R50-FPN}} & 0.326 & 14.9 & 69.29 & 236 \\
+      \textbf{\mbox{Faster-RCNN-R50-FPN-CIOU}} & 0.329 & 15.5 & 41.39 & 208 \\
+      \textbf{\mbox{RetinaNet-R50-FPN}} & 0.276 & 12.0 & 36.52 & 210 \\
+      \textbf{\mbox{RT-DETR-R18}} & 0.301 & 14.85 & 20.1 & 61.2 \\
 
-      \textbf{D-Fine-N} & 0.334 & 16.3 & 3.73 & 7.1238 \\
-      \textbf{DEIM-D-Fine-N} & 0.322 & 16.0 & 3.73 & 7.1238 \\
-      \textbf{DEIM-D-Fine-S} & 0.384 & 23.2 & 10.18 & 24.8595 \\
-      \textbf{FBRT-YOLO-N} & 0.265 & 12.2 & 0.8 & 6.7 \\
-      \textbf{FBRT-YOLO-S} & 0.323 & 16.2 & 2.9 & 22.9 \\
-      \textbf{FBRT-YOLO-M} & 0.344 & 17.5 & 7.36 & 58.7 \\
+      \textbf{\mbox{YOLOX-Tiny}} & 0.278 & 11.6 & 5.035 & 7.578 \\
+      \textbf{\mbox{YOLOv11-N}} & 0.258 & 13.8 & 2.59 & 6.3 \\
+      \textbf{\mbox{YOLOv11-S}} & 0.311 & 14.57 & 9.4 & 21.6 \\
+      \textbf{\mbox{YOLOV11-M}} & 0.353 & 16.13 & 20.0 & 67.7 \\
+      \textbf{\mbox{YOLOv12-N}} & 0.259 & 13.5 & 2.56 & 6.3 \\
+      \textbf{\mbox{YOLOv12-S}} & 0.312 & 15.8 & 9.23 & 21.2 \\
+      \textbf{\mbox{YOLOv12-M}} & 0.336 & 17.4 & 9.23 & 21.2 \\
+      \textbf{\mbox{YOLOv26-N}} & 0.247 & 11.8 & 2.5 & 5.2 \\
+      \textbf{\mbox{YOLOv26-S}} & 0.304 & 14.57 & 10.0 & 20.5 \\
+      \textbf{\mbox{YOLOv26-M}} & 0.365 & 19.15 & 21.8 & 67.9 \\
 
-      
-      \midrule
-      \midrule
-      \cellcolor{green!5}{\textbf{DERNet-S}} & \cellcolor{green!5}0.316 & \cellcolor{green!5}15.72 & \cellcolor{green!5}1.3 & \cellcolor{green!5}13.3 \\
-      \cellcolor{green!5}{\textbf{DERNet-M}} & \cellcolor{green!5}0.362 & \cellcolor{green!5}18.40 & \cellcolor{green!5}2.9 & \cellcolor{green!5}29.4 \\
+      \textbf{\mbox{D-Fine-N}} & 0.334 & 16.3 & 3.73 & 7.1238 \\
+      \textbf{\mbox{DEIM-D-Fine-N}} & 0.322 & 16.0 & 3.73 & 7.1238 \\
+      \textbf{\mbox{DEIM-D-Fine-S}} & 0.384 & 23.2 & 10.18 & 24.8595 \\
+      \textbf{\mbox{FBRT-YOLO-N}} & 0.265 & 12.2 & 0.8 & 6.7 \\
+      \textbf{\mbox{FBRT-YOLO-S}} & 0.323 & 16.2 & 2.9 & 22.9 \\
+      \textbf{\mbox{FBRT-YOLO-M}} & 0.344 & 17.5 & 7.36 & 58.7 \\
+
+      \specialrule{0.45pt}{0pt}{0pt}
+      \specialrule{0.15pt}{0.20ex}{0.4ex}
+
+      \rowcolor{green!5}
+      \textbf{\mbox{DERNet-S}} & 0.316 & 15.72 & 1.3 & 13.3 \\
+      \rowcolor{green!5}
+      \textbf{\mbox{DERNet-M}} & 0.362 & 18.40 & 2.9 & 29.4 \\
+
       \bottomrule
     \end{tabular}
   }
-\end{table}
-
-\clearpage
+  \vspace{-0.2cm}
+\end{table*}
 
 
 \clearpage
