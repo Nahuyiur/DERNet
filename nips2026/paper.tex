@@ -557,13 +557,15 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
     \bottomrule
     \end{tabular}}
     \vspace{-0.2cm}
-    \end{table*}
+    \end{table*}  
  \subsection{Datasets and Metrics}
 We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}. \textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
 
-We report both accuracy and efficiency, including precision, recall, mAP50, APs, as well as the number of parameters, GFLOPs, model size, and FPS in the following tables.
- \subsection{Configuration}
- All experiments are conducted on an NVIDIA A100 GPU with \textbf{40 GB} VRAM; training hyperparameters for all four architectures are summarized in Appendix~\ref{sec:appendix_h_training_configs}, Tables~\ref{tab:config} and \ref{tab:training_configs}.
+We report both accuracy and efficiency, including precision, recall, mAP50, APs, as well as the number of parameters, GFLOPs, and model size in the following tables.
+
+\subsection{Configuration}
+Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU with \textbf{40 GB} VRAM; training hyperparameters for all four architectures are summarized in Appendix~\ref{sec:appendix_h_training_configs}, Tables~\ref{tab:config} and \ref{tab:training_configs}. 
+For inference-speed evaluation, FPS is measured on both NVIDIA A100 and NVIDIA Jetson Nano with batch size 1 after warm-up iterations, using the same input resolution as the corresponding accuracy evaluation; detailed hardware configurations are provided in Appendix~\ref{sec:appendix_h_training_configs}.
 
 %%---------------------
 \section{Main Results}
@@ -696,6 +698,48 @@ We report both accuracy and efficiency, including precision, recall, mAP50, APs,
 \subsection{Comparison with State-of-the-art}
 We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison} (Appendix~\ref{sec:appendix_sota}). DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our design.
 
+\subsection{Real-world Inference Efficiency}
+
+We further evaluate real-world inference throughput on both server-grade and
+edge hardware, with the hardware configurations summarized in Appendix~\ref{sec:appendix_h_training_configs}. As shown in Table~\ref{tab:fps_efficiency}, DERNet maintains
+competitive FPS while offering a favorable accuracy-efficiency trade-off.
+DERNet-S achieves 162 FPS on NVIDIA A100 and 22 FPS on NVIDIA Jetson Nano with
+only 1.3M parameters and 13.3 GFLOPs. DERNet-M improves the validation
+mAP$_{50}$ to 44.7 while still reaching 134 FPS on A100 and 16 FPS on Jetson
+Nano. These results demonstrate that DERNet's efficiency is not limited to
+static complexity metrics, but also translates to practical deployment speed
+across heterogeneous hardware.
+
+\begin{table*}[t]
+  \centering
+  \caption{
+  Real-world efficiency and accuracy comparison on VisDrone2019 validation set.
+  FPS is evaluated on both NVIDIA A100 GPU and NVIDIA Jetson Nano.
+  }
+  \label{tab:fps_efficiency}
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.08}
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lccccc}
+  \toprule
+  \textbf{Model} 
+  & \textbf{Params/M} 
+  & \textbf{GFLOPs} 
+  & \textbf{VisDrone Val mAP$_{50}$} 
+  & \textbf{FPS on A100} 
+  & \textbf{FPS on Jetson Nano} \\
+  \midrule
+  WDFS-DETR~\cite{liu2025wdfs}   & 19.9  & 53.7  & 47.5 & 117 & 10 \\
+  WCDB-YOLO~\cite{luan2026wcdb}   & 19.8  & 60.1  & 45.5 & 114 & 9  \\
+  FBRT-YOLO-S~\cite{fbrt-yolo} & 2.9   & 22.9  & 42.4 & 143 & 22 \\
+  D-FINE-S~\cite{peng2024dfine}    & 10.18 & 24.86 & 45.4 & 140 & 20 \\
+  \midrule
+  \textbf{DERNet-S} & \textbf{1.3} & \textbf{13.3} & \textbf{39.8} & \textbf{162} & \textbf{22} \\
+  \textbf{DERNet-M} & \textbf{2.9} & \textbf{29.4} & \textbf{44.7} & \textbf{134} & \textbf{16} \\
+  \bottomrule
+  \end{tabular}
+  }
+\end{table*}
 
 %---------------------
 \section{Analyses and Discussion}
@@ -748,25 +792,11 @@ We analyze high-frequency preservation across stages on VisDrone2019 and TinyPer
 
 We present DER, a unified frequency-guided operator interface for small-object detection, and show that its stage-specific instantiations (WDG/LGE/FDHead) improve accuracy-efficiency trade-offs across heterogeneous detectors. By decoupling feature modeling from resolution reduction in the backbone, neck, and head, DER provides a plug-and-play abstraction that consistently boosts small-object AP across four benchmarks without expensive architectural overhauls. DERNet delivers cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}) while using substantially fewer parameters.
 
-While parameter- and FLOP-efficient, some configurations exhibit lower FPS, likely due to reduced parallelism from less GPU-friendly operator patterns. Moreover, cases such as severely occluded, tightly clustered, or extremely small targets remain challenging (Appendix~\ref{sec:appendix_g_error_analysis}, Fig.~\ref{fig:qualitative_analysis}).
+While cases such as severely occluded, tightly clustered, or extremely small targets remain challenging (Appendix~\ref{sec:appendix_g_error_analysis}, Fig.~\ref{fig:qualitative_analysis}).
 
 Future work will pursue system-aware implementations (e.g., operator fusion, re-parameterization, and kernel-level optimization) to better align DER-style modules with modern accelerators, and extend frequency-guided representation learning to broader \textbf{small-object-dense} vision tasks such as instance segmentation, tracking, and counting. We also view DER as a step toward a more principled spectral theory of detection, where architectural choices can be compared and optimized directly in terms of how they preserve, re-distribute, or destroy high-frequency evidence.
 %----------------------这个地方是热力图
 
-
-
-
-
-
-%---------------------Impact Statement (required)
-\clearpage
-\section*{Impact Statement}
-
-This work focuses on advancing representation learning for small object detection through frequency-guided feature modeling. The proposed framework and modules are generic, architecture-agnostic components intended to improve the efficiency and robustness of visual perception systems, and do not introduce new data sources, behavioral policies, or application-specific decision logic.
-
-Potential downstream applications of improved small object detection include areas such as robotics, remote sensing, and autonomous perception. However, the societal impact of such systems is determined primarily by their deployment context and governing policies rather than by the feature representation techniques studied in this paper. As a methodological contribution, this work does not prescribe or advocate any particular application domain.
-
-We do not foresee inherent negative societal consequences arising uniquely from the proposed approach. As with all computer vision systems, responsible use, including compliance with privacy, safety, and regulatory considerations, remains the responsibility of system developers and practitioners deploying these models in real-world settings.
 
 %---------------------添加参考文献
 \clearpage
@@ -1127,8 +1157,9 @@ Fig.~\ref{fig:qualitative_analysis} reveals several challenging scenarios in sma
 \section{Appendix H: Training Configurations for Other Architectures}
 \label{sec:appendix_h_training_configs}
 
-Table~\ref{tab:config} summarizes the configuration of experiment environments. And
-Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models, ensuring a fair and comparable experimental setup across all models.
+Table~\ref{tab:config} summarizes the configuration of experiment environments and A100-side FPS measurement. 
+Table~\ref{tab:jetson_config} summarizes the edge hardware used for Jetson Nano FPS evaluation
+And Table~\ref{tab:training_configs} summarizes the training hyperparameters used for PP-PicoDet, RTMDet-R2, and RT-DETR models, ensuring a fair and comparable experimental setup across all models.
 
 \begin{table}[H]
   \centering
@@ -1149,6 +1180,30 @@ Table~\ref{tab:training_configs} summarizes the training hyperparameters used fo
       Language         & Python 3.10.14 \\
       Frame            & PyTorch 2.1.0 \\
       CUDA Version     & 12.6 \\
+      \bottomrule
+  \end{tabular}
+  \vspace{-1mm}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Configuration of Edge Inference Environment.}
+  \label{tab:jetson_config}
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.05}
+  \fontsize{9pt}{10.5pt}\selectfont
+  \begin{tabular}{@{}l p{0.70\textwidth}@{}}
+      \toprule
+      \rowcolor{blue!5}\textbf{Environment} & \textbf{Parameter} \\
+      \midrule
+      Device           & NVIDIA Jetson Nano \\
+      CPU              & Quad-core ARM Cortex-A57 MPCore processor \\
+      GPU              & NVIDIA Maxwell architecture with 128 NVIDIA CUDA cores \\
+      Memory           & 4 GB 64-bit LPDDR4, 1600 MHz \\
+      Memory Bandwidth & 25.6 GB/s \\
+      Storage          & microSD card \\
+      Software Stack   & NVIDIA JetPack SDK \\
+      Frame            & PyTorch \\
       \bottomrule
   \end{tabular}
   \vspace{-1mm}
@@ -1722,6 +1777,9 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
  
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\clearpage
+\input{checklist.tex}
 
 \end{document}
 
