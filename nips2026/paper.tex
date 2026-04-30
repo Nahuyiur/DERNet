@@ -24,6 +24,7 @@
 \usepackage{url}
 \usepackage{amsfonts}
 \usepackage{nicefrac}
+\PassOptionsToPackage{numbers, compress}{natbib}
 \usepackage{neurips_2026}
 \usepackage{hyperref}
 
@@ -1739,7 +1740,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
   but also \emph{where and how} it is integrated across stages.
 
 
-  \clearpage
+\clearpage
 \section{Appendix N: Per-Class Performance Visualization}
 \label{sec:appendix_j_perclass}
 
@@ -1773,8 +1774,97 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 \caption{Per-class performance comparison on Dotav1 validation set.}
 \label{fig:perclass_dotav1}
 \end{figure}
-  
- 
+
+
+\section{Appendix O: Dataset-dependent Benefit Analysis}
+\label{sec:appendix_dataset_benefit}
+
+The dataset-dependent trend in Table~\ref{tab:across_arch} supports DER's
+spectral motivation. As shown in Fig.~\ref{fig:dataset_distribution_overall} and
+Fig.~\ref{fig:dataset_distribution_category}, DER yields
+the largest gains in information-starved scenes with extremely small, dense, or
+low-contrast targets, such as TinyPerson and distant crowded regions in
+VisDrone2019, where fragile high-frequency cues are easily lost. For semantically
+richer objects, such as UAVDT vehicles and DOTAv1 planes/ships, baselines already
+capture reliable low-frequency semantics, so DER mainly provides boundary
+refinement and yields moderate but consistent gains. Thus, DER is most beneficial
+when spectral degradation is the dominant bottleneck, while remaining robust
+across easier regimes.
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1.2pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{c c}
+\includegraphics[width=0.42\textwidth]{images/distribution/overall-vis.png} &
+\includegraphics[width=0.42\textwidth]{images/distribution/overall-tp.png} \\
+\includegraphics[width=0.42\textwidth]{images/distribution/overall-uavdt.png} &
+\includegraphics[width=0.42\textwidth]{images/distribution/overall-dotav1.png} \\
+\end{tabular}
+\caption{Dataset-dependent overall distribution comparison across four benchmarks.}
+\label{fig:dataset_distribution_overall}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1.2pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{c c}
+\includegraphics[width=0.42\textwidth]{images/distribution/category-vis.png} &
+\includegraphics[width=0.42\textwidth]{images/distribution/category-tp.png} \\
+\includegraphics[width=0.42\textwidth]{images/distribution/category-uavdt.png} &
+\includegraphics[width=0.42\textwidth]{images/distribution/category-dotav1.png} \\
+\end{tabular}
+\caption{Dataset-dependent category distribution comparison across four benchmarks.}
+\label{fig:dataset_distribution_category}
+\end{figure*}
+
+\section{Appendix P:Fixed versus Learnable Log-Gabor Filters}
+\label{sec:appendix_fixed_learnable_loggabor}
+
+Fixed Log-Gabor filters preserve the intended zero-DC, frequency-selective
+bandpass prior for directional high-frequency recovery. Making them learnable
+removes this guarantee and can make the filters drift toward dataset-specific
+spatial texture templates, effectively degenerating into unconstrained depthwise
+convolutions. As shown in Table~\ref{tab:learnable_loggabor}, learnable filters
+bring no measurable GFLOPs increase, but increase parameters, cause a large
+module-level parameter surge, and consistently reduce mAP$_{50}$. This supports
+our fixed-filter design for preserving spectral integrity and parameter efficiency.
+
+\begin{table}[t]
+\centering
+\caption{
+Fixed versus learnable Log-Gabor filters on VisDrone2019 val. $K$ and $S$ denote
+orientations and scales. Learnable filters increase module parameters but
+consistently degrade mAP$_{50}$, supporting the fixed LGE design.
+}
+\label{tab:learnable_loggabor}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\fontsize{9pt}{10.5pt}\selectfont
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\rowcolor{blue!5}
+\textbf{Configuration} 
+& \textbf{Total Params} 
+& \textbf{LGE Module Params} 
+& \textbf{Inference GFLOPs} 
+& \textbf{mAP$_{50}$} \\
+\rowcolor{blue!5}
+\textbf{Fixed to Learnable}
+& \textbf{Increase}
+& \textbf{Surge}
+& \textbf{Increase}
+& \textbf{Change} \\
+\midrule
+$K=1, S=2$ & $+0.045$M & $+115\%$ to $+276\%$ & $+0.0$ & $-0.004$ \\
+$K=2, S=1$ & $+0.045$M & $+115\%$ to $+276\%$ & $+0.0$ & $-0.006$ \\
+$K=2, S=2$ & $+0.090$M & $+142\%$ to $+448\%$ & $+0.0$ & $-0.007$ \\
+\bottomrule
+\end{tabular}
+\vspace{-1mm}
+\end{table}
+
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
