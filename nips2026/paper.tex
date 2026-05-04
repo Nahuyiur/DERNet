@@ -278,15 +278,19 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
         \hfill
         \begin{minipage}[t]{0.50\linewidth}
           \vspace{0pt}
+          \algbox{cyan!8}{\textbf{DER interface:}}\par\vspace{1.2ex}
           \algbox{cyan!8}{
-            \textbf{DER interface:}\par\vspace{1.2ex}
             \hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$\par
-            \algcomment{decompose into low/high-frequency}\par\vspace{1.5ex}
+            \algcomment{decompose into low/high-frequency}
+          }\par\vspace{1.5ex}
+          \algbox{cyan!8}{
             \hspace{1.0em}$\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$, $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$\par\vspace{0.5ex}
-            \algcomment{stage-specific enhancement}\par\vspace{1.5ex}
+            \algcomment{stage-specific enhancement}
+          }\par\vspace{1.5ex}
+          \algbox{cyan!8}{
             \hspace{1.0em}$\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$\par\vspace{0.5ex}
-            \algcomment{reconstruct enhanced feature}\par\vspace{1.2ex}
-          }
+            \algcomment{reconstruct enhanced feature}
+          }\par\vspace{1.2ex}
         \end{minipage}
         \STATE \algbox{blue!6}{\textbf{Backbone module (WDG).}}
         \STATE \algbox{blue!6}{$\{\mathbf{C}_\ell\} \leftarrow \mathcal{B}(\mathbf{I})$ \COMMENT{compute backbone features}}
