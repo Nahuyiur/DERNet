@@ -738,36 +738,45 @@ We analyze high-frequency preservation across stages on VisDrone2019 and TinyPer
   \label{fig:frequency_ratio}
   \vspace{-0.7cm}
 \end{figure}
-\begin{figure}[b]
+\begin{figure*}[b]
   \centering
   \setlength{\tabcolsep}{0pt}%
   \renewcommand{\arraystretch}{0}%
   \fontsize{5pt}{6pt}\selectfont
-  \begin{tabular}{@{}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{}}
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/gt_vis_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_vis_baseline.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_vis_improved.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/e_feature_shallow_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/f_feature_deep_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/g_spectrum_shallow_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/h_spectrum_deep_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_vis_baseline_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_vis_improved_clip.png} \\
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/gt_tp_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_tp_baseline.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_tp_improved.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/e_feature_shallow_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/f_feature_deep_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/g_spectrum_shallow_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/h_spectrum_deep_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_tp_baseline_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_tp_improved_clip.png} \\[0.7ex]
-  \textbf{GT} & \textbf{Heatmaps (Baseline)} & \textbf{Heatmaps (DERNet-S)} & \textbf{Feature (Baseline)} & \textbf{Feature (DERNet-S)} & \textbf{Spectrum (Baseline)} & \textbf{Spectrum (DERNet-S)} & \textbf{Results (Baseline)} & \textbf{Results (DERNet-S)} \\
+  \newcommand{\visw}{0.111111\textwidth}%
+  \begin{tabular}{@{}*{9}{c}@{}}
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/gt_vis_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_vis_baseline.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_vis_improved.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/e_feature_shallow_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/f_feature_deep_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/g_spectrum_shallow_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/h_spectrum_deep_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_vis_baseline_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_vis_improved_clip.png} \\
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/gt_tp_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_tp_baseline.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_tp_improved.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/e_feature_shallow_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/f_feature_deep_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/g_spectrum_shallow_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/h_spectrum_deep_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_tp_baseline_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_tp_improved_clip.png} \\[0.7ex]
+  \parbox[t]{\visw}{\centering\textbf{GT}} &
+  \parbox[t]{\visw}{\centering\textbf{Heatmaps\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Heatmaps\\(DERNet-S)}} &
+  \parbox[t]{\visw}{\centering\textbf{Feature\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Feature\\(DERNet-S)}} &
+  \parbox[t]{\visw}{\centering\textbf{Spectrum\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Spectrum\\(DERNet-S)}} &
+  \parbox[t]{\visw}{\centering\textbf{Results\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Results\\(DERNet-S)}} \\
   \end{tabular}
   \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
   \label{fig:visualization}
   \vspace{-0.7cm}
-\end{figure}
+\end{figure*}
 %-------------Done
 \section{Conclusion}
 
@@ -1651,7 +1660,6 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
 \end{table}
 
 
-\clearpage
 \section{Appendix N: Comparison of Frequency-Domain Methods in Object Detection}
 \label{sec:appendix_l_comparison}
 
@@ -1794,7 +1802,6 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
   but also \emph{where and how} it is integrated across stages.
 
 
-\clearpage
 \section{Appendix O: Per-Class Performance Visualization}
 \label{sec:appendix_j_perclass}
 
