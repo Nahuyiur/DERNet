@@ -208,7 +208,7 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
     \centering
     \includegraphics[width=0.9\textwidth]{framework.pdf}
     %\vspace{-0.2cm}
-    \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
+    \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are preserved and amplified across the entire feature stream.}
     \label{fig:framework}
     \vspace{-0.5cm}
     \end{figure}
@@ -1559,31 +1559,31 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
       & \fontsize{7pt}{8pt}\selectfont\textbf{GFLOPs} \\
       \midrule
 
-      \textbf{\mbox{ATSS-R50-FPN-DyHead}} & 0.338 & 16.0 & 38.91 & 110 \\
-      \textbf{\mbox{GFL}} & 0.321 & 16.4 & 32.28 & 206 \\
-      \textbf{\mbox{TOOD-R50}} & 0.338 & 16.2 & 32.04 & 199 \\
-      \textbf{\mbox{Cascade-RCNN-R50-FPN}} & 0.326 & 14.9 & 69.29 & 236 \\
-      \textbf{\mbox{Faster-RCNN-R50-FPN-CIOU}} & 0.329 & 15.5 & 41.39 & 208 \\
-      \textbf{\mbox{RetinaNet-R50-FPN}} & 0.276 & 12.0 & 36.52 & 210 \\
+      \textbf{\mbox{ATSS-R50-FPN-DyHead}} & 0.338 & 16.0 & 38.9 & 110.0 \\
+      \textbf{\mbox{GFL}} & 0.321 & 16.4 & 32.3 & 206.0 \\
+      \textbf{\mbox{TOOD-R50}} & 0.338 & 16.2 & 32.0 & 199.0 \\
+      \textbf{\mbox{Cascade-RCNN-R50-FPN}} & 0.326 & 14.9 & 69.3 & 236.0 \\
+      \textbf{\mbox{Faster-RCNN-R50-FPN-CIOU}} & 0.329 & 15.5 & 41.4 & 208.0 \\
+      \textbf{\mbox{RetinaNet-R50-FPN}} & 0.276 & 12.0 & 36.5 & 210.0 \\
       \textbf{\mbox{RT-DETR-R18}} & 0.301 & 14.85 & 20.1 & 61.2 \\
 
-      \textbf{\mbox{YOLOX-Tiny}} & 0.278 & 11.6 & 5.035 & 7.578 \\
-      \textbf{\mbox{YOLOv11-N}} & 0.258 & 13.8 & 2.59 & 6.3 \\
+      \textbf{\mbox{YOLOX-Tiny}} & 0.278 & 11.6 & 5.0 & 7.6 \\
+      \textbf{\mbox{YOLOv11-N}} & 0.258 & 13.8 & 2.6 & 6.3 \\
       \textbf{\mbox{YOLOv11-S}} & 0.311 & 14.57 & 9.4 & 21.6 \\
       \textbf{\mbox{YOLOV11-M}} & 0.353 & 16.13 & 20.0 & 67.7 \\
-      \textbf{\mbox{YOLOv12-N}} & 0.259 & 13.5 & 2.56 & 6.3 \\
-      \textbf{\mbox{YOLOv12-S}} & 0.312 & 15.8 & 9.23 & 21.2 \\
-      \textbf{\mbox{YOLOv12-M}} & 0.336 & 17.4 & 9.23 & 21.2 \\
+      \textbf{\mbox{YOLOv12-N}} & 0.259 & 13.5 & 2.6 & 6.3 \\
+      \textbf{\mbox{YOLOv12-S}} & 0.312 & 15.8 & 9.2 & 21.2 \\
+      \textbf{\mbox{YOLOv12-M}} & 0.336 & 17.4 & 9.2 & 21.2 \\
       \textbf{\mbox{YOLOv26-N}} & 0.247 & 11.8 & 2.5 & 5.2 \\
       \textbf{\mbox{YOLOv26-S}} & 0.304 & 14.57 & 10.0 & 20.5 \\
       \textbf{\mbox{YOLOv26-M}} & 0.365 & 19.15 & 21.8 & 67.9 \\
 
-      \textbf{\mbox{D-Fine-N}} & 0.334 & 16.3 & 3.73 & 7.1238 \\
-      \textbf{\mbox{DEIM-D-Fine-N}} & 0.322 & 16.0 & 3.73 & 7.1238 \\
-      \textbf{\mbox{DEIM-D-Fine-S}} & 0.384 & 23.2 & 10.18 & 24.8595 \\
+      \textbf{\mbox{D-Fine-N}} & 0.334 & 16.3 & 3.7 & 7.1 \\
+      \textbf{\mbox{DEIM-D-Fine-N}} & 0.322 & 16.0 & 3.7 & 7.1 \\
+      \textbf{\mbox{DEIM-D-Fine-S}} & 0.384 & 23.2 & 10.2 & 24.9 \\
       \textbf{\mbox{FBRT-YOLO-N}} & 0.265 & 12.2 & 0.8 & 6.7 \\
       \textbf{\mbox{FBRT-YOLO-S}} & 0.323 & 16.2 & 2.9 & 22.9 \\
-      \textbf{\mbox{FBRT-YOLO-M}} & 0.344 & 17.5 & 7.36 & 58.7 \\
+      \textbf{\mbox{FBRT-YOLO-M}} & 0.344 & 17.5 & 7.4 & 58.7 \\
 
       \specialrule{0.45pt}{0pt}{0pt}
       \specialrule{0.15pt}{0.20ex}{0.4ex}
