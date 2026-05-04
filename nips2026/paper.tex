@@ -8,6 +8,9 @@
 \usepackage{graphicx}
 \graphicspath{{images/}}
 \usepackage{subcaption}
+% Subfigure refs as ``1(a)'' / ``1(b)'' (not ``1a'' / ``1b''); avoid double parentheses in sub-captions.
+\captionsetup[subfigure]{labelformat=simple, margin=0pt}
+\renewcommand\thesubfigure{(\alph{subfigure})}
 \usepackage{float}
 \usepackage{booktabs} % for professional tables
 \usepackage[table]{xcolor}
@@ -142,7 +145,7 @@ To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral
 %-------------------
 Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels)\cite{lin2014microsoft}. We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
 
-As shown in Fig.~\ref{fig:frequency}, high-frequency components dominate tiny objects yet decay rapidly after downsampling and fusion, leading to \textbf{compounding spectral degradation} across the \textbf{backbone}, \textbf{neck}, and \textbf{head} stages of the detection pipeline.
+As illustrated in Fig.~\ref{fig:frequency}, high-frequency components dominate tiny objects yet decay rapidly after downsampling and fusion, leading to \textbf{compounding spectral degradation} across the \textbf{backbone}, \textbf{neck}, and \textbf{head} stages of the detection pipeline.
 
 (i) In the \textbf{backbone}, strided downsampling is rarely anti-aliased, which induces spectral aliasing and mixes attenuated high-frequency cues into low-frequency components, causing contaminated features that propagate downstream \cite{zhang2019shiftinvariant};
 (ii) in the \textbf{neck}, multi-scale fusion (e.g., summation/concatenation) further favors dominant low-frequency semantics, diluting the already fragile detail residuals;
@@ -150,10 +153,36 @@ and (iii) in the \textbf{head}, box regression operates on over-smoothed represe
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.9\columnwidth]{frequency.pdf}
-  \caption{\textbf{Motivation of frequency-domain bias in small-object detection.} High-frequency energy ratio (HF/total) across object scales, where HF is defined by 2D FFT components whose radial distance from the spectrum center exceeds 33\% of the maximum radius.}
-  \label{fig:frequency}
-  \vspace{-0.7cm}
+  \captionsetup[subfigure]{skip=2pt,font=footnotesize}
+
+  \begin{subfigure}[t]{0.495\columnwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      trim=5 5 5 5,
+      clip
+    ]{frequency.pdf}
+    \caption{HF ratio vs.\ object scale.}
+    \label{fig:frequency}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.495\columnwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      trim=8 8 8 8,
+      clip
+    ]{comparison_new.png}
+    \caption{DERNet vs.\ SOTA (VisDrone2019).}
+    \label{fig:comparison}
+  \end{subfigure}
+
+  \caption{\textbf{(a) Motivation of frequency-domain bias in small-object detection.}
+  High-frequency energy ratio (HF/total) across object scales, where HF is defined by
+  2D FFT components whose radial distance from the spectrum center exceeds 33\% of the maximum radius.
+  \textbf{(b) Performance comparison} of DERNet with state-of-the-art methods on the
+  VisDrone2019 test set.}
+  \vspace{-0.55cm}
 \end{figure}
 
 This motivates a \textbf{key question}: \emph{can we preserve and reinject \textbf{stage-specific spectral cues} \emph{without spatial upscaling}, while remaining \textbf{plug-and-play across detector architectures}?}
@@ -193,13 +222,6 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
 \end{itemize}
 %\vspace{-0.5cm}
 \noindent\textbf{Core code for our paper is available at https://anonymous.4open.science/r/An-Efficient-Frequency-Guided-Feature-Representation-Learner-for-Small-Object-Detection-F425.}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\columnwidth]{comparison_new.png}
-\caption{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.}
-\label{fig:comparison}
-\vspace{-0.05cm}
-\end{figure}
 
 %---------------------Done
 
@@ -232,13 +254,7 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
   
   Despite these advances, existing designs remain \emph{task- or component-specific}—often restricted to classification backbones or fusion layers. Critically, they typically overlook the stage-dependent nature of frequency perception (i.e., the varying spectral needs across the architecture) and lack mechanisms to explicitly decouple and differentially process low- versus high-frequency components, even in recent frequency-aware detection frameworks \cite{chen2026freq-detr}. We bridge this gap with a \textbf{stage-aware} frequency-guided operator that is compatible with heterogeneous detectors.
 
-  \begin{figure}[t]
-    \centering
-    \includegraphics[width=\textwidth]{WDG.pdf}
-    \caption{\textbf{Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection.}
-    \label{fig:wdg}
-    \vspace{-0.5cm}
-    \end{figure}
+
     \begin{algorithm}[ht]
       \caption{DER insertion across the architecture.}
       \label{alg:der_insertion}
@@ -308,6 +324,42 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
       \endgroup
       \end{algorithm}
 
+      \begin{figure}[t]
+        \centering
+        \captionsetup[subfigure]{skip=1pt,font=footnotesize}
+      
+        \begin{subfigure}[t]{\textwidth}
+          \centering
+          \includegraphics[width=0.9\linewidth,trim=40 5 5 5,clip]{WDG.pdf}
+          \caption{Wavelet-Difference Gate (WDG).}
+          \label{fig:wdg}
+        \end{subfigure}
+        \vspace{-0.5mm}
+      
+        \begin{subfigure}[t]{\textwidth}
+          \centering
+          \includegraphics[width=0.9\linewidth,trim=5 5 15 5,clip]{LGE-W.pdf}
+          \caption{Log-Gabor Enhancer (LGE) and WTConv variant (LGE-W).}
+          \label{fig:lge}
+        \end{subfigure}
+        \vspace{-0.5mm}
+      
+        \begin{subfigure}[t]{\textwidth}
+          \centering
+          \includegraphics[width=0.9\linewidth,trim=5 5 5 5,clip]{FDHead.pdf}
+          \caption{Frequency-Driven Head (FDHead).}
+          \label{fig:fdhead}
+        \end{subfigure}
+      
+        \caption{\textbf{Stage-specific DER instantiations.}
+        \textbf{(a) Architecture of the Wavelet-Difference Gate (WDG).}
+        WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection.
+        \textbf{(b) Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).}
+        LGE captures directional high-frequency residuals via Log-Gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.
+        \textbf{(c) Architecture of the Frequency-Driven Head (FDHead).}}
+        \label{fig:der_modules}
+        \vspace{-0.5cm}
+      \end{figure}
 
 \section{Method}
 
@@ -389,22 +441,7 @@ We keep the original HF subbands unchanged and reconstruct via inverse Haar tran
 \end{equation}
 A residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$ is applied when channels match. All refinement operates at $\frac{H}{2}{\times}\frac{W}{2}$, adding $<$5\% FLOPs; WDG thus serves as a drop-in bottleneck at high-resolution stages (C2/C3) where small objects occupy the largest relative area.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.9\columnwidth]{LGE-W.pdf}
-  \caption{\textbf{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.}
-  \label{fig:lge}
-  \vspace{-0.05cm}
-  \end{figure}
 \subsection{Log-Gabor enhancer (LGE) and WTConv variant (LGE-W)}
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.9\textwidth]{FDHead.pdf}
-  \caption{Architecture of the Frequency-Driven Head (FDHead).}
-  \label{fig:fdhead}
-  \vspace{-0.5cm}
-  \end{figure}
-
 
 \noindent\textbf{Design rationale.}  
 Top-down fusion averages out orientation-specific high-frequency components, diluting the directional edge cues that small objects rely on for discrimination. LGE restores this lost anisotropy by decomposing features with Log-Gabor filter bank and re-weighting orientations via learnable importance, amplifying boundary-aligned responses before downstream processing (Fig.~\ref{fig:lge}).
