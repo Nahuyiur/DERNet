@@ -249,23 +249,45 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
       \setlength{\parsep}{0pt}
       \setlength{\topsep}{0pt}
       \setlength{\partopsep}{0pt}
-      \setlength{\fboxsep}{1.2pt}
-      \newcommand{\algbox}[2]{\colorbox{#1}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{#2}}}
+      \setlength{\fboxsep}{1.5pt}
+      \setlength{\tabcolsep}{0pt}
+      \renewcommand{\arraystretch}{1.06}
+      \newcommand{\algbox}[2]{\colorbox{#1}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}}
+      \newcommand{\algcomment}[1]{\hspace{1.0em}{\textit{\{#1\}}}}
       \begin{algorithmic}
-        \STATE \algbox{black!4}{\textbf{Input:} image $\mathbf{I}$; detector $(\mathcal{B},\mathcal{N},\mathcal{H})$}
-        \STATE \algbox{black!4}{\textbf{Output:} enhanced prediction $\widehat{\mathbf{Y}}$}
-        \STATE \algbox{gray!10}{\textbf{Definitions:}}
-        \STATE \algbox{gray!10}{\hspace{1.0em}$\mathcal{B}$: backbone,\; $\mathcal{N}$: neck,\; $\mathcal{H}$: detection head}
-        \STATE \algbox{gray!10}{\hspace{1.0em}$\{\mathbf{C}_\ell\}$: backbone feature maps,\; $\{\mathbf{P}_\ell\}$: neck feature maps}
-        \STATE \algbox{gray!10}{\hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})$: low/high-frequency components of a generic feature $\mathbf{X}$}
-        \STATE \algbox{yellow!10}{\textbf{Goals:}}
-        \STATE \algbox{yellow!10}{\hspace{1.0em}backbone: anti-aliasing and low-frequency cleaning before stride}
-        \STATE \algbox{yellow!10}{\hspace{1.0em}neck: directional high-frequency residual recovery before fusion smoothing}
-        \STATE \algbox{yellow!10}{\hspace{1.0em}head: boundary-aligned regression gain at the finest level}
-        \STATE \algbox{cyan!8}{\textbf{DER interface:}}
-        \STATE \algbox{cyan!8}{\hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$ \COMMENT{decompose into low/high-frequency}}
-        \STATE \algbox{cyan!8}{\hspace{1.0em}$\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$, $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$ \COMMENT{stage-specific enhancement}}
-        \STATE \algbox{cyan!8}{\hspace{1.0em}$\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$ \COMMENT{reconstruct enhanced feature}}
+        \STATE \algbox{black!4}{
+          \textbf{Input:} image $\mathbf{I}$; detector $(\mathcal{B},\mathcal{N},\mathcal{H})$\par
+          \textbf{Output:} enhanced prediction $\widehat{\mathbf{Y}}$
+        }
+        \STATE \begin{minipage}[t]{0.48\linewidth}
+          \vspace{0pt}
+          \algbox{gray!10}{
+            \textbf{Definitions:}\par
+            \hspace{1.0em}$\mathcal{B}$: backbone,\; $\mathcal{N}$: neck,\; $\mathcal{H}$: detection head\par
+            \hspace{1.0em}$\{\mathbf{C}_\ell\}$: backbone feature maps,\; $\{\mathbf{P}_\ell\}$: neck feature maps\par
+            \hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})$: low/high-frequency components\par
+            \hspace{1.0em}of a generic feature $\mathbf{X}$
+          }\par\vspace*{2pt}
+          \algbox{yellow!10}{
+            \textbf{Goals:}\par
+            \hspace{1.0em}backbone: anti-aliasing and low-frequency cleaning before stride\par
+            \hspace{1.0em}neck: directional high-frequency residual recovery before fusion smoothing\par
+            \hspace{1.0em}head: boundary-aligned regression gain at the finest level
+          }
+        \end{minipage}%
+        \hfill
+        \begin{minipage}[t]{0.50\linewidth}
+          \vspace{0pt}
+          \algbox{cyan!8}{
+            \textbf{DER interface:}\par\vspace{1.2ex}
+            \hspace{1.0em}$(\mathbf{X}_{L},\mathbf{X}_{H})\leftarrow\mathcal{D}(\mathbf{X})$\par
+            \algcomment{decompose into low/high-frequency}\par\vspace{1.5ex}
+            \hspace{1.0em}$\mathbf{X}_{L}^{+}\leftarrow\mathcal{E}_{L}(\mathbf{X}_{L})$, $\mathbf{X}_{H}^{+}\leftarrow\mathcal{E}_{H}(\mathbf{X}_{H})$\par\vspace{0.5ex}
+            \algcomment{stage-specific enhancement}\par\vspace{1.5ex}
+            \hspace{1.0em}$\mathbf{X}^{+}\leftarrow\mathcal{R}(\mathbf{X}_{L}^{+},\mathbf{X}_{H}^{+})$\par\vspace{0.5ex}
+            \algcomment{reconstruct enhanced feature}\par\vspace{1.2ex}
+          }
+        \end{minipage}
         \STATE \algbox{blue!6}{\textbf{Backbone module (WDG).}}
         \STATE \algbox{blue!6}{$\{\mathbf{C}_\ell\} \leftarrow \mathcal{B}(\mathbf{I})$ \COMMENT{compute backbone features}}
         \FOR{each high-resolution bottleneck $\mathbf{C}_\ell$}
