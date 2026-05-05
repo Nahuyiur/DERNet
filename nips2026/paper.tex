@@ -292,7 +292,7 @@ WDG/LGE/FDHead should be read as stage-specific realizations of this DER interfa
 
 
 \noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
-We instantiate DER under two verifiable principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, i.e., the decomposition isolates boundary-aligned responses instead of amplifying global textures; and \emph{(ii) low-cost reinjection compatibility}, i.e., the enhanced signals can be injected through invertible reconstruction or re-parameterizable blocks with negligible inference overhead. It is therefore reasonable that $\mathcal{D}$ differs across stages: wavelets (invertible, local, multi-resolution) support reconstruction and energy-based confidence for repeated use in the backbone/head, while Log-Gabor filters (zero-DC, orientation-selective, fixed kernels) better match the neck’s role of restoring anisotropic residuals that fusion tends to average out. Appendix~\ref{sec:der_insertion} summarizes the insertion procedure.
+We instantiate DER under two principles (Appendix~\ref{sec:appendix_d_frequency_choice}): \emph{(i) directional spectral selectivity}, decomposition isolates boundary-aligned responses, not global texture amplification; \emph{(ii) low-cost reinjection compatibility}, enhanced signals can be injected via invertible reconstruction or re-parameterizable blocks with negligible overhead. Thus, $\mathcal{D}$ varies across stages: invertible, local, multi-resolution wavelets support reconstruction/energy-based confidence for backbone/head reuse, while zero-DC, orientation-selective Log-Gabor filters better fit the neck’s role of restoring anisotropic residuals averaged out by fusion. Appendix~\ref{sec:der_insertion} summarizes the insertion procedure.
 
 \noindent\textbf{Design intuition (Operational Decoupling).}  
 DER structurally decouples feature modeling from resolution reduction by intervening \emph{prior to} stride, fusion, and regression. This allows spectral cues to be explicitly shaped while high-resolution details remain intact, preventing discriminative information from being passively determined or discarded by subsequent irreversible operations.
@@ -308,10 +308,10 @@ The decomposition operator $\mathcal{D}$ adheres to a \textbf{stage-dependent ye
 Backbone bottlenecks are where small object boundaries are most vulnerable: subsequent strided convolutions attenuate high-frequency cues and contaminate low-frequency features with aliased residuals. WDG intervenes at this juncture by \emph{refining the low-frequency subband with an edge-aware operator while using high-frequency subbands as a self-derived gating prior}, thereby reinforcing boundary-relevant regions \emph{before} irreversible resolution reduction (Fig.~\ref{fig:wdg}).
 
 \noindent\textbf{Wavelet decomposition.}  
-WDG projects the input $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$ to a hidden space and applies 2D Haar DWT:
+WDG projects the input $\mathbf{x}$ to a hidden space and applies 2D Haar DWT:
 \begin{equation}
 \label{eq:wdg_proj}
-(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) = \mathrm{DWT}\bigl(f_{1\times 1}(\mathbf{x})\bigr),
+(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) = \mathrm{DWT}\bigl(f_{1\times 1}(\mathbf{x})\bigr),\mathbf{x}\in\mathbb{R}^{C\times H\times W}
 \end{equation}
 yielding a low-freq approximation $\mathbf{x}_{LL}$ and three directional high-freq subbands at half resolution (see Appendix~\ref{sec:appendix_wdg_details}).
 
@@ -321,7 +321,7 @@ The LL subband inherits smoothing bias that suppresses fine gradients critical f
 \label{eq:wdg_repcdc}
 \mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
 \end{equation}
-where $\mathbf{z}=\mathbf{x}_{LL}$. By subtracting the center response, RepCDC embeds a \emph{learned edge detector} into the convolution---unlike standard or depthwise kernels that weight all positions uniformly. This synergizes with the wavelet decomposition: the LL subband provides a denoised canvas free of high-frequency noise, while RepCDC re-injects the gradient information that was attenuated during averaging. At inference, the modified kernel fuses into a single $3{\times}3$ convolution with \textbf{zero additional latency}.
+where $\mathbf{z}=\mathbf{x}_{LL}$. RepCDC embeds a \emph{learned edge detector} into convolution by subtracting the center response, unlike standard/depthwise kernels with uniform weighting. This synergizes with wavelet decomposition: the LL subband provides a denoised canvas free of high-frequency noise, while RepCDC re-injects attenuated gradient information. At inference, the kernel fuses into a single $3{\times}3$ convolution with \textbf{zero additional latency}.
 
 \noindent\textbf{High-frequency gated modulation.}  
 Rather than treating high-frequency subbands as auxiliary features to be fused, WDG repurposes them as a \emph{self-derived attention prior}. We concatenate $\{\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\}$ and project to a scalar gate per location:
@@ -373,7 +373,7 @@ Given $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, we apply a fixed Log-Gabor 
 where $\mathbf{g}_{s,k}$ is a non-learnable kernel indexed by scale $s$ and orientation $k$ (see Appendix~\ref{sec:appendix_lge_details}). Log-Gabor kernels exhibit \emph{zero DC response} and \emph{optimal bandwidth} in the log-frequency domain, making them more robust to scale variation than single-order edge filters (Sobel, Laplacian). Fixed filters make LGE add no learnable filter parameters, preventing memorization of dataset-specific textures.
 
 \noindent\textbf{Learnable aggregation.}
-LGE aggregates the $K{\times}S$ subbands with learnable orientation/scale importance:
+LGE fuses $K{\times}S$ subbands via learnable orientation/scale importance:
 \begin{equation}
 \label{eq:lgn_agg}
 \mathbf{h}^{(c)} = \sum_{s=1}^{S}\sum_{k=1}^{K} \operatorname{softmax}(\boldsymbol{\alpha})_{s}\,\operatorname{softmax}(\boldsymbol{\beta})_{k}\,\mathbf{h}^{(c)}_{s,k},
@@ -386,7 +386,7 @@ where $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R
 We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Appendix~\ref{sec:appendix_e_topk}) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
 
 \noindent\textbf{Wavelet variant (LGE-W).}
-At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the largest area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We therefore replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
+At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the largest area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
 \begin{equation}
 \label{eq:wtconv_main}
 \mathrm{WTConv}(\mathbf{z})=\mathcal{S}_0\mathcal{D}_0(\mathbf{z})+\textstyle\sum_{i=1}^{L}\mathcal{S}_i\,\mathrm{IDWT}_i(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z})))\,.
@@ -398,7 +398,7 @@ where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are le
 
  
 \noindent\textbf{Design rationale.}  
-FDHead extends the frequency-guided paradigm to the detection head by using wavelet subband energy as a \emph{boundary-confidence prior}: high-frequency magnitude indicates where edges are sharp, and we amplify box predictions at those locations while leaving classification untouched. This injects a boundary-sensitive bias into regression without adding frequency transforms to the dense prediction path (Fig.~\ref{fig:fdhead}).
+FDHead extends the frequency-guided paradigm to the detection head, using wavelet subband energy as a \emph{boundary-confidence prior}: high-frequency magnitude marks sharp edges, so we amplify box predictions at these locations while keeping classification unchanged. This injects boundary-sensitive bias into regression without adding frequency transforms to the prediction path (Fig.~\ref{fig:fdhead}).
 
 \noindent\textbf{Shared prediction stem.}
 Each level $\mathbf{x}_i$ ($P2$--$P4$) is aligned to $C_h$ channels and refined by a shared stack:
@@ -419,9 +419,8 @@ At $P2$, we split $\mathbf{f}_i$ into a frequency subset $\mathbf{f}_a$ and the 
 \end{equation}
 where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\cdot)$ is a lightweight channel gate implemented as $1\times 1$ conv $\rightarrow$ SiLU $\rightarrow$ $1\times 1$ conv $\rightarrow$ sigmoid. The gated $[\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$ is fed \emph{only to the box branch}; classification uses $\mathbf{f}_i$ directly.
 
-\noindent$\cdot$ \emph{Box-only modulation.} We keep classification on the ungated feature to preserve stable low-frequency semantics, while injecting SHG only into the regression stream where boundary sharpness is the dominant cue for precise offsets.
+\noindent$\cdot$ \emph{Box-only modulation \& P2-only application.} We keep classification on the ungated feature to preserve stable low-frequency semantics, injecting SHG only into the regression stream where boundary sharpness drives precise offsets. SHG is applied solely at the finest (P2) level, where high-frequency energy remains informative and aligned to tiny boundaries; on coarser levels, these signals are largely attenuated, making gating redundant.
 
-\noindent$\cdot$ \emph{P2-only application.} SHG is applied only at the finest level where high-frequency energy is still informative and spatially aligned to tiny boundaries; on coarser levels, such signals are largely attenuated and gating becomes redundant.
  
  \noindent\textbf{Box/class prediction and decoding.}
  FDHead predicts per-location class logits and distributional box offsets (DFL) as
@@ -730,58 +729,13 @@ We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}).
 
 \subsection{Spectral diagnostics: layer-wise high-frequency preservation and reconstruction}
 
-We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.
+We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} (Appendix~\ref{sec:appendix_spectral_analysis}) shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.
 %\vspace{-0.2cm}
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.7\columnwidth]{frequency_ratio_new.pdf}
-  \caption{High-frequency ratio analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.7cm}
-\end{figure}
-\begin{figure*}[b]
-  \centering
-  \setlength{\tabcolsep}{0pt}%
-  \renewcommand{\arraystretch}{0}%
-  \fontsize{5pt}{6pt}\selectfont
-  \newcommand{\visw}{0.111111\textwidth}%
-  \begin{tabular}{@{}*{9}{c}@{}}
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/gt_vis_clip.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_vis_baseline.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_vis_improved.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/e_feature_shallow_vis.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/f_feature_deep_vis.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/g_spectrum_shallow_vis.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/h_spectrum_deep_vis.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_vis_baseline_clip.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_vis_improved_clip.png} \\
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/gt_tp_clip.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_tp_baseline.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_tp_improved.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/e_feature_shallow_tp.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/f_feature_deep_tp.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/g_spectrum_shallow_tp.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/h_spectrum_deep_tp.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_tp_baseline_clip.png} & 
-  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_tp_improved_clip.png} \\[0.7ex]
-  \parbox[t]{\visw}{\centering\textbf{GT}} &
-  \parbox[t]{\visw}{\centering\textbf{Heatmaps\\(Baseline)}} &
-  \parbox[t]{\visw}{\centering\textbf{Heatmaps\\(DERNet-S)}} &
-  \parbox[t]{\visw}{\centering\textbf{Feature\\(Baseline)}} &
-  \parbox[t]{\visw}{\centering\textbf{Feature\\(DERNet-S)}} &
-  \parbox[t]{\visw}{\centering\textbf{Spectrum\\(Baseline)}} &
-  \parbox[t]{\visw}{\centering\textbf{Spectrum\\(DERNet-S)}} &
-  \parbox[t]{\visw}{\centering\textbf{Results\\(Baseline)}} &
-  \parbox[t]{\visw}{\centering\textbf{Results\\(DERNet-S)}} \\
-  \end{tabular}
-  \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
-  \label{fig:visualization}
-  \vspace{-0.7cm}
-\end{figure*}
+
 %-------------Done
 \section{Conclusion}
 
-We present DER, a unified frequency-guided operator interface for small-object detection, and show that its stage-specific instantiations (WDG/LGE/FDHead) improve accuracy-efficiency trade-offs across heterogeneous detectors. By decoupling feature modeling from resolution reduction in the backbone, neck, and head, DER provides a plug-and-play abstraction that consistently boosts small-object AP across four benchmarks without expensive architectural overhauls. DERNet delivers cleaner predictions in dense scenes (Fig.~\ref{fig:visualization}) while using substantially fewer parameters.
+We present DER, a unified frequency-guided operator interface for small-object detection, and show that its stage-specific instantiations (WDG/LGE/FDHead) improve accuracy-efficiency trade-offs across heterogeneous detectors. By decoupling feature modeling from resolution reduction in the backbone, neck, and head, DER provides a plug-and-play abstraction that consistently boosts small-object AP across four benchmarks without expensive architectural overhauls. DERNet delivers cleaner predictions in dense scenes (Appendix~\ref{sec:appendix_spectral_analysis}, Fig.~\ref{fig:visualization}) while using substantially fewer parameters.
 
 While cases such as severely occluded, tightly clustered, or extremely small targets remain challenging (Appendix~\ref{sec:appendix_g_error_analysis}, Fig.~\ref{fig:qualitative_analysis}).
 
@@ -1914,6 +1868,56 @@ $K=2, S=2$ & $+0.090$M & $+142\%$ to $+448\%$ & $+0.0$ & $-0.007$ \\
 \end{tabular}
 %\vspace{-1mm}
 \end{table}
+
+\section{Appendix R: Supplementary Spectral Analysis and Visual Results}
+\label{sec:appendix_spectral_analysis}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\columnwidth]{frequency_ratio_new.pdf}
+  \caption{High-frequency ratio analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.7cm}
+\end{figure}
+\begin{figure*}[b]
+  \centering
+  \setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{0}%
+  \fontsize{5pt}{6pt}\selectfont
+  \newcommand{\visw}{0.111111\textwidth}%
+  \begin{tabular}{@{}*{9}{c}@{}}
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/gt_vis_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_vis_baseline.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_vis_improved.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/e_feature_shallow_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/f_feature_deep_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/g_spectrum_shallow_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/h_spectrum_deep_vis.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_vis_baseline_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_vis_improved_clip.png} \\
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/gt_tp_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_tp_baseline.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/heatmap_tp_improved.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/e_feature_shallow_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/f_feature_deep_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/g_spectrum_shallow_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/h_spectrum_deep_tp.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_tp_baseline_clip.png} & 
+  \includegraphics[width=\visw,height=0.10\textwidth]{images/prediction_tp_improved_clip.png} \\[0.7ex]
+  \parbox[t]{\visw}{\centering\textbf{GT}} &
+  \parbox[t]{\visw}{\centering\textbf{Heatmaps\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Heatmaps\\(DERNet-S)}} &
+  \parbox[t]{\visw}{\centering\textbf{Feature\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Feature\\(DERNet-S)}} &
+  \parbox[t]{\visw}{\centering\textbf{Spectrum\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Spectrum\\(DERNet-S)}} &
+  \parbox[t]{\visw}{\centering\textbf{Results\\(Baseline)}} &
+  \parbox[t]{\visw}{\centering\textbf{Results\\(DERNet-S)}} \\
+  \end{tabular}
+  \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
+  \label{fig:visualization}
+  \vspace{-0.7cm}
+\end{figure*}
 
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
