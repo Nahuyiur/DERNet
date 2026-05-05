@@ -455,17 +455,17 @@ where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\
     & \multicolumn{1}{l}{\textbf{DOTAv1}}
     & & & & \\[-2.2pt]
     \cmidrule[0.5pt](l{-0.5em}r{1em}){2-3}\cmidrule[0.5pt](l{-0.5em}r{1em}){4-5}\cmidrule[0.5pt](l{-0.5em}r{1em}){6-7}\cmidrule[0.5pt](l{-0.5em}r{1em}){8-8}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Val}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Test}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Val}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Test}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Val}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Test}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Val}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Input}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Params/M}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{GFLOPs}}
-    & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Size/MB}}\\
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Test}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Test}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Test}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Input}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Params/M}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{GFLOPs}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Size/MB}}\\[-2.2pt]
     \midrule
     
     \textbf{YOLOv11-S}
@@ -561,21 +561,22 @@ For inference-speed evaluation, FPS is measured on both NVIDIA A100 and NVIDIA J
       >{\centering\arraybackslash}p{3.6em} >{\centering\arraybackslash}p{3.6em} >{\centering\arraybackslash}p{6.6em}
       c c c @{}}
       \toprule
+      \renewcommand{\arraystretch}{0.1}
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
-      & \multicolumn{6}{c}{\tiny\textbf{Performance}} & \multicolumn{3}{c}{\centering\tiny\textbf{Efficiency}} \\
+      & \multicolumn{6}{c}{\fontsize{5.5pt}{4pt}\selectfont\textbf{Performance}} & \multicolumn{3}{c}{\centering\fontsize{5.5pt}{4pt}\selectfont\textbf{Efficiency}} \\[-2.2pt]
       % 补充：Performance和Efficiency下方的横线（精准覆盖对应列）
       \cmidrule[0.5pt](lr){5-10} \cmidrule[0.5pt](lr){11-13}
       % 表格第2行：模块列第二个字母 + Val/Test 二级标题 + Efficiency列空
       \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
-      & \multicolumn{3}{c}{\tiny\textbf{Val}} & \multicolumn{3}{c}{\tiny\textbf{Test}} & & & \\
+      & \multicolumn{3}{c}{\fontsize{5.5pt}{4pt}\selectfont\textbf{Val}} & \multicolumn{3}{c}{\fontsize{5.5pt}{4pt}\selectfont\textbf{Test}} & & & \\[-2.2pt]
       % 补充：Val/Test下方的横线
       \cmidrule[0.5pt](lr){5-7} \cmidrule[0.5pt](lr){8-10}
       % 表格第3行：模块列第三个字母 + Val/Test具体指标 + Efficiency具体指标
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
-      & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Model size/MB}} \\
+      & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{4.5pt}{4pt}\selectfont\textbf{Model size/MB}} \\[-2.2pt]
       \midrule
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
@@ -624,25 +625,25 @@ For inference-speed evaluation, FPS is measured on both NVIDIA A100 and NVIDIA J
   \label{tab:tide}
   \centering
   \setlength\tabcolsep{2.2pt}
-  \renewcommand{\arraystretch}{1.18}
+  \renewcommand{\arraystretch}{1.10}
   \fontsize{4pt}{5pt}\selectfont
   \resizebox{\textwidth}{!}{
       \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.60cm}*{8}{>{\raggedright\arraybackslash}p{0.62cm}}>{\raggedright\arraybackslash}p{1.10cm}@{}}
       \toprule
-      {\fontsize{4pt}{5pt}\selectfont\textbf{Architecture}}
-      & \multicolumn{6}{c}{\textbf{Main Errors}}
-  & \multicolumn{2}{c}{\textbf{Special Errors}}
-  & \textbf{Small bbox}\\
+      {\fontsize{5pt}{5pt}\selectfont\textbf{Architecture}}
+      & \multicolumn{6}{c}{\fontsize{5pt}{4pt}\selectfont\textbf{Main Errors}}
+  & \multicolumn{2}{c}{\fontsize{5pt}{4pt}\selectfont\textbf{Special Errors}}
+  & \fontsize{5pt}{4pt}\selectfont\textbf{Small bbox}\\[-2.2pt]
   \cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule{10-10}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Cls}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Loc}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Both}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Dupe}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Bkg}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{Miss}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{FalsePos}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{FalseNeg}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4pt}\selectfont\textbf{APs}}\\
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Cls}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Loc}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Both}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Dupe}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Bkg}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Miss}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{FalsePos}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{FalseNeg}}
+  & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{APs}}\\[-2.2pt]
       \midrule
       \noalign{\vspace{-1.5ex}}
       {\fontsize{4pt}{5pt}\selectfont\textbf{YOLOv11-S/M}} & 22.03/22.04 & 3.97/4.51 & 0.27/0.32 & 0.09/0.08 & 3.07/3.65 & 7.06/8.08 & 13.47/13.77 & 29.13/32.96 & 12.57/16.13 \\
@@ -1061,12 +1062,12 @@ Table~\ref{tab:topk_ablation_cost} summarizes the results.
 \resizebox{\textwidth}{!}{
 \begin{tabular}{@{}l*{9}{c}@{}}
 \toprule
-\textbf{Target Layer}
-& \multicolumn{3}{c}{\vh{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{K=1}}}} & \multicolumn{3}{c}{\vh{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{K=2}}}} & \multicolumn{3}{c}{\vh{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{K=4}}}} \\
+\fontsize{6pt}{7pt}\selectfont\textbf{Target Layer}
+& \multicolumn{3}{c}{\vh{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{K=1}}}} & \multicolumn{3}{c}{\vh{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{K=2}}}} & \multicolumn{3}{c}{\vh{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{K=4}}}} \\[-2.2pt]
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-& \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=3}}}
-& \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=3}}}
-& \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{6pt}{7pt}\selectfont\textnormal{S=3}}} \\
+& \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=3}}}
+& \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=3}}}
+& \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=1}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=2}}} & \cellcolor{blue!5}\vheader{\textbf{\fontsize{5pt}{7pt}\selectfont\textnormal{S=3}}} \\[-2.2pt]
 \midrule
 \raisebox{0.8ex}{\textbf{Layer12 (P5$\rightarrow$P4)}}
 & \costcellm{3,843}{0.0135}{+0.001} & \costcellm{5,572}{0.0191}{+0.002} & \costcellm{7,301}{0.0246}{+0.002}
