@@ -381,7 +381,7 @@ where $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R
 \label{eq:lgn_out}
 \mathbf{y} = \mathbf{x}_{\mathrm{skip}} + f_{\mathrm{mix}}\bigl(\sigma(\gamma)\,\mathbf{h}\bigr).
 \end{equation}
-We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Appendix~\ref{sec:appendix_e_topk}) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
+We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Appendix~\ref{sec:appendix_e_topk}, Appendix~\ref{sec:appendix_fixed_learnable_loggabor}) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
 
 \noindent\textbf{Wavelet variant (LGE-W).}
 At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the largest area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
