@@ -744,7 +744,7 @@ Future work will pursue system-aware implementation to better align DER-style mo
 \clearpage
 \appendix
 
-\section{Appendix A: Stability Analysis}
+\section{Stability Analysis}
 \label{sec:appendix_a_stability}
 
 We evaluate the training stability and reproducibility of DER-enhanced models by monitoring loss convergence and gradient statistics across multiple training runs with different random seeds. To assess reproducibility, we conduct three independent training runs for YOLOv11-S/M and DERNet-S/M models on VisDrone2019 validation set, reporting the mean and standard deviation of key metrics including precision (P), recall (R), small object AP (AP$_S$), and AP at IoU=0.5 (AP$_{50}$). Our experiments demonstrate that the frequency-guided representation learner maintains stable training dynamics with consistent convergence patterns.
@@ -769,7 +769,7 @@ We evaluate the training stability and reproducibility of DER-enhanced models by
 
 The low standard deviations across all metrics validate the reliability of our experimental results and demonstrate the robustness of our frequency-guided approach for small object detection.
 
-\section{Appendix B: Computational Cost Breakdown}
+\section{Computational Cost Breakdown}
 \label{sec:appendix_b_computational_cost}
 
 We provide a detailed breakdown of the parameter counts and GFLOPs for the key modules in the baseline YOLOv11 models and the substituted/inserted modules in our DERNet variants. The comparison highlights the efficiency of our frequency-guided modules.
@@ -874,7 +874,7 @@ Tables~\ref{tab:costMBaseline} and~\ref{tab:costMImproved} present the layer-wis
 \end{tabular}}
 \end{table}
 
-\section{Appendix C: Implementation Details}
+\section{Implementation Details}
 \label{sec:appendix_c_implementation_details}
 
 Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet-R2, PP-PicoDet), our frequency-guided modules are implemented as plug-and-play, configuration-controlled refinements of baseline operators, enabling reproducible and isolated ablations without source-code changes. We adopt a unified spectral design: in the backbone, \textbf{Wavelet-Difference Gate (WDG)} modules are placed at downsampling bottlenecks to decompose features into low- and high-frequency components and use the latter to gate the former, suppressing aliasing of small-object details into low-frequency channels; in the neck, \textbf{Log-Gabor Enhancer (LGE/LGE-W)} modules are attached to multi-scale fusion stages to restore and amplify directional high-frequency components that would otherwise be smoothed by top-down aggregation; and in the detection head, \textbf{Frequency-Driven Head (FDHead)} modules gate regression features with high-frequency responses so that localization is biased toward boundary-consistent regions. The concrete insertion points and module names for each detector family are summarized in Table~\ref{tab:unified_insertion_points}.
@@ -903,7 +903,7 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet-R2, PP-PicoDe
 
 \textbf{YOLOv11/DERNet-S/M}, \textbf{RTMDet-R2-T/S}, and \textbf{PP-PicoDet-S/L} share a consistent three-point pattern: WDG-style blocks replace high-resolution backbone bottlenecks (C2/C3 or C4/C5) to preserve small-object boundaries and reduce aliasing, LGE-style modules are inserted at neck fusion paths to restore directional high-frequency cues, and FDHead-style heads apply P2-level high-frequency gating so that regression gradients concentrate on boundary-supported locations. For \textbf{RT-DETR-R18/R50}, the same spectral roles are realized at functionally equivalent positions: WDG in the CNN backbone before tokens enter the encoder, LGE at the encoder input projection to shape the spectrum mixed by self-attention, and high-frequency gating before decoder query selection to focus queries on boundary-sharp regions, demonstrating that our design seamlessly transfers from CNNs to Transformer-based detectors.
 
-\section{Appendix D: Justification of Frequency-Domain Method Choices}
+\section{Justification of Frequency-Domain Method Choices}
 \label{sec:appendix_d_frequency_choice}
 
 \begin{figure}[H]
@@ -984,7 +984,7 @@ Invertibility & \textcolor{green}{Yes} & \textcolor{green}{Yes} & \textcolor{red
 \end{tabular}
 \end{table}
 
-\section{Appendix E: Top-K Frequency Band/Orientation Ablation}
+\section{Top-K Frequency Band/Orientation Ablation}
 \label{sec:appendix_e_topk}
 
 We further analyze the computational cost of varying the \textbf{number of orientations} (K) and \textbf{number of frequency bands / scales} (S) in the Log-Gabor based neck enhancer. We report the \textbf{module-only} parameter count and GFLOPs when inserting a single module at each target neck layer.
@@ -1074,20 +1074,20 @@ Overall, increasing either K or S consistently increases compute and parameters,
   \label{fig:qualitative_analysis}
 \end{figure}
 
-\section{Appendix F: Successful Detection Cases}
+\section{Successful Detection Cases}
 \label{sec:appendix_f_successful_cases}
 
 
 
 Figure~\ref{fig:successful_cases} showcases a series of inherently challenging small-object detection cases: some images contain distant and low-resolution targets that occupy only a few pixels; others exhibit strong background clutter or low contrast between objects and their surroundings; yet others involve partially occluded or densely packed instances that are hard to distinguish. Despite these difficulties, DERNet-S consistently produces accurate detections with tight bounding boxes around the objects of interest. This demonstrates that our frequency-guided representation learner is able to robustly capture and localize small and distant targets even under adverse imaging conditions.
 
-\section{Appendix G: Error Analysis of Small Object Detection}
+\section{Error Analysis of Small Object Detection}
 \label{sec:appendix_g_error_analysis}
 
 Fig.~\ref{fig:qualitative_analysis} reveals several challenging scenarios in small object detection: (a) shows distant objects that are difficult to detect due to their small size and distance; (b) demonstrates incorrect segmentation where objects are improperly divided due to color variations; (c) illustrates extremely small objects that challenge detection algorithms; (d) depicts tightly-clustered objects where individual elements are hard to distinguish; (e) shows occluded objects that are partially hidden by other elements, making complete detection difficult. These persistent errors highlight that while our model advances in frequency-guided representation, it still faces challenges in robustly handling extreme scale variations and complex occlusion. Further efforts are needed to enhance its precision in these intricate scenarios.
 
 
-\section{Appendix H: Training Configurations for Other Architectures}
+\section{Training Configurations for Other Architectures}
 \label{sec:appendix_h_training_configs}
 
 Table~\ref{tab:config} summarizes the configuration of experiment environments and A100-side FPS measurement. 
@@ -1221,7 +1221,7 @@ And Table~\ref{tab:training_configs} summarizes the training hyperparameters use
 % appendix.  Apart from this possible change, the style (font size, spacing,
 % margins, page numbering, etc.) should be kept the same as the main body.
 
-\section{Appendix I: DER Insertion Procedure}
+\section{DER Insertion Procedure}
 \label{sec:der_insertion}
 \begin{algorithm}[H]
   \caption{DER insertion across the architecture.}
@@ -1291,7 +1291,7 @@ And Table~\ref{tab:training_configs} summarizes the training hyperparameters use
   \endgroup
   \end{algorithm}
 
-\section{Appendix J: Detailed Formulations for WDG}
+\section{Detailed Formulations for WDG}
 \label{sec:appendix_wdg_details}
 
 This appendix provides the complete mathematical formulations for the Wavelet-Difference Gate (WDG) module, including the Haar wavelet transform and the Re-parameterized Central-Difference Convolution (RepCDC).
@@ -1356,7 +1356,7 @@ By subtracting the center value, RepCDC emphasizes the difference between the ce
  \end{algorithmic}
  \end{algorithm}
 
-\section{Appendix K: Detailed Formulations for LGE}
+\section{Detailed Formulations for LGE}
 \label{sec:appendix_lge_details}
 
 This appendix provides the complete mathematical formulations for the Log-Gabor Enhancer (LGE) module, including the Log-Gabor filter construction and the WTConv variant.
@@ -1458,7 +1458,7 @@ The base path provides direct spatial-domain processing, while the wavelet path 
  \end{algorithmic}
  \end{algorithm}
 
-\section{Appendix L: Detailed Formulations for FDHead}
+\section{Detailed Formulations for FDHead}
 \label{sec:appendix_fdhead_details}
 
 This appendix provides the complete mathematical formulations for the Frequency-Driven Head (FDHead), including the DEConv re-parameterization and the P2 high-frequency gate.
@@ -1531,7 +1531,7 @@ where $\boldsymbol{\omega}\in\mathbb{R}^{3}$ are learnable logits weighting the 
  \end{algorithmic}
  \end{algorithm}
 
-\section{Appendix M: Comparison with State-of-the-art}
+\section{Comparison with State-of-the-art}
 \label{sec:appendix_sota}
 
 Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors on VisDrone2019, reporting mAP$_{50}$, small-object AP (AP$_S$), parameters, and GFLOPs.
@@ -1600,7 +1600,7 @@ Table~\ref{tab:sota_comparison} compares DERNet with state-of-the-art detectors 
 \end{table}
 
 
-\section{Appendix N: Comparison of Frequency-Domain Methods in Object Detection}
+\section{Comparison of Frequency-Domain Methods in Object Detection}
 \label{sec:appendix_l_comparison}
 
 Table~\ref{tab:frequency_methods_comparison} positions our work relative to existing frequency-domain approaches in object detection.
@@ -1742,7 +1742,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
   but also \emph{where and how} it is integrated across stages.
 
 
-\section{Appendix O: Per-Class Performance Visualization}
+\section{Per-Class Performance Visualization}
 \label{sec:appendix_j_perclass}
 
 \begin{figure}[H]
@@ -1777,7 +1777,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 \end{figure}
 
 
-\section{Appendix P: Dataset-dependent Benefit Analysis}
+\section{Dataset-dependent Benefit Analysis}
 \label{sec:appendix_dataset_benefit}
 
 \begin{figure}[H]
@@ -1805,7 +1805,7 @@ refinement and yields moderate but consistent gains. Thus, DER is most beneficia
 when spectral degradation is the dominant bottleneck, while remaining robust
 across easier regimes.
 
-\section{Appendix Q: Fixed versus Learnable Log-Gabor Filters}
+\section{Fixed versus Learnable Log-Gabor Filters}
 \label{sec:appendix_fixed_learnable_loggabor}
 
 Fixed Log-Gabor filters preserve the intended zero-DC, frequency-selective
@@ -1854,7 +1854,7 @@ $K=2, S=2$ & $+0.090$M & $+142\%$ to $+448\%$ & $+0.0$ & $-0.007$ \\
 %\vspace{-1mm}
 \end{table}
 
-\section{Appendix R: Supplementary Spectral Analysis and Visual Results}
+\section{Supplementary Spectral Analysis and Visual Results}
 \label{sec:appendix_spectral_analysis}
 
 \begin{figure}[ht]
