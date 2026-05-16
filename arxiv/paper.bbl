@@ -7,26 +7,32 @@
 
 \bibitem[Bolya et~al.(2020)Bolya, Foley, Hays, and Hoffman]{tide}
 Bolya, D., Foley, S., Hays, J., and Hoffman, J.
-\newblock Tide: A general toolbox for identifying object detection errors, 2020.
+\newblock Tide: A general toolbox for identifying object detection errors,
+  2020.
 \newblock URL \url{https://arxiv.org/abs/2008.08115}.
 
-\bibitem[Carion et~al.(2020)Carion, Massa, Synnaeve, Usunier, Kirillov, and Zagoruyko]{detr}
-Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., and Zagoruyko, S.
+\bibitem[Carion et~al.(2020)Carion, Massa, Synnaeve, Usunier, Kirillov, and
+  Zagoruyko]{detr}
+Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., and Zagoruyko,
+  S.
 \newblock End-to-end object detection with transformers.
 \newblock \emph{arXiv preprint arXiv:2005.12872}, 2020.
 
 \bibitem[Chen et~al.(2026)Chen, Liu, Sun, and Wang]{chen2026freq-detr}
 Chen, J., Liu, N., Sun, H., and Wang, Y.
-\newblock Freq-detr: Frequency-aware transformer for real-time small object detection in unmanned aerial vehicle imagery.
+\newblock Freq-detr: Frequency-aware transformer for real-time small object
+  detection in unmanned aerial vehicle imagery.
 \newblock \emph{Expert Systems with Applications}, 298:\penalty0 129710, 2026.
 \newblock ISSN 0957-4174.
 \newblock \doi{https://doi.org/10.1016/j.eswa.2025.129710}.
-\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0957417425033251}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0957417425033251}.
 
 \bibitem[Chen et~al.(2024)Chen, Fu, Gu, Yan, Harada, and Huang]{freqfusion}
 Chen, L., Fu, Y., Gu, L., Yan, C., Harada, T., and Huang, G.
 \newblock Frequency-aware feature fusion for dense image prediction.
-\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 2024.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 2024.
 \newblock \doi{10.48550/arXiv.2408.12879}.
 \newblock Accepted by TPAMI, 2024.
 
@@ -35,25 +41,35 @@ Chen, L., Gu, L., Li, L., Yan, C., and Fu, Y.
 \newblock Frequency dynamic convolution for dense image prediction.
 \newblock \emph{arXiv preprint arXiv:2503.18783}, 2025.
 
-\bibitem[Du et~al.(2018)Du, Qi, Yu, Yang, Duan, Li, Zhang, Huang, and Tian]{du2018unmanned}
-Du, D., Qi, Y., Yu, H., Yang, Y., Duan, K., Li, G., Zhang, W., Huang, Q., and Tian, Q.
+\bibitem[Du et~al.(2018)Du, Qi, Yu, Yang, Duan, Li, Zhang, Huang, and
+  Tian]{du2018unmanned}
+Du, D., Qi, Y., Yu, H., Yang, Y., Duan, K., Li, G., Zhang, W., Huang, Q., and
+  Tian, Q.
 \newblock The unmanned aerial vehicle benchmark: Object detection and tracking.
-\newblock In \emph{Proceedings of the European Conference on Computer Vision (ECCV)}, pp.\  370--386, 2018.
+\newblock In \emph{Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pp.\  370--386, 2018.
 
-\bibitem[Du et~al.(2019)Du, Zhu, Wen, Bian, Lin, Hu, Peng, Zheng, Wang, Zhang, et~al.]{du2019visdrone}
-Du, D., Zhu, P., Wen, L., Bian, X., Lin, H., Hu, Q., Peng, T., Zheng, J., Wang, X., Zhang, Y., et~al.
-\newblock Visdrone-det2019: The vision meets drone object detection in image challenge results.
-\newblock In \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision Workshops}, pp.\  0--0, 2019.
+\bibitem[Du et~al.(2019)Du, Zhu, Wen, Bian, Lin, Hu, Peng, Zheng, Wang, Zhang,
+  et~al.]{du2019visdrone}
+Du, D., Zhu, P., Wen, L., Bian, X., Lin, H., Hu, Q., Peng, T., Zheng, J., Wang,
+  X., Zhang, Y., et~al.
+\newblock Visdrone-det2019: The vision meets drone object detection in image
+  challenge results.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision Workshops}, pp.\  0--0, 2019.
 
 \bibitem[Du et~al.(2024)Du, Hu, Zhao, Jin, and Ma]{du2024cfpt}
 Du, Z., Hu, Z., Zhao, G., Jin, Y., and Ma, H.
-\newblock Cross-layer feature pyramid transformer for small object detection in aerial images, 2024.
+\newblock Cross-layer feature pyramid transformer for small object detection in
+  aerial images, 2024.
 \newblock URL \url{https://arxiv.org/abs/2407.19696}.
 
 \bibitem[Finder et~al.(2025)Finder, Amoyal, Treister, and Freifeld]{wtconv}
 Finder, S.~E., Amoyal, R., Treister, E., and Freifeld, O.
 \newblock Wavelet convolutions for large receptive fields.
-\newblock In Leonardis, A., Ricci, E., Roth, S., Russakovsky, O., Sattler, T., and Varol, G. (eds.), \emph{Computer Vision -- ECCV 2024}, pp.\  363--380, Cham, 2025. Springer Nature Switzerland.
+\newblock In Leonardis, A., Ricci, E., Roth, S., Russakovsky, O., Sattler, T.,
+  and Varol, G. (eds.), \emph{Computer Vision -- ECCV 2024}, pp.\  363--380,
+  Cham, 2025. Springer Nature Switzerland.
 \newblock ISBN 978-3-031-72949-2.
 
 \bibitem[Khanam \& Hussain(2024)Khanam and Hussain]{yolov11}
@@ -64,52 +80,71 @@ Khanam, R. and Hussain, M.
 \bibitem[Li(2024)]{li2024rethinking}
 Li, H.
 \newblock Rethinking features-fused-pyramid-neck for object detection.
-\newblock In \emph{European Conference on Computer Vision (ECCV)}. Springer, 2024.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}. Springer,
+  2024.
 
-\bibitem[Li et~al.(2025)Li, Jiao, Liu, Yang, Zhu, Liu, Li, and Ma]{wavelet-transformer}
+\bibitem[Li et~al.(2025)Li, Jiao, Liu, Yang, Zhu, Liu, Li, and
+  Ma]{wavelet-transformer}
 Li, X., Jiao, L., Liu, F., Yang, S., Zhu, H., Liu, X., Li, L., and Ma, W.
 \newblock Adaptive complex wavelet informed transformer operator.
-\newblock \emph{IEEE Transactions on Multimedia}, 27:\penalty0 3513--3526, 2025.
+\newblock \emph{IEEE Transactions on Multimedia}, 27:\penalty0 3513--3526,
+  2025.
 \newblock \doi{10.1109/TMM.2025.3535392}.
 
-\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, Bourdev, Girshick, Hays, Perona, Ramanan, Zitnick, and Doll{\'a}r]{lin2014microsoft}
-Lin, T.-Y., Maire, M., Belongie, S., Bourdev, L., Girshick, R., Hays, J., Perona, P., Ramanan, D., Zitnick, C.~L., and Doll{\'a}r, P.
+\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, Bourdev, Girshick, Hays, Perona,
+  Ramanan, Zitnick, and Doll{\'a}r]{lin2014microsoft}
+Lin, T.-Y., Maire, M., Belongie, S., Bourdev, L., Girshick, R., Hays, J.,
+  Perona, P., Ramanan, D., Zitnick, C.~L., and Doll{\'a}r, P.
 \newblock Microsoft coco: Common objects in context.
-\newblock In \emph{European Conference on Computer Vision (ECCV)}, pp.\  740--755. Springer, 2014.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, pp.\
+  740--755. Springer, 2014.
 
-\bibitem[Lin et~al.(2017)Lin, Doll{\'a}r, Girshick, He, Hariharan, and Belongie]{fpn}
-Lin, T.-Y., Doll{\'a}r, P., Girshick, R., He, K., Hariharan, B., and Belongie, S.
+\bibitem[Lin et~al.(2017)Lin, Doll{\'a}r, Girshick, He, Hariharan, and
+  Belongie]{fpn}
+Lin, T.-Y., Doll{\'a}r, P., Girshick, R., He, K., Hariharan, B., and Belongie,
+  S.
 \newblock Feature pyramid networks for object detection.
-\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pp.\  2117--2125, 2017.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pp.\  2117--2125, 2017.
 
 \bibitem[Liu \& Xie(2025)Liu and Xie]{liu2025wdfs}
 Liu, J. and Xie, Y.
-\newblock Wdfs-detr: A transformer-based framework with multi-scale attention for small object detection in uav engineering tasks.
+\newblock Wdfs-detr: A transformer-based framework with multi-scale attention
+  for small object detection in uav engineering tasks.
 \newblock \emph{Results in Engineering}, 27:\penalty0 105930, 2025.
 \newblock ISSN 2590-1230.
 \newblock \doi{https://doi.org/10.1016/j.rineng.2025.105930}.
-\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S2590123025020018}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S2590123025020018}.
 
-\bibitem[Liu et~al.(2018)Liu, Qi, Qin, Shi, and Jia]{liu2018pathaggregationnetworkinstance}
+\bibitem[Liu et~al.(2018)Liu, Qi, Qin, Shi, and
+  Jia]{liu2018pathaggregationnetworkinstance}
 Liu, S., Qi, L., Qin, H., Shi, J., and Jia, J.
 \newblock Path aggregation network for instance segmentation, 2018.
 \newblock URL \url{https://arxiv.org/abs/1803.01534}.
 
-\bibitem[Liu et~al.(2016)Liu, Anguelov, Erhan, Szegedy, Reed, Fu, and Berg]{ssd}
-Liu, W., Anguelov, D., Erhan, D., Szegedy, C., Reed, S., Fu, C.-Y., and Berg, A.~C.
+\bibitem[Liu et~al.(2016)Liu, Anguelov, Erhan, Szegedy, Reed, Fu, and
+  Berg]{ssd}
+Liu, W., Anguelov, D., Erhan, D., Szegedy, C., Reed, S., Fu, C.-Y., and Berg,
+  A.~C.
 \newblock {SSD}: Single shot multibox detector.
-\newblock In \emph{Computer Vision--ECCV 2016: 14th European Conference, Amsterdam, The Netherlands, October 11-14, 2016, Proceedings, Part I}, pp.\  21--37. Springer, 2016.
+\newblock In \emph{Computer Vision--ECCV 2016: 14th European Conference,
+  Amsterdam, The Netherlands, October 11-14, 2016, Proceedings, Part I}, pp.\
+  21--37. Springer, 2016.
 
-\bibitem[Luan et~al.(2026)Luan, Dong, Zhou, Li, Xie, Liu, and Zhu]{luan2026wcdb}
+\bibitem[Luan et~al.(2026)Luan, Dong, Zhou, Li, Xie, Liu, and
+  Zhu]{luan2026wcdb}
 Luan, D., Dong, Y., Zhou, J., Li, A., Xie, L., Liu, H., and Zhu, J.
-\newblock {WCDB-YOLO}: Wavelet-enhanced contextual dual-backbone network for small object detection in uav aerial imagery.
+\newblock {WCDB-YOLO}: Wavelet-enhanced contextual dual-backbone network for
+  small object detection in uav aerial imagery.
 \newblock \emph{Drones}, 10\penalty0 (3):\penalty0 155, 2026.
 \newblock \doi{10.3390/drones10030155}.
 \newblock URL \url{https://www.mdpi.com/2504-446X/10/3/155}.
 
 \bibitem[Peng et~al.(2024)Peng, Li, Wu, Zhang, Sun, and Wu]{peng2024dfine}
 Peng, Y., Li, H., Wu, P., Zhang, Y., Sun, X., and Wu, F.
-\newblock {D-FINE}: Redefine regression task in {DETR}s as fine-grained distribution refinement.
+\newblock {D-FINE}: Redefine regression task in {DETR}s as fine-grained
+  distribution refinement.
 \newblock \emph{arXiv preprint arXiv:2410.13842}, 2024.
 \newblock \doi{10.48550/arXiv.2410.13842}.
 \newblock URL \url{https://arxiv.org/abs/2410.13842}.
@@ -117,12 +152,14 @@ Peng, Y., Li, H., Wu, P., Zhang, Y., Sun, X., and Wu, F.
 \bibitem[Qin et~al.(2021)Qin, Zhang, Wu, and Li]{fcanet}
 Qin, Z., Zhang, P., Wu, F., and Li, X.
 \newblock Fcanet: Frequency channel attention networks.
-\newblock In \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}, pp.\  783--792, 2021.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, pp.\  783--792, 2021.
 
 \bibitem[Rao et~al.(2023)Rao, Zhao, Zhu, Zhou, and Lu]{gfnet}
 Rao, Y., Zhao, W., Zhu, Z., Zhou, J., and Lu, J.
 \newblock {GFNet}: Global filter networks for visual recognition.
-\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)}, 45\penalty0 (9):\penalty0 10960--10973, September 2023.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence
+  (TPAMI)}, 45\penalty0 (9):\penalty0 10960--10973, September 2023.
 \newblock \doi{10.1109/TPAMI.2023.3263824}.
 
 \bibitem[Redmon et~al.(2016)Redmon, Divvala, Girshick, and Farhadi]{yolov1}
@@ -132,51 +169,70 @@ Redmon, J., Divvala, S., Girshick, R., and Farhadi, A.
 
 \bibitem[Ren et~al.(2015)Ren, He, Girshick, and Sun]{fasterrcnn}
 Ren, S., He, K., Girshick, R., and Sun, J.
-\newblock Faster {R-CNN}: Towards real-time object detection with region proposal networks.
-\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~28, 2015.
+\newblock Faster {R-CNN}: Towards real-time object detection with region
+  proposal networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~28, 2015.
 
 \bibitem[Sapkota et~al.(2026)Sapkota, Cheppally, Sharda, and Karkee]{yolo26}
 Sapkota, R., Cheppally, R.~H., Sharda, A., and Karkee, M.
-\newblock Yolo26: Key architectural enhancements and performance benchmarking for real-time object detection, 2026.
+\newblock Yolo26: Key architectural enhancements and performance benchmarking
+  for real-time object detection, 2026.
 \newblock URL \url{https://arxiv.org/abs/2509.25164}.
 
-\bibitem[Shi et~al.(2025)Shi, Hu, Ren, Ye, Yuan, Ouyang, He, Ji, and Guo]{hs-fpn}
-Shi, Z., Hu, J., Ren, J., Ye, H., Yuan, X., Ouyang, Y., He, J., Ji, B., and Guo, J.
-\newblock {HS-FPN}: High frequency and spatial perception fpn for tiny object detection.
+\bibitem[Shi et~al.(2025)Shi, Hu, Ren, Ye, Yuan, Ouyang, He, Ji, and
+  Guo]{hs-fpn}
+Shi, Z., Hu, J., Ren, J., Ye, H., Yuan, X., Ouyang, Y., He, J., Ji, B., and
+  Guo, J.
+\newblock {HS-FPN}: High frequency and spatial perception fpn for tiny object
+  detection.
 \newblock \emph{arXiv preprint arXiv:2412.10116}, 2025.
 
-\bibitem[Tan et~al.(2020)Tan, Pang, and Le]{tan2020efficientdetscalableefficientobject}
+\bibitem[Tan et~al.(2020)Tan, Pang, and
+  Le]{tan2020efficientdetscalableefficientobject}
 Tan, M., Pang, R., and Le, Q.~V.
 \newblock Efficientdet: Scalable and efficient object detection, 2020.
 \newblock URL \url{https://arxiv.org/abs/1911.09070}.
 
-\bibitem[Tang et~al.(2025)Tang, Nian, Ding, Ma, Quan, Dong, Yang, Liu, and Zhou]{mobileuvit}
-Tang, F., Nian, B., Ding, J., Ma, W., Quan, Q., Dong, C., Yang, J., Liu, W., and Zhou, S.~K.
-\newblock {Mobile U-ViT}: Revisiting large kernel and {U}-shaped vit for efficient medical image segmentation.
+\bibitem[Tang et~al.(2025)Tang, Nian, Ding, Ma, Quan, Dong, Yang, Liu, and
+  Zhou]{mobileuvit}
+Tang, F., Nian, B., Ding, J., Ma, W., Quan, Q., Dong, C., Yang, J., Liu, W.,
+  and Zhou, S.~K.
+\newblock {Mobile U-ViT}: Revisiting large kernel and {U}-shaped vit for
+  efficient medical image segmentation.
 \newblock \emph{arXiv preprint arXiv:2508.01064}, 2025.
 
 \bibitem[Tong et~al.(2020)Tong, Wu, and Zhou]{sod_applications}
 Tong, K., Wu, Y., and Zhou, F.
-\newblock Recent advances in small object detection based on deep learning: A review.
+\newblock Recent advances in small object detection based on deep learning: A
+  review.
 \newblock \emph{Image and Vision Computing}, 97:\penalty0 103910, 2020.
 \newblock ISSN 0262-8856.
 \newblock \doi{https://doi.org/10.1016/j.imavis.2020.103910}.
-\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0262885620300421}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0262885620300421}.
 
 \bibitem[Wang et~al.(2025)Wang, Chen, Lin, Han, and Ding]{lsnet}
 Wang, A., Chen, H., Lin, Z., Han, J., and Ding, G.
 \newblock {LSNet}: See large, focus small.
-\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2025.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2025.
 
-\bibitem[Wang et~al.(2020)Wang, Zhang, Cao, Chen, Pang, Gong, Shi, Loy, and Lin]{sabl2019}
-Wang, J., Zhang, W., Cao, Y., Chen, K., Pang, J., Gong, T., Shi, J., Loy, C.~C., and Lin, D.
-\newblock Side-aware boundary localization for more precise object detection, 2020.
+\bibitem[Wang et~al.(2020)Wang, Zhang, Cao, Chen, Pang, Gong, Shi, Loy, and
+  Lin]{sabl2019}
+Wang, J., Zhang, W., Cao, Y., Chen, K., Pang, J., Gong, T., Shi, J., Loy,
+  C.~C., and Lin, D.
+\newblock Side-aware boundary localization for more precise object detection,
+  2020.
 \newblock URL \url{https://arxiv.org/abs/1912.04260}.
 
-\bibitem[Xia et~al.(2018)Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo, and Zhang]{xia2018dota}
-Xia, G.-S., Bai, X., Ding, J., Zhu, Z., Belongie, S., Luo, J., Datcu, M., Pelillo, M., and Zhang, L.
+\bibitem[Xia et~al.(2018)Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo,
+  and Zhang]{xia2018dota}
+Xia, G.-S., Bai, X., Ding, J., Zhu, Z., Belongie, S., Luo, J., Datcu, M.,
+  Pelillo, M., and Zhang, L.
 \newblock Dota: A large-scale dataset for object detection in aerial images.
-\newblock In \emph{Proceedings of the IEEE conference on computer vision and pattern recognition}, pp.\  3974--3983, 2018.
+\newblock In \emph{Proceedings of the IEEE conference on computer vision and
+  pattern recognition}, pp.\  3974--3983, 2018.
 
 \bibitem[Xiao et~al.(2025)Xiao, Xu, Xin, and Li]{fbrt-yolo}
 Xiao, Y., Xu, T., Xin, Y., and Li, J.
@@ -185,13 +241,16 @@ Xiao, Y., Xu, T., Xin, Y., and Li, J.
 
 \bibitem[Xu et~al.(2023)Xu, Liao, Zhang, Li, He, and Wu]{haar}
 Xu, G., Liao, W., Zhang, X., Li, C., He, X., and Wu, X.
-\newblock Haar wavelet downsampling: A simple but effective downsampling module for semantic segmentation.
+\newblock Haar wavelet downsampling: A simple but effective downsampling module
+  for semantic segmentation.
 \newblock \emph{Pattern Recognition}, 143:\penalty0 109819, 2023.
 \newblock ISSN 0031-3203.
 \newblock \doi{https://doi.org/10.1016/j.patcog.2023.109819}.
-\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0031320323005174}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0031320323005174}.
 
-\bibitem[Yu \& Koltun(2016)Yu and Koltun]{yu2016multiscalecontextaggregationdilated}
+\bibitem[Yu \& Koltun(2016)Yu and
+  Koltun]{yu2016multiscalecontextaggregationdilated}
 Yu, F. and Koltun, V.
 \newblock Multi-scale context aggregation by dilated convolutions, 2016.
 \newblock URL \url{https://arxiv.org/abs/1511.07122}.
@@ -199,11 +258,15 @@ Yu, F. and Koltun, V.
 \bibitem[Yu et~al.(2020)Yu, Gong, Jiang, Ye, and Han]{yu2020scale}
 Yu, X., Gong, Y., Jiang, N., Ye, Q., and Han, Z.
 \newblock Scale match for tiny person detection.
-\newblock In \emph{Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision}, pp.\  1257--1265, 2020.
+\newblock In \emph{Proceedings of the IEEE/CVF Winter Conference on
+  Applications of Computer Vision}, pp.\  1257--1265, 2020.
 
-\bibitem[Zhang et~al.(2022{\natexlab{a}})Zhang, Li, Liu, Zhang, Su, Zhu, Ni, and Shum]{dino}
-Zhang, H., Li, F., Liu, S., Zhang, L., Su, H., Zhu, J., Ni, L.~M., and Shum, H.-Y.
-\newblock {DINO}: {DETR} with improved denoising anchor boxes for end-to-end object detection.
+\bibitem[Zhang et~al.(2022{\natexlab{a}})Zhang, Li, Liu, Zhang, Su, Zhu, Ni,
+  and Shum]{dino}
+Zhang, H., Li, F., Liu, S., Zhang, L., Su, H., Zhu, J., Ni, L.~M., and Shum,
+  H.-Y.
+\newblock {DINO}: {DETR} with improved denoising anchor boxes for end-to-end
+  object detection.
 \newblock \emph{arXiv preprint arXiv:2203.03605}, 2022{\natexlab{a}}.
 
 \bibitem[Zhang(2019)]{zhang2019shiftinvariant}
@@ -214,9 +277,11 @@ Zhang, R.
 \bibitem[Zhang et~al.(2022{\natexlab{b}})Zhang, Zeng, Guo, and Zhang]{elan}
 Zhang, X., Zeng, H., Guo, S., and Zhang, L.
 \newblock Efficient long-range attention network for image super-resolution.
-\newblock In \emph{European Conference on Computer Vision}, pp.\  649--667. Springer, 2022{\natexlab{b}}.
+\newblock In \emph{European Conference on Computer Vision}, pp.\  649--667.
+  Springer, 2022{\natexlab{b}}.
 
-\bibitem[Zhao et~al.(2024)Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen]{rt-detr}
+\bibitem[Zhao et~al.(2024)Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and
+  Chen]{rt-detr}
 Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., and Chen, J.
 \newblock Detrs beat yolos on real-time object detection.
 \newblock \emph{arXiv preprint arXiv:2304.08069}, 2024.

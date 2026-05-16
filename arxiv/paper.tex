@@ -859,9 +859,7 @@ We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_co
 
 \subsection{Real-world inference efficiency}
 
-
-
-As shown in Table~\ref{tab:fps_efficiency} and Appendix~\ref{sec:appendix_h_training_configs}, DERNet preserves strong real-world throughput across server and edge hardware while maintaining favorable accuracy-efficiency trade-offs, particularly relative to prior frequency-domain methods, with DERNet-S achieving 162/22 FPS and DERNet-M reaching 44.7 val mAP$_{50}$ at 134/16 FPS on A100/Jetson Nano.
+As shown in Table~\ref{tab:fps_efficiency} and Appendix~\ref{sec:appendix_h_training_configs}, DERNet offers a favorable accuracy-efficiency trade-off for real-world deployment, particularly compared with prior frequency-domain methods that often improve representation quality at the cost of additional computation. DERNet-S achieves 162/22 FPS on A100/Jetson Nano, while DERNet-M reaches 44.7 val mAP$_{50}$ with 134/16 FPS, showing that our stage-aware frequency-guided design translates spectral enhancement into consistent accuracy gains without compromising practical inference efficiency, even on resource-constrained edge hardware.
 
 %---------------------
 \section{Analyses and Discussion}
