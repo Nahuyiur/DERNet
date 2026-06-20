@@ -9,7 +9,7 @@
 % Recommended, but optional, packages for figures and better typesetting:
 \usepackage{microtype}
 \usepackage{graphicx}
-\graphicspath{{../images/}}
+\graphicspath{{images/}}
 \usepackage{subcaption}
 \usepackage{float}
 \usepackage{booktabs} % for professional tables
@@ -123,7 +123,7 @@
 
 % The \icmltitle you define below is probably too long as a header.
 % Therefore, a short form for the running title is supplied here:
-\icmltitlerunning{Submission and Formatting Instructions for ICML 2026}
+\icmltitlerunning{Frequency-Guided Representation Learning for Small Object Detection}
 
 \begin{document}
 \makeatletter
@@ -145,24 +145,27 @@
   % You can specify symbols, otherwise they are numbered in order. Ideally, you
   % should not use this facility. Affiliations will be numbered in order of
   % appearance and this is the preferred way.
-  \icmlsetsymbol{equal}{}
+  \icmlsetsymbol{equal}{*}
+  \icmlsetsymbol{corr}{\ensuremath{\dagger}}
 
   \begin{icmlauthorlist}
     \icmlauthor{Yuhan Rui}{equal,sch}
     \icmlauthor{Shihan Qiao}{equal,sch}
-    \icmlauthor{Yibin Lou}{sch}
-    \icmlauthor{Mingxi Yu}{sch}
+    \icmlauthor{Yibin Lou}{equal,sch}
+    \icmlauthor{Mingxi Yu}{equal,sch}
     \icmlauthor{Yanqiao Chen}{sch}
     \icmlauthor{Dongsheng Hou}{sch}
     \icmlauthor{Yutong Wan}{sch}
     %\icmlauthor{}{sch}
     \icmlauthor{Zhen Cao}{sch}
-    \icmlauthor{Qi Hao}{sch}
+    \icmlauthor{Athena Zhuoming Zhong}{upenn}
+    \icmlauthor{Qi Hao}{corr,sch}
     %\icmlauthor{}{sch}
     %\icmlauthor{}{sch}
   \end{icmlauthorlist}
 
   \icmlaffiliation{sch}{Southern University of Science and Technology, Shenzhen, China}
+  \icmlaffiliation{upenn}{University of Pennsylvania}
 
   \icmlcorrespondingauthor{Yuhan Rui}{12310520@mail.sustech.edu.cn}
   \icmlcorrespondingauthor{Qi Hao}{hao.q@sustech.edu.cn}
@@ -185,7 +188,7 @@
 
 % Use ONE of the following lines. DO NOT remove the command.
 % If you have no special notice, KEEP empty braces:
-\printAffiliationsAndNotice{}  % no special notice (required even if empty)
+\printAffiliationsAndNotice{\icmlEqualContribution \textsuperscript{\ensuremath{\dagger}}Corresponding author. }
 % Or, if applicable, use the standard equal contribution text:
 % \printAffiliationsAndNotice{\icmlEqualContribution}
 
@@ -664,23 +667,23 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
       >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
       >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
       >{\LARGE}c >{\LARGE}c >{\LARGE}c @{}}
-      \toprule[1.5pt]
+      \toprule[3.6pt]
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
       & \multicolumn{6}{c}{{\fontsize{21pt}{23pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{21pt}{23pt}\selectfont\textbf{Efficiency}}} \\[-2.5pt]
       % 补充：Performance和Efficiency下方的横线（精准覆盖对应列）
-      \cmidrule(lr){5-10} \cmidrule(lr){11-13}
+      \cmidrule[1.25pt](lr){5-10} \cmidrule[1.25pt](lr){11-13}
       % 表格第2行：模块列第二个字母 + Val/Test 二级标题 + Efficiency列空
       \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
       & \multicolumn{3}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Test}}} & & & \\[-2.5pt]
       % 补充：Val/Test下方的横线
-      \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+      \cmidrule[1.15pt](lr){5-7} \cmidrule[1.15pt](lr){8-10}
       % 表格第3行：模块列第三个字母 + Val/Test具体指标 + Efficiency具体指标
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
       & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
       & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
       & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{Model size/MB}} \\[-2.5pt]
-      \midrule
+      \midrule[1.7pt]
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
       & 0.496 & 0.377 & \mapcellA{0.384}{} & 0.421 & 0.337 & \mapcellA{0.311}{} & 9.4 & 21.6 & 18.3 \\
@@ -711,7 +714,7 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
       % 表格第13行：DERNet-S版本
       \multicolumn{4}{c}{\textbf{DERNet-S}}
       & \cellcolor{blue!5}0.503 & \cellcolor{blue!5}0.382 & \cellcolor{blue!5}\mapcellA{0.398}{0.014} & \cellcolor{blue!5}0.420 & \cellcolor{blue!5}0.344 & \cellcolor{blue!5}\mapcellA{0.316}{0.005}       & \cellcolor{blue!5}1.3 & \cellcolor{blue!5}13.3 & \cellcolor{blue!5}3.4 \\
-      \bottomrule[1.5pt]
+      \bottomrule[3.6pt]
     \end{tabular}
   }
   \vspace{-0.3cm}
@@ -719,54 +722,6 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
 
 
 \noindent Table~\ref{tab:ablation} details the stepwise integration of our proposed modules into YOLOv11-S baseline ($0.384/0.311$ mAP$_{50}$ on val/test). Each component contributes consistent gains ($>0.013$), with FDHead yielding the most significant boost ($>0.03$). The full integration culminates in a peak performance of 0.458/0.370 mAP$_{50}$, validating the cumulative efficacy of our design. Notably, the DERNet-S variant, optimized with C3\_Faster and channel reduction, still outperforms the baseline while slashing parameters to just 1.3M.
-
-%%-------------------
-
-
-\begin{table*}[t]
-  \caption{\textbf{TIDE error decomposition.} Values are reported as A/B for paired settings in each row.}
-  \label{tab:tide}
-  \centering
-  \setlength\tabcolsep{1.8pt}
-  \renewcommand{\arraystretch}{1.18}
-  \fontsize{3pt}{4pt}\selectfont
-  \resizebox{\textwidth}{!}{
-      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}*{8}{>{\raggedright\arraybackslash}p{0.5cm}}>{\raggedright\arraybackslash}p{0.95cm}@{}}
-      \toprule
-      {\fontsize{4pt}{5pt}\selectfont\textbf{Architecture}}
-      & \multicolumn{6}{c}{\fontsize{4pt}{5pt}\selectfont\textbf{Main Errors}}
-  & \multicolumn{2}{c}{\fontsize{4pt}{5pt}\selectfont\textbf{Special Errors}}
-  & {\fontsize{4pt}{5pt}\selectfont\textbf{Small bbox}}\\[-2.2pt]
-  \cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule{10-10}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Cls}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Loc}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Both}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Dupe}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Bkg}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Miss}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{FalsePos}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{FalseNeg}}
-  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{APs}}\\[-2.2pt]
-      \midrule
-      \noalign{\vspace{-1.5ex}}
-      {\fontsize{3pt}{4pt}\selectfont\textbf{YOLOv11-S/M}} & 22.03/22.04 & 3.97/4.51 & 0.27/0.32 & 0.09/0.08 & 3.07/3.65 & 7.06/8.08 & 13.47/13.77 & 29.13/32.96 & 12.57/16.13 \\
-      {\fontsize{3pt}{4pt}\selectfont\textbf{DERNet-S/M}} & 21.84/21.95\tidedown & 3.53/3.88\tidedown & 0.36/0.43 & 0.28/0.25 & 2.46/2.88\tidedown & 6.72/6.90\tidedown & 17.95/18.23 & 25.10/26.34\tidedown & 15.72/18.40\tideupAB{3.15}{2.27} \\\specialrule{0.45pt}{0pt}{0pt}
-      \specialrule{0.15pt}{0.20ex}{0pt}
-      {\fontsize{3pt}{4pt}\selectfont\textbf{RT-DETR-R18/R50}} & 16.54/15.87 & 3.39/3.98 & 0.67/0.75 & 0.50/0.45 & 2.68/3.16 & 15.02/14.94 & 15.85/16.79 & 30.24/30.01 & 23.85/30.04 \\
-      {\fontsize{3pt}{4pt}\selectfont\textbf{RT-DETR-R18}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/R50}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}}  & 16.23/15.26\tidedown & 3.26/3.54\tidedown & 0.70/0.77 & 0.77/0.73 & 2.45/2.87\tidedown & 13.90/13.62\tidedown & 16.22/16.91 & 29.55/29.34\tidedown & 25.60/32.37\tideupAB{1.75}{2.33} \\
-      \specialrule{0.45pt}{0pt}{0pt}
-      \specialrule{0.15pt}{0.20ex}{0.4ex}
-      {\fontsize{3pt}{4pt}\selectfont\textbf{RTMDet-R2-T/S}} & 8.56/10.72 & 6.66/6.69 & 0.55/0.59 & 0.00/0.00 & 3.99/4.27 & 6.82/6.50 & 27.60/27.11 & 19.47/19.98 & 16.06/17.45 \\
-      {\fontsize{3pt}{4pt}\selectfont\textbf{RTMDet-R2-T}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/S}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}} & 10.30/10.91 & 6.60/6.60\tidedown & 0.53/0.57\tidedown & 0.00/0.00 & 4.28/4.55 & 6.71/6.44\tidedown & 28.31/27.86 & 18.22/19.18\tidedown & 20.10/23.61\tideupAB{4.04}{6.16} \\
-      \specialrule{0.45pt}{0pt}{0pt}
-      \specialrule{0.15pt}{0.20ex}{0.4ex}
-      {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S/L}} & 13.04/8.34 & 3.42/2.86 & 0.19/0.13 & 0.02/0.01 & 1.82/1.62 & 11.84/13.79 & 14.33/14.99 & 29.99/30.56 & 8.67/9.13 \\
-      {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/L}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 10.91/11.75\tideupAB{2.24}{2.62} \\
-      \noalign{\vspace{-1.5ex}}
-      \bottomrule
-      \end{tabular}}
-      \vspace{-0.2cm}
-  \end{table*}
 \subsection{Across-architecture Study}
 
     
@@ -774,6 +729,9 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
 
 
 \subsection{Comparison with State-of-the-art}
+\vspace{-0.35cm}
+
+\noindent We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison}. DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our design.
 
 \begin{table}[H]
   \centering
@@ -820,46 +778,87 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
   \end{tabular}
 \end{table}
 
-We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison}. DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our design.
-
-\begin{table}[h]
+\begin{table*}[t]
+  \caption{\textbf{TIDE error decomposition.} Values are reported as A/B for paired settings in each row.}
+  \label{tab:tide}
   \centering
-  \caption{
-  Real-world efficiency and accuracy comparison on VisDrone2019 validation set.
-  FPS is evaluated on both NVIDIA A100 GPU and NVIDIA Jetson Nano.
-  }
-  \label{tab:fps_efficiency}
-  \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{0.95}
-  \fontsize{5pt}{6pt}\selectfont
-  \begin{tabular}{lccccc}
-  \toprule
-  \cellcolor{blue!5}\textbf{Model} 
-  & \cellcolor{blue!5}\textbf{Params/M} 
-  & \cellcolor{blue!5}\textbf{GFLOPs} 
-  & \cellcolor{blue!5}\textbf{VisDrone Val mAP$_{50}$} 
-  & \cellcolor{blue!5}\textbf{FPS on A100} 
-  & \cellcolor{blue!5}\textbf{FPS on Jetson Nano} \\
-  \midrule
-  
-  WDFS-DETR~\\ \cite{liu2025wdfs}   & 19.9  & 53.7  & 47.5 & 117 & 10 \\
-  WCDB-YOLO~\\ \cite{luan2026wcdb}   & 19.8  & 60.1  & 45.5 & 114 & 9  \\
-  FBRT-YOLO-S~\\ \cite{fbrt-yolo} & 2.9   & 22.9  & 42.4 & 143 & 22 \\
-  D-FINE-S~\\ \cite{peng2024dfine}    & 10.18 & 24.86 & 45.4 & 140 & 20 \\
-  
-  \midrule
-  
-  \textbf{DERNet-S} & \textbf{1.3} & \textbf{13.3} & \textbf{39.8} & \textbf{162} & \textbf{22} \\
-  \textbf{DERNet-M} & \textbf{2.9} & \textbf{29.4} & \textbf{44.7} & \textbf{134} & \textbf{16} \\
-  
-  \bottomrule
-  \end{tabular}
-  \vspace{-0.3cm}
-\end{table}
+  \setlength\tabcolsep{1.8pt}
+  \renewcommand{\arraystretch}{1.18}
+  \fontsize{3pt}{4pt}\selectfont
+  \resizebox{\textwidth}{!}{
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}*{8}{>{\raggedright\arraybackslash}p{0.5cm}}>{\raggedright\arraybackslash}p{0.95cm}@{}}
+      \toprule
+      {\fontsize{4pt}{5pt}\selectfont\textbf{Architecture}}
+      & \multicolumn{6}{c}{\fontsize{4pt}{5pt}\selectfont\textbf{Main Errors}}
+  & \multicolumn{2}{c}{\fontsize{4pt}{5pt}\selectfont\textbf{Special Errors}}
+  & {\fontsize{4pt}{5pt}\selectfont\textbf{Small bbox}}\\[-2.2pt]
+  \cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule{10-10}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Cls}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Loc}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Both}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Dupe}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Bkg}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{Miss}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{FalsePos}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{FalseNeg}}
+  & \cellcolor{blue!5}{\fontsize{3.5pt}{4.5pt}\selectfont\textbf{APs}}\\[-2.2pt]
+      \midrule
+      \noalign{\vspace{-1.5ex}}
+      {\fontsize{3pt}{4pt}\selectfont\textbf{YOLOv11-S/M}} & 22.03/22.04 & 3.97/4.51 & 0.27/0.32 & 0.09/0.08 & 3.07/3.65 & 7.06/8.08 & 13.47/13.77 & 29.13/32.96 & 12.57/16.13 \\
+      {\fontsize{3pt}{4pt}\selectfont\textbf{DERNet-S/M}} & 21.84/21.95\tidedown & 3.53/3.88\tidedown & 0.36/0.43 & 0.28/0.25 & 2.46/2.88\tidedown & 6.72/6.90\tidedown & 17.95/18.23 & 25.10/26.34\tidedown & 15.72/18.40\tideupAB{3.15}{2.27} \\\specialrule{0.45pt}{0pt}{0pt}
+      \specialrule{0.15pt}{0.20ex}{0pt}
+      {\fontsize{3pt}{4pt}\selectfont\textbf{RT-DETR-R18/R50}} & 16.54/15.87 & 3.39/3.98 & 0.67/0.75 & 0.50/0.45 & 2.68/3.16 & 15.02/14.94 & 15.85/16.79 & 30.24/30.01 & 23.85/30.04 \\
+      {\fontsize{3pt}{4pt}\selectfont\textbf{RT-DETR-R18}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/R50}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}}  & 16.23/15.26\tidedown & 3.26/3.54\tidedown & 0.70/0.77 & 0.77/0.73 & 2.45/2.87\tidedown & 13.90/13.62\tidedown & 16.22/16.91 & 29.55/29.34\tidedown & 25.60/32.37\tideupAB{1.75}{2.33} \\
+      \specialrule{0.45pt}{0pt}{0pt}
+      \specialrule{0.15pt}{0.20ex}{0.4ex}
+      {\fontsize{3pt}{4pt}\selectfont\textbf{RTMDet-R2-T/S}} & 8.56/10.72 & 6.66/6.69 & 0.55/0.59 & 0.00/0.00 & 3.99/4.27 & 6.82/6.50 & 27.60/27.11 & 19.47/19.98 & 16.06/17.45 \\
+      {\fontsize{3pt}{4pt}\selectfont\textbf{RTMDet-R2-T}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/S}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}} & 10.30/10.91 & 6.60/6.60\tidedown & 0.53/0.57\tidedown & 0.00/0.00 & 4.28/4.55 & 6.71/6.44\tidedown & 28.31/27.86 & 18.22/19.18\tidedown & 20.10/23.61\tideupAB{4.04}{6.16} \\
+      \specialrule{0.45pt}{0pt}{0pt}
+      \specialrule{0.15pt}{0.20ex}{0.4ex}
+      {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S/L}} & 13.04/8.34 & 3.42/2.86 & 0.19/0.13 & 0.02/0.01 & 1.82/1.62 & 11.84/13.79 & 14.33/14.99 & 29.99/30.56 & 8.67/9.13 \\
+      {\fontsize{3pt}{4pt}\selectfont\textbf{PP-PicoDet-S}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}\textbf{/L}\textsuperscript{\fontsize{2pt}{2.5pt}\selectfont +}} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 10.91/11.75\tideupAB{2.24}{2.62} \\
+      \noalign{\vspace{-1.5ex}}
+      \bottomrule
+      \end{tabular}}
+      \vspace{-0.2cm}
+  \end{table*}
 
 \subsection{Real-world inference efficiency}
 
-As shown in Table~\ref{tab:fps_efficiency} and Appendix~\ref{sec:appendix_h_training_configs}, DERNet offers a favorable accuracy-efficiency trade-off for real-world deployment, particularly compared with prior frequency-domain methods that often improve representation quality at the cost of additional computation. DERNet-S achieves 162/22 FPS on A100/Jetson Nano, while DERNet-M reaches 44.7 val mAP$_{50}$ with 134/16 FPS, showing that our stage-aware frequency-guided design translates spectral enhancement into consistent accuracy gains without compromising practical inference efficiency, even on resource-constrained edge hardware.
+\vspace{-0.15cm}
+\begin{table}[H]
+  \centering
+  \caption{Real-world efficiency and accuracy comparison on VisDrone2019 validation set. FPS is evaluated on both NVIDIA A100 GPU and NVIDIA Jetson Nano.}
+  \label{tab:fps_efficiency}
+  \vspace{-0.45em}
+  \setlength{\tabcolsep}{2.2pt}
+  \renewcommand{\arraystretch}{1.02}
+  \fontsize{5.8pt}{6.8pt}\selectfont
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lccccc@{}}
+  \toprule[1.1pt]
+  \cellcolor{blue!5}\textbf{Model}
+  & \cellcolor{blue!5}\textbf{Params/M}
+  & \cellcolor{blue!5}\textbf{GFLOPs}
+  & \cellcolor{blue!5}\textbf{mAP$_{50}$}
+  & \cellcolor{blue!5}\textbf{A100 FPS}
+  & \cellcolor{blue!5}\textbf{Nano FPS} \\
+  \midrule[0.55pt]
+  WDFS-DETR~{\scriptsize\cite{liu2025wdfs}} & 19.9 & 53.7 & 47.5 & 117 & 10 \\
+  WCDB-YOLO~{\scriptsize\cite{luan2026wcdb}} & 19.8 & 60.1 & 45.5 & 114 & 9 \\
+  FBRT-YOLO-S~{\scriptsize\cite{fbrt-yolo}} & 2.9 & 22.9 & 42.4 & 143 & 22 \\
+  D-FINE-S~{\scriptsize\cite{peng2024dfine}} & 10.18 & 24.86 & 45.4 & 140 & 20 \\
+  \midrule[0.55pt]
+  \rowcolor{green!5}
+  \textbf{DERNet-S} & \textbf{1.3} & \textbf{13.3} & \textbf{39.8} & \textbf{162} & \textbf{22} \\
+  \rowcolor{green!5}
+  \textbf{DERNet-M} & \textbf{2.9} & \textbf{29.4} & \textbf{44.7} & \textbf{134} & \textbf{16} \\
+  \bottomrule[1.1pt]
+  \end{tabular}}
+  \vspace{-0.3cm}
+\end{table}
+
+\noindent As shown in Table~\ref{tab:fps_efficiency} and Appendix~\ref{sec:appendix_h_training_configs}, DERNet offers a favorable accuracy-efficiency trade-off for real-world deployment, particularly compared with prior frequency-domain methods that often improve representation quality at the cost of additional computation. DERNet-S achieves 162/22 FPS on A100/Jetson Nano, while DERNet-M reaches 44.7 val mAP$_{50}$ with 134/16 FPS, showing that our stage-aware frequency-guided design translates spectral enhancement into consistent accuracy gains without compromising practical inference efficiency, even on resource-constrained edge hardware.
 
 %---------------------
 \section{Analyses and Discussion}
@@ -871,42 +870,46 @@ We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}).
 \subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
 
 We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace{-0.2cm}
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{frequency_ratio_new.pdf}
-  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.7cm}
-\end{figure}
-\begin{figure*}[t]
+\addtocounter{figure}{1}
+\begin{figure*}[!b]
   \centering
   \setlength{\tabcolsep}{0pt}%
   \renewcommand{\arraystretch}{0}%
   \fontsize{5pt}{6pt}\selectfont
   \begin{tabular}{@{}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{\hspace{0pt}}c@{}}
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/gt_vis_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_vis_baseline.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_vis_improved.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/f_feature_deep_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_vis.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_vis_baseline_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_vis_improved_clip.png} \\
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/gt_tp_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_tp_baseline.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/heatmap_tp_improved.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/e_feature_shallow_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/f_feature_deep_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/g_spectrum_shallow_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/h_spectrum_deep_tp.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_tp_baseline_clip.png} & 
-  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{../images/prediction_tp_improved_clip.png} \\[0.7ex]
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/gt_vis_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_vis_baseline.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_vis_improved.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/e_feature_shallow_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/f_feature_deep_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/g_spectrum_shallow_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/h_spectrum_deep_vis.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_vis_baseline_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_vis_improved_clip.png} \\
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/gt_tp_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_tp_baseline.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/heatmap_tp_improved.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/e_feature_shallow_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/f_feature_deep_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/g_spectrum_shallow_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/h_spectrum_deep_tp.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_tp_baseline_clip.png} & 
+  \includegraphics[width=0.11\textwidth,height=0.10\textwidth]{images/prediction_tp_improved_clip.png} \\[0.7ex]
   \textbf{GT} & \textbf{Heatmaps (Baseline)} & \textbf{Heatmaps (DERNet-S)} & \textbf{Feature (Baseline)} & \textbf{Feature (DERNet-S)} & \textbf{Spectrum (Baseline)} & \textbf{Spectrum (DERNet-S)} & \textbf{Results (Baseline)} & \textbf{Results (DERNet-S)} \\
   \end{tabular}
   \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
   \label{fig:visualization}
 \end{figure*}
+\addtocounter{figure}{-2}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth,trim={22pt 18pt 22pt 18pt},clip]{frequency_ratio_new.pdf}
+  \vspace{-0.5em}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.55cm}
+\end{figure}
+\addtocounter{figure}{1}
 %-------------Done
 \section{Conclusion}
 
@@ -1101,10 +1104,10 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet-R2, PP-PicoDe
   \setlength{\tabcolsep}{2pt}
   \renewcommand{\arraystretch}{0}
   \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
-      \includegraphics[width=0.21\textwidth]{../images/0000001_02999_d_0000005_original_image.png} &
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_fft_magnitude_spectrum.png} &
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_final_enhanced.png} &
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
+      \includegraphics[width=0.21\textwidth]{images/0000001_02999_d_0000005_original_image.png} &
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_fft_magnitude_spectrum.png} &
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_loggabor_final_enhanced.png} &
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
       \tiny \textbf{(a) Original} & \tiny \textbf{(b) FFT} & \tiny \textbf{(c) Log-Gabor} & \tiny \textbf{(d) Wavelet}
   \end{tabular}
   \caption{\textbf{Qualitative comparison of frequency-domain methods on a VisDrone2019 image.} (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions).}
@@ -1116,10 +1119,10 @@ Across all four detector families (YOLOv11/DERNet, RT-DETR, RTMDet-R2, PP-PicoDe
   \setlength{\tabcolsep}{2pt}
   \renewcommand{\arraystretch}{0}
   \begin{tabular}{@{}c@{}c@{}c@{}c@{}}
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_0.png} &
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orient_45.png} &
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png} &
-      \includegraphics[width=0.24\textwidth]{../images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_loggabor_orient_0.png} &
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_loggabor_orient_45.png} &
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png} &
+      \includegraphics[width=0.24\textwidth]{images/0000001_02999_d_0000005_wavelet_high_freq_energy.png} \\[0.7ex]
       \tiny \textbf{(a) 0° orientation} & \tiny \textbf{(b) 45° orientation} & \tiny \textbf{(c) Log-Gabor aggregated} & \tiny \textbf{(d) Wavelet high-freq}
   \end{tabular}
   \caption{\textbf{Log-Gabor directional selectivity demonstration.} (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison.}
@@ -1226,16 +1229,16 @@ Overall, increasing either K or S consistently increases compute and parameters,
   \setlength{\tabcolsep}{0pt}
   \renewcommand{\arraystretch}{0}
   \begin{tabular}{@{}c@{}c@{}c@{}c@{}c@{}}
-      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_2_0000063_08000_d_0000009.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_7_0000087_00299_d_0000002.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_9_9999947_00000_d_0000008.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/visdrone_10_0000320_04050_d_0000012.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg} \\
-      \includegraphics[width=0.19\textwidth]{../images/good_case/uavdt_6_dji5400701_6.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf.395f1133e50b8ab6808b7f0fb824b32a.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_4_youtube_V0005_I0001760_jpg.rf.b12f1ea40906cf1e8ea6d3d90c4bf384.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be8c9b73748661b8313f5.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636bf2732dd59b19e8c6059e.jpg} \\[0.7ex]
+      \includegraphics[width=0.19\textwidth]{images/good_case/visdrone_2_0000063_08000_d_0000009.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/visdrone_7_0000087_00299_d_0000002.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/visdrone_9_9999947_00000_d_0000008.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/visdrone_10_0000320_04050_d_0000012.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg} \\
+      \includegraphics[width=0.19\textwidth]{images/good_case/uavdt_6_dji5400701_6.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf.395f1133e50b8ab6808b7f0fb824b32a.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/tinyperson_4_youtube_V0005_I0001760_jpg.rf.b12f1ea40906cf1e8ea6d3d90c4bf384.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be8c9b73748661b8313f5.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636bf2732dd59b19e8c6059e.jpg} \\[0.7ex]
   \end{tabular}
 
   \caption{Successful detection cases where DERNet-S accurately detects and localizes small and distant objects.}
@@ -1247,16 +1250,16 @@ Overall, increasing either K or S consistently increases compute and parameters,
   \setlength{\tabcolsep}{0pt}
   \renewcommand{\arraystretch}{0}
   \begin{tabular}{@{}c@{}c@{}c@{}c@{}c@{}}
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/gt_1.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/gt_2.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/gt_3.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/gt_4.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/gt_5.jpg} \\
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_1.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_2.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_3.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_4.jpg} &
-      \includegraphics[width=0.19\textwidth]{../images/a2_append/pred_5.jpg} \\[0.7ex]
+      \includegraphics[width=0.19\textwidth]{images/a2_append/gt_1.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/gt_2.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/gt_3.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/gt_4.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/gt_5.jpg} \\
+      \includegraphics[width=0.19\textwidth]{images/a2_append/pred_1.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/pred_2.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/pred_3.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/pred_4.jpg} &
+      \includegraphics[width=0.19\textwidth]{images/a2_append/pred_5.jpg} \\[0.7ex]
       \tiny \textbf{(a) Distant objects} & \tiny \textbf{(b) Incorrect segmentation} & \tiny \textbf{(c) Extremely small objects} & \tiny \textbf{(d) Tightly-clustered objects} & \tiny \textbf{(e) Occluded objects}
   \end{tabular}
 
@@ -1816,7 +1819,7 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{../images/perclass_vis.png}
+\includegraphics[width=0.85\columnwidth]{images/perclass_vis.png}
 \caption{Per-class performance comparison on VisDrone2019 validation set and test set.}
 \label{fig:perclass_val}
 \end{figure}
@@ -1824,25 +1827,25 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
 \clearpage
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{../images/perclass_tp.png}
+\includegraphics[width=0.85\columnwidth]{images/perclass_tp.png}
 \caption{Per-class performance comparison on TinyPerson validation set and test set.}
-\label{fig:perclass_test}
+\label{fig:perclass_tp}
 \end{figure}
 
 \clearpage
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{../images/perclass_uavdt.png}
+\includegraphics[width=0.85\columnwidth]{images/perclass_uavdt.png}
 \caption{Per-class performance comparison on UAVDT validation set and test set.}
-\label{fig:perclass_test}
+\label{fig:perclass_uavdt}
 \end{figure}
 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\columnwidth]{../images/perclass_dotav1.png}
+\includegraphics[width=0.85\columnwidth]{images/perclass_dotav1.png}
 \caption{Per-class performance comparison on Dotav1 validation set.}
-\label{fig:perclass_test}
+\label{fig:perclass_dotav1}
 \end{figure}
 
 
@@ -1854,10 +1857,10 @@ All attributes are evaluated at the level of \emph{frequency-domain enhancement 
   \setlength{\tabcolsep}{1.2pt}
   \renewcommand{\arraystretch}{0.95}
   \begin{tabular}{c c}
-  \includegraphics[width=0.42\textwidth]{../images/overall-vis.png} &
-  \includegraphics[width=0.42\textwidth]{../images/overall-tp.png} \\
-  \includegraphics[width=0.42\textwidth]{../images/overall-uavdt.png} &
-  \includegraphics[width=0.42\textwidth]{../images/overall-dotav1.png} \\
+  \includegraphics[width=0.42\textwidth]{images/overall-vis.png} &
+  \includegraphics[width=0.42\textwidth]{images/overall-tp.png} \\
+  \includegraphics[width=0.42\textwidth]{images/overall-uavdt.png} &
+  \includegraphics[width=0.42\textwidth]{images/overall-dotav1.png} \\
   \end{tabular}
   \caption{Dataset-dependent overall distribution comparison across four benchmarks.}
   \label{fig:dataset_distribution_overall}
