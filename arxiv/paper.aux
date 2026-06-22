@@ -1,0 +1,249 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{sod_applications}
+\citation{lin2014microsoft}
+\citation{zhang2019shiftinvariant}
+\citation{sabl2019}
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:frequency}{{1}{1}{\textbf {Motivation of frequency-domain bias in small-object detection.} High-frequency energy ratio (HF/total) across object scales, where HF is defined by 2D FFT components whose radial distance from the spectrum center exceeds 33\% of the maximum radius}{figure.caption.1}{}}
+\newlabel{fig:frequency@cref}{{[figure][1][]1}{[1][1][]1}{}{}{}}
+\citation{yu2016multiscalecontextaggregationdilated,fpn}
+\citation{tan2020efficientdetscalableefficientobject}
+\citation{gfnet,fcanet}
+\citation{yolov1,yolov11,yolo26}
+\citation{fbrt-yolo,elan}
+\citation{detr}
+\citation{rt-detr}
+\citation{dino}
+\citation{mobileuvit}
+\citation{fasterrcnn,ssd}
+\citation{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking}
+\citation{du2024cfpt}
+\citation{hs-fpn}
+\citation{lsnet,fbrt-yolo}
+\newlabel{fig:comparison}{{2}{2}{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set}{figure.caption.2}{}}
+\newlabel{fig:comparison@cref}{{[figure][2][]2}{[1][2][]2}{}{}{}}
+\citation{gfnet}
+\citation{fcanet}
+\citation{fdconv}
+\citation{freqfusion}
+\citation{wtconv,haar,wavelet-transformer}
+\citation{chen2026freq-detr}
+\newlabel{fig:framework}{{3}{3}{\textbf {Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf {Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf {systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream}{figure.caption.3}{}}
+\newlabel{fig:framework@cref}{{[figure][3][]3}{[1][2][]3}{}{}{}}
+\newlabel{fig:wdg}{{4}{4}{\textbf {Architecture of the Wavelet-Difference Gate (WDG)}. WDG decomposes features via Haar DWT, refines the low-frequency subband with RepCDC, predicts a content-adaptive gate from high-frequency subbands, and reconstructs via IDWT with a skip connection}{figure.caption.4}{}}
+\newlabel{fig:wdg@cref}{{[figure][4][]4}{[1][3][]4}{}{}{}}
+\newlabel{alg:der_insertion}{{1}{4}{DER insertion across the architecture}{algorithm.1}{}}
+\newlabel{alg:der_insertion@cref}{{[algorithm][1][]1}{[1][3][]4}{}{}{}}
+\newlabel{eq:der_operator}{{1}{4}{}{equation.1}{}}
+\newlabel{eq:der_operator@cref}{{[equation][1][]1}{[1][4][]4}{}{}{}}
+\newlabel{eq:wdg_proj}{{2}{5}{}{equation.2}{}}
+\newlabel{eq:wdg_proj@cref}{{[equation][2][]2}{[1][5][]5}{}{}{}}
+\newlabel{eq:wdg_repcdc}{{3}{5}{}{equation.3}{}}
+\newlabel{eq:wdg_repcdc@cref}{{[equation][3][]3}{[1][5][]5}{}{}{}}
+\newlabel{eq:wdg_gate}{{4}{5}{}{equation.4}{}}
+\newlabel{eq:wdg_gate@cref}{{[equation][4][]4}{[1][5][]5}{}{}{}}
+\newlabel{eq:wdg_modulate}{{5}{5}{}{equation.5}{}}
+\newlabel{eq:wdg_modulate@cref}{{[equation][5][]5}{[1][5][]5}{}{}{}}
+\newlabel{fig:lge}{{5}{5}{\textbf {Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution}{figure.caption.5}{}}
+\newlabel{fig:lge@cref}{{[figure][5][]5}{[1][5][]5}{}{}{}}
+\newlabel{eq:wdg_recon}{{6}{5}{}{equation.6}{}}
+\newlabel{eq:wdg_recon@cref}{{[equation][6][]6}{[1][5][]5}{}{}{}}
+\newlabel{eq:lgn_lgf}{{7}{5}{}{equation.7}{}}
+\newlabel{eq:lgn_lgf@cref}{{[equation][7][]7}{[1][5][]5}{}{}{}}
+\newlabel{eq:lgn_agg}{{8}{5}{}{equation.8}{}}
+\newlabel{eq:lgn_agg@cref}{{[equation][8][]8}{[1][5][]5}{}{}{}}
+\citation{du2019visdrone}
+\citation{yu2020scale}
+\citation{du2018unmanned}
+\citation{xia2018dota}
+\newlabel{fig:fdhead}{{6}{6}{Architecture of the Frequency-Driven Head (FDHead)}{figure.caption.6}{}}
+\newlabel{fig:fdhead@cref}{{[figure][6][]6}{[1][5][]6}{}{}{}}
+\newlabel{eq:lgn_out}{{9}{6}{}{equation.9}{}}
+\newlabel{eq:lgn_out@cref}{{[equation][9][]9}{[1][5][]6}{}{}{}}
+\newlabel{eq:wtconv_main}{{10}{6}{}{equation.10}{}}
+\newlabel{eq:wtconv_main@cref}{{[equation][10][]10}{[1][6][]6}{}{}{}}
+\newlabel{eq:fdhead_hfgate}{{12}{6}{}{equation.12}{}}
+\newlabel{eq:fdhead_hfgate@cref}{{[equation][12][]12}{[1][6][]6}{}{}{}}
+\newlabel{eq:fdhead_pred}{{13}{6}{}{equation.13}{}}
+\newlabel{eq:fdhead_pred@cref}{{[equation][13][]13}{[1][6][]6}{}{}{}}
+\newlabel{tab:across_arch}{{1}{7}{\textbf {Across-architecture study on VisDrone2019, UAVDT, TinyPerson, and DOTAv1.} Superscript \textsuperscript {\tiny +} denotes modified versions. Progressively deeper colors highlight improvements ($\Delta \geq 0.005$), indicating larger gains over the unenhanced architecture}{table.caption.7}{}}
+\newlabel{tab:across_arch@cref}{{[table][1][]1}{[1][6][]7}{}{}{}}
+\newlabel{tab:ablation}{{2}{7}{Ablation study on YOLO-style architectures}{table.caption.8}{}}
+\newlabel{tab:ablation@cref}{{[table][2][]2}{[1][7][]7}{}{}{}}
+\citation{fbrt-yolo}
+\citation{dai2021dyhead}
+\citation{gfl}
+\citation{tood}
+\citation{cascade-rcnn}
+\citation{RetinaNet}
+\citation{yolox}
+\citation{yolov12}
+\citation{peng2024dfine}
+\citation{huang2025deimdetrimprovedmatching}
+\citation{liu2025wdfs}
+\citation{luan2026wcdb}
+\citation{fbrt-yolo}
+\citation{tide}
+\newlabel{tab:tide}{{3}{8}{\textbf {TIDE error decomposition.} Values are reported as A/B for paired settings in each row}{table.caption.9}{}}
+\newlabel{tab:tide@cref}{{[table][3][]3}{[1][8][]8}{}{}{}}
+\newlabel{tab:sota_comparison}{{4}{8}{Comparison with state-of-the-art methods on VisDrone2019}{table.caption.10}{}}
+\newlabel{tab:sota_comparison@cref}{{[table][4][]4}{[1][8][]8}{}{}{}}
+\newlabel{tab:fps_efficiency}{{5}{8}{Real-world efficiency and accuracy comparison on VisDrone2019 validation set. FPS is evaluated on both NVIDIA A100 GPU and NVIDIA Jetson Nano}{table.caption.11}{}}
+\newlabel{tab:fps_efficiency@cref}{{[table][5][]5}{[1][8][]8}{}{}{}}
+\newlabel{fig:visualization}{{8}{9}{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row)}{figure.caption.12}{}}
+\newlabel{fig:visualization@cref}{{[figure][8][]8}{[1][8][]9}{}{}{}}
+\newlabel{fig:frequency_ratio}{{7}{9}{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right)}{figure.caption.13}{}}
+\newlabel{fig:frequency_ratio@cref}{{[figure][7][]7}{[1][9][]9}{}{}{}}
+\bibdata{example_paper}
+\bibcite{tide}{{1}{2020}{{Bolya et~al.}}{{Bolya, Foley, Hays, and Hoffman}}}
+\bibcite{cascade-rcnn}{{2}{2017}{{Cai \& Vasconcelos}}{{Cai and Vasconcelos}}}
+\bibcite{detr}{{3}{2020}{{Carion et~al.}}{{Carion, Massa, Synnaeve, Usunier, Kirillov, and Zagoruyko}}}
+\bibcite{chen2026freq-detr}{{4}{2026}{{Chen et~al.}}{{Chen, Liu, Sun, and Wang}}}
+\bibcite{freqfusion}{{5}{2024}{{Chen et~al.}}{{Chen, Fu, Gu, Yan, Harada, and Huang}}}
+\bibcite{fdconv}{{6}{2025}{{Chen et~al.}}{{Chen, Gu, Li, Yan, and Fu}}}
+\bibcite{dai2021dyhead}{{7}{2021}{{Dai et~al.}}{{Dai, Chen, Xiao, Chen, Liu, Yuan, and Zhang}}}
+\bibcite{du2018unmanned}{{8}{2018}{{Du et~al.}}{{Du, Qi, Yu, Yang, Duan, Li, Zhang, Huang, and Tian}}}
+\bibcite{du2019visdrone}{{9}{2019}{{Du et~al.}}{{Du, Zhu, Wen, Bian, Lin, Hu, Peng, Zheng, Wang, Zhang, et~al.}}}
+\bibcite{du2024cfpt}{{10}{2024}{{Du et~al.}}{{Du, Hu, Zhao, Jin, and Ma}}}
+\bibcite{tood}{{11}{2021}{{Feng et~al.}}{{Feng, Zhong, Gao, Scott, and Huang}}}
+\bibcite{wtconv}{{12}{2025}{{Finder et~al.}}{{Finder, Amoyal, Treister, and Freifeld}}}
+\bibcite{yolox}{{13}{2021}{{Ge et~al.}}{{Ge, Liu, Wang, Li, and Sun}}}
+\bibcite{huang2025deimdetrimprovedmatching}{{14}{2025}{{Huang et~al.}}{{Huang, Lu, Cun, Yu, Zhou, and Shen}}}
+\bibcite{yolov11}{{15}{2024}{{Khanam \& Hussain}}{{Khanam and Hussain}}}
+\bibcite{li2024rethinking}{{16}{2024}{{Li}}{{}}}
+\bibcite{gfl}{{17}{2020}{{Li et~al.}}{{Li, Wang, Wu, Chen, Hu, Li, Tang, and Yang}}}
+\bibcite{wavelet-transformer}{{18}{2025}{{Li et~al.}}{{Li, Jiao, Liu, Yang, Zhu, Liu, Li, and Ma}}}
+\bibcite{RetinaNet}{{19}{2017{a}}{{Lin et~al.}}{{Lin, Goyal, Girshick, He, and Doll{\'{a}}r}}}
+\bibcite{lin2014microsoft}{{20}{2014}{{Lin et~al.}}{{Lin, Maire, Belongie, Bourdev, Girshick, Hays, Perona, Ramanan, Zitnick, and Doll{\'a}r}}}
+\bibcite{fpn}{{21}{2017{b}}{{Lin et~al.}}{{Lin, Doll{\'a}r, Girshick, He, Hariharan, and Belongie}}}
+\bibcite{liu2025wdfs}{{22}{2025}{{Liu \& Xie}}{{Liu and Xie}}}
+\bibcite{liu2018pathaggregationnetworkinstance}{{23}{2018}{{Liu et~al.}}{{Liu, Qi, Qin, Shi, and Jia}}}
+\bibcite{ssd}{{24}{2016}{{Liu et~al.}}{{Liu, Anguelov, Erhan, Szegedy, Reed, Fu, and Berg}}}
+\bibcite{luan2026wcdb}{{25}{2026}{{Luan et~al.}}{{Luan, Dong, Zhou, Li, Xie, Liu, and Zhu}}}
+\bibcite{peng2024dfine}{{26}{2024}{{Peng et~al.}}{{Peng, Li, Wu, Zhang, Sun, and Wu}}}
+\bibcite{fcanet}{{27}{2021}{{Qin et~al.}}{{Qin, Zhang, Wu, and Li}}}
+\bibcite{gfnet}{{28}{2023}{{Rao et~al.}}{{Rao, Zhao, Zhu, Zhou, and Lu}}}
+\bibcite{yolov1}{{29}{2016}{{Redmon et~al.}}{{Redmon, Divvala, Girshick, and Farhadi}}}
+\bibcite{fasterrcnn}{{30}{2015}{{Ren et~al.}}{{Ren, He, Girshick, and Sun}}}
+\bibcite{yolo26}{{31}{2026}{{Sapkota et~al.}}{{Sapkota, Cheppally, Sharda, and Karkee}}}
+\bibcite{hs-fpn}{{32}{2025}{{Shi et~al.}}{{Shi, Hu, Ren, Ye, Yuan, Ouyang, He, Ji, and Guo}}}
+\bibcite{tan2020efficientdetscalableefficientobject}{{33}{2020}{{Tan et~al.}}{{Tan, Pang, and Le}}}
+\bibcite{mobileuvit}{{34}{2025}{{Tang et~al.}}{{Tang, Nian, Ding, Ma, Quan, Dong, Yang, Liu, and Zhou}}}
+\bibcite{yolov12}{{35}{2025}{{Tian et~al.}}{{Tian, Ye, and Doermann}}}
+\bibcite{sod_applications}{{36}{2020}{{Tong et~al.}}{{Tong, Wu, and Zhou}}}
+\bibcite{lsnet}{{37}{2025}{{Wang et~al.}}{{Wang, Chen, Lin, Han, and Ding}}}
+\bibcite{sabl2019}{{38}{2020}{{Wang et~al.}}{{Wang, Zhang, Cao, Chen, Pang, Gong, Shi, Loy, and Lin}}}
+\bibcite{xia2018dota}{{39}{2018}{{Xia et~al.}}{{Xia, Bai, Ding, Zhu, Belongie, Luo, Datcu, Pelillo, and Zhang}}}
+\bibcite{fbrt-yolo}{{40}{2025}{{Xiao et~al.}}{{Xiao, Xu, Xin, and Li}}}
+\bibcite{haar}{{41}{2023}{{Xu et~al.}}{{Xu, Liao, Zhang, Li, He, and Wu}}}
+\bibcite{yu2016multiscalecontextaggregationdilated}{{42}{2016}{{Yu \& Koltun}}{{Yu and Koltun}}}
+\bibcite{yu2020scale}{{43}{2020}{{Yu et~al.}}{{Yu, Gong, Jiang, Ye, and Han}}}
+\bibcite{dino}{{44}{2022{a}}{{Zhang et~al.}}{{Zhang, Li, Liu, Zhang, Su, Zhu, Ni, and Shum}}}
+\bibcite{zhang2019shiftinvariant}{{45}{2019}{{Zhang}}{{}}}
+\bibcite{elan}{{46}{2022{b}}{{Zhang et~al.}}{{Zhang, Zeng, Guo, and Zhang}}}
+\bibcite{rt-detr}{{47}{2024}{{Zhao et~al.}}{{Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and Chen}}}
+\bibstyle{icml2026}
+\newlabel{sec:appendix_a_stability}{{A}{13}{}{appendix.A}{}}
+\newlabel{sec:appendix_a_stability@cref}{{[section][1][]A}{[1][13][]13}{}{}{}}
+\newlabel{tab:stability}{{6}{13}{Reproducibility analysis of YOLOv11 and DERNet models with different random seeds on VisDrone2019 validation set. Results are reported as mean${\pm }$std over three runs}{table.caption.15}{}}
+\newlabel{tab:stability@cref}{{[table][6][]6}{[1][13][]13}{}{}{}}
+\newlabel{sec:appendix_b_computational_cost}{{B}{13}{}{appendix.B}{}}
+\newlabel{sec:appendix_b_computational_cost@cref}{{[section][2][]B}{[1][13][]13}{}{}{}}
+\newlabel{tab:costSBaseline}{{7}{13}{Cost breakdown for key modules in YOLOv11-S (Baseline)}{table.caption.16}{}}
+\newlabel{tab:costSBaseline@cref}{{[table][7][]7}{[1][13][]13}{}{}{}}
+\newlabel{tab:costSImproved}{{8}{14}{Cost breakdown for substituted/inserted modules in DERNet-S}{table.caption.17}{}}
+\newlabel{tab:costSImproved@cref}{{[table][8][]8}{[1][13][]14}{}{}{}}
+\newlabel{tab:costMBaseline}{{9}{14}{Cost breakdown for key modules in YOLOv11-M (Baseline)}{table.caption.18}{}}
+\newlabel{tab:costMBaseline@cref}{{[table][9][]9}{[1][13][]14}{}{}{}}
+\newlabel{tab:costMImproved}{{10}{14}{Cost breakdown for substituted/inserted modules in DERNet-M}{table.caption.19}{}}
+\newlabel{tab:costMImproved@cref}{{[table][10][]10}{[1][13][]14}{}{}{}}
+\newlabel{sec:appendix_c_implementation_details}{{C}{14}{}{appendix.C}{}}
+\newlabel{sec:appendix_c_implementation_details@cref}{{[section][3][]C}{[1][13][]14}{}{}{}}
+\newlabel{tab:unified_insertion_points}{{11}{15}{Unified insertion points of WDG-, LGE-, and FDHead-style modules across different detector families}{table.caption.20}{}}
+\newlabel{tab:unified_insertion_points@cref}{{[table][11][]11}{[1][14][]15}{}{}{}}
+\newlabel{sec:appendix_d_frequency_choice}{{D}{15}{}{appendix.D}{}}
+\newlabel{sec:appendix_d_frequency_choice@cref}{{[section][4][]D}{[1][15][]15}{}{}{}}
+\newlabel{fig:freq_qualitative}{{9}{15}{\textbf {Qualitative comparison of frequency-domain methods on a VisDrone2019 image.} (a) Original image; (b) FFT magnitude spectrum (global, no spatial localization); (c) Log-Gabor final enhanced response (spatially localized, emphasizes edges and textures); (d) Wavelet high-frequency energy map (spatially localized, highlights structured regions)}{figure.caption.21}{}}
+\newlabel{fig:freq_qualitative@cref}{{[figure][9][]9}{[1][15][]15}{}{}{}}
+\newlabel{fig:loggabor_orientations}{{10}{15}{\textbf {Log-Gabor directional selectivity demonstration.} (a-b) Responses at two orientations illustrate directional edge detection; (c) Aggregated Log-Gabor response across orientations; (d) Wavelet high-frequency energy map for comparison}{figure.caption.22}{}}
+\newlabel{fig:loggabor_orientations@cref}{{[figure][10][]10}{[1][15][]15}{}{}{}}
+\newlabel{tab:freq_quantitative}{{12}{16}{Quantitative comparison of frequency-domain methods on multiple VisDrone2019 images (1080×1920). Time (ms) is per single forward pass}{table.caption.23}{}}
+\newlabel{tab:freq_quantitative@cref}{{[table][12][]12}{[1][15][]16}{}{}{}}
+\newlabel{tab:freq_properties}{{13}{16}{Qualitative comparison of key properties of frequency-domain methods}{table.caption.24}{}}
+\newlabel{tab:freq_properties@cref}{{[table][13][]13}{[1][16][]16}{}{}{}}
+\newlabel{sec:appendix_e_topk}{{E}{16}{}{appendix.E}{}}
+\newlabel{sec:appendix_e_topk@cref}{{[section][5][]E}{[1][16][]16}{}{}{}}
+\newlabel{tab:topk_ablation_cost}{{14}{16}{\textbf {Top-K frequency band/orientation ablation (single-module setting).} K is the number of orientations and S is the number of scales. Each cell reports Params and GFLOPs, with +$\Delta $mAP50 shown in parentheses}{table.caption.25}{}}
+\newlabel{tab:topk_ablation_cost@cref}{{[table][14][]14}{[1][16][]16}{}{}{}}
+\newlabel{sec:appendix_f_successful_cases}{{F}{16}{}{appendix.F}{}}
+\newlabel{sec:appendix_f_successful_cases@cref}{{[section][6][]F}{[1][16][]16}{}{}{}}
+\newlabel{fig:successful_cases}{{11}{17}{Successful detection cases where DERNet-S accurately detects and localizes small and distant objects}{figure.caption.26}{}}
+\newlabel{fig:successful_cases@cref}{{[figure][11][]11}{[1][16][]17}{}{}{}}
+\newlabel{fig:qualitative_analysis}{{12}{17}{Qualitative comparison between ground truth and DERNet-S predictions on challenging small object detection scenarios. The first row shows ground truth annotations, while the second row shows DERNet-S model predictions}{figure.caption.27}{}}
+\newlabel{fig:qualitative_analysis@cref}{{[figure][12][]12}{[1][16][]17}{}{}{}}
+\newlabel{sec:appendix_g_error_analysis}{{G}{17}{}{appendix.G}{}}
+\newlabel{sec:appendix_g_error_analysis@cref}{{[section][7][]G}{[1][16][]17}{}{}{}}
+\newlabel{sec:appendix_h_training_configs}{{H}{17}{}{appendix.H}{}}
+\newlabel{sec:appendix_h_training_configs@cref}{{[section][8][]H}{[1][17][]17}{}{}{}}
+\newlabel{tab:config}{{15}{17}{Configuration of Experiment Environments}{table.caption.28}{}}
+\newlabel{tab:config@cref}{{[table][15][]15}{[1][17][]17}{}{}{}}
+\newlabel{tab:jetson_config}{{16}{18}{Configuration of Edge Inference Environment}{table.caption.29}{}}
+\newlabel{tab:jetson_config@cref}{{[table][16][]16}{[1][17][]18}{}{}{}}
+\newlabel{tab:training_configs}{{17}{18}{Training configurations for YOLOv11, PP-PicoDet, RTMDet-R2, and RT-DETR architectures}{table.caption.30}{}}
+\newlabel{tab:training_configs@cref}{{[table][17][]17}{[1][18][]18}{}{}{}}
+\newlabel{sec:appendix_wdg_details}{{I}{18}{}{appendix.I}{}}
+\newlabel{sec:appendix_wdg_details@cref}{{[section][9][]I}{[1][18][]18}{}{}{}}
+\newlabel{eq:haar_dwt_idwt_appendix}{{14}{18}{}{equation.14}{}}
+\newlabel{eq:haar_dwt_idwt_appendix@cref}{{[equation][14][]14}{[1][18][]18}{}{}{}}
+\newlabel{eq:wdg_repcdc_appendix}{{16}{18}{}{equation.16}{}}
+\newlabel{eq:wdg_repcdc_appendix@cref}{{[equation][16][]16}{[1][18][]18}{}{}{}}
+\newlabel{alg:wdg}{{2}{19}{WDG forward pass (Wavelet-Difference Gate)}{algorithm.2}{}}
+\newlabel{alg:wdg@cref}{{[algorithm][2][]2}{[1][19][]19}{}{}{}}
+\newlabel{sec:appendix_lge_details}{{J}{19}{}{appendix.J}{}}
+\newlabel{sec:appendix_lge_details@cref}{{[section][10][]J}{[1][19][]19}{}{}{}}
+\newlabel{eq:loggabor_appendix}{{18}{19}{}{equation.18}{}}
+\newlabel{eq:loggabor_appendix@cref}{{[equation][18][]18}{[1][19][]19}{}{}{}}
+\newlabel{eq:wtconv_appendix}{{19}{19}{}{equation.19}{}}
+\newlabel{eq:wtconv_appendix@cref}{{[equation][19][]19}{[1][19][]19}{}{}{}}
+\newlabel{tab:wtconv_notation}{{18}{20}{Notation for WTConv}{table.caption.31}{}}
+\newlabel{tab:wtconv_notation@cref}{{[table][18][]18}{[1][19][]20}{}{}{}}
+\newlabel{alg:lge}{{3}{20}{LGE / LGE-W forward pass (Log-Gabor Enhancer and WTConv variant)}{algorithm.3}{}}
+\newlabel{alg:lge@cref}{{[algorithm][3][]3}{[1][20][]20}{}{}{}}
+\newlabel{alg:wtconv}{{4}{20}{WTConv forward pass (used in LGE-W)}{algorithm.4}{}}
+\newlabel{alg:wtconv@cref}{{[algorithm][4][]4}{[1][20][]20}{}{}{}}
+\newlabel{sec:appendix_fdhead_details}{{K}{20}{}{appendix.K}{}}
+\newlabel{sec:appendix_fdhead_details@cref}{{[section][11][]K}{[1][20][]20}{}{}{}}
+\newlabel{eq:deconv_appendix}{{20}{20}{}{equation.20}{}}
+\newlabel{eq:deconv_appendix@cref}{{[equation][20][]20}{[1][20][]20}{}{}{}}
+\newlabel{tab:deconv_kernels}{{19}{21}{DEConv kernel descriptions}{table.caption.32}{}}
+\newlabel{tab:deconv_kernels@cref}{{[table][19][]19}{[1][20][]21}{}{}{}}
+\newlabel{eq:hfgate_appendix}{{21}{21}{}{equation.21}{}}
+\newlabel{eq:hfgate_appendix@cref}{{[equation][21][]21}{[1][21][]21}{}{}{}}
+\newlabel{alg:fdhead}{{5}{21}{FDHead forward pass (Frequency-Driven Head)}{algorithm.5}{}}
+\newlabel{alg:fdhead@cref}{{[algorithm][5][]5}{[1][21][]21}{}{}{}}
+\newlabel{sec:appendix_l_comparison}{{L}{22}{}{appendix.L}{}}
+\newlabel{sec:appendix_l_comparison@cref}{{[section][12][]L}{[1][22][]22}{}{}{}}
+\newlabel{tab:frequency_methods_comparison}{{20}{22}{Comparison of frequency-domain methods in object detection. The comments emphasize the \emph {limitations} implied by each design choice. Our DERNet framework is highlighted in the last row}{table.caption.33}{}}
+\newlabel{tab:frequency_methods_comparison@cref}{{[table][20][]20}{[1][22][]22}{}{}{}}
+\newlabel{sec:appendix_j_perclass}{{M}{23}{}{appendix.M}{}}
+\newlabel{sec:appendix_j_perclass@cref}{{[section][13][]M}{[1][23][]23}{}{}{}}
+\newlabel{fig:perclass_val}{{13}{23}{Per-class performance comparison on VisDrone2019 validation set and test set}{figure.caption.34}{}}
+\newlabel{fig:perclass_val@cref}{{[figure][13][]13}{[1][23][]23}{}{}{}}
+\newlabel{fig:perclass_tp}{{14}{24}{Per-class performance comparison on TinyPerson validation set and test set}{figure.caption.35}{}}
+\newlabel{fig:perclass_tp@cref}{{[figure][14][]14}{[1][24][]24}{}{}{}}
+\newlabel{fig:perclass_uavdt}{{15}{25}{Per-class performance comparison on UAVDT validation set and test set}{figure.caption.36}{}}
+\newlabel{fig:perclass_uavdt@cref}{{[figure][15][]15}{[1][25][]25}{}{}{}}
+\newlabel{fig:perclass_dotav1}{{16}{26}{Per-class performance comparison on Dotav1 validation set}{figure.caption.37}{}}
+\newlabel{fig:perclass_dotav1@cref}{{[figure][16][]16}{[1][25][]26}{}{}{}}
+\newlabel{sec:appendix_dataset_benefit}{{N}{27}{}{appendix.N}{}}
+\newlabel{sec:appendix_dataset_benefit@cref}{{[section][14][]N}{[1][26][]27}{}{}{}}
+\newlabel{fig:dataset_distribution_overall}{{17}{27}{Dataset-dependent overall distribution comparison across four benchmarks}{figure.caption.38}{}}
+\newlabel{fig:dataset_distribution_overall@cref}{{[figure][17][]17}{[1][26][]27}{}{}{}}
+\newlabel{sec:appendix_fixed_learnable_loggabor}{{O}{27}{}{appendix.O}{}}
+\newlabel{sec:appendix_fixed_learnable_loggabor@cref}{{[section][15][]O}{[1][27][]27}{}{}{}}
+\newlabel{tab:learnable_loggabor}{{21}{28}{Fixed versus learnable Log-Gabor filters on VisDrone2019 val. $K$ and $S$ denote orientations and scales. Learnable filters increase module parameters but consistently degrade mAP$_{50}$, supporting the fixed LGE design}{table.caption.39}{}}
+\newlabel{tab:learnable_loggabor@cref}{{[table][21][]21}{[1][27][]28}{}{}{}}
+\gdef \@abspage@last{28}
