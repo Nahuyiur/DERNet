@@ -18,7 +18,7 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{pgf}
-
+\usepackage{balance}
 % hyperref makes hyperlinks in the resulting PDF.
 % If your build breaks (sometimes temporarily if a hyperlink spans a page)
 % please comment out the following usepackage line and replace
@@ -33,7 +33,7 @@
 % Attempt to make hyperref and algorithmic work together better:
 \newcommand{\mapcell}[2]{#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{19pt}{21pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 % For Table~\ref{tab:ablation}: reduce left padding inside mAP cells
-\newcommand{\mapcellA}[2]{\makebox[5.0em][l]{\hspace{0.15em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{13pt}{14pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}}
+\newcommand{\mapcellA}[2]{\makebox[5.0em][l]{\hspace{0.15em}#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{8pt}{9pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}}
 \newcommand{\mapcellS}[2]{\fontsize{4pt}{5pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.15ex}{\fontsize{2.5pt}{3pt}\selectfont\textcolor{black}{(}\fontsize{2.5pt}{3pt}\selectfont\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
 \newcommand{\tidedown}{\raisebox{-0.15ex}{\scalebox{0.46}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}}
 \newcommand{\tideupAB}[2]{\raisebox{-0.15ex}{\fontsize{2pt}{2.5pt}\selectfont\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}
@@ -153,9 +153,9 @@
     \icmlauthor{Shihan Qiao}{equal,sch}
     \icmlauthor{Yibin Lou}{equal,sch}
     \icmlauthor{Mingxi Yu}{equal,sch}
+    \icmlauthor{Yutong Wan}{sch}
     \icmlauthor{Yanqiao Chen}{sch}
     \icmlauthor{Dongsheng Hou}{sch}
-    \icmlauthor{Yutong Wan}{sch}
     %\icmlauthor{}{sch}
     \icmlauthor{Zhen Cao}{sch}
     \icmlauthor{Athena Zhuoming Zhong}{upenn}
@@ -264,7 +264,7 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
 \end{itemize}
 \vspace{-0.5cm}
 
-\begin{figure}[t]
+\begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{comparison_new.png}
 \caption{Performance comparison of DERNet with state-of-the-art methods on the VisDrone2019 test set.}
@@ -275,16 +275,18 @@ These mechanisms culminate in \textbf{DERNet}, which delivers competitive accura
 %---------------------Done
 
   \section{Related Work}
-  \begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{framework.pdf}
-    \vspace{-0.2cm}
-    \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
-    \label{fig:framework}
-    \vspace{-0.5cm}
-    \end{figure*}
   We review prior work from three angles that are most relevant to our goal.
-  
+
+  \begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{framework.pdf}
+  \vspace{-0.2cm}
+  \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} This architecture instantiates the \textbf{Decompose--Enhance--Reconstruct (DER)} operator via WDG, LGE, and FDHead to \textbf{systematically decouple feature modeling from resolution reduction}, ensuring that discriminative high-frequency cues are explicitly preserved and amplified across the entire feature stream.}
+  \label{fig:framework}
+  \vspace{-0.5cm}
+  \end{figure*}
+
+
   \subsection{Efficient Detector Architectures}
   
   Real-time detection advances largely through architectural optimizations in backbones and feature pyramids. One-stage YOLO-style detectors \cite{yolov1,yolov11,yolo26} balance accuracy and latency via advanced block designs and multi-scale prediction, while lightweight enhancements often employ multi-kernel perception or large-receptive-field modeling to boost representational diversity in cluttered scenes \cite{fbrt-yolo,elan}. 
@@ -653,37 +655,36 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
 
 \subsection{Ablation Study on YOLO-style architectures}
 
-\vspace{-0.3cm}
-\begin{table}[ht]
+\begin{table*}[ht]
   \centering
   \caption{Ablation study on YOLO-style architectures.}
   \label{tab:ablation}
   \setlength{\tabcolsep}{3.5pt}  % 列间距（稍微再大一点）
-  \renewcommand{\arraystretch}{1.75}
-  \fontsize{14pt}{16pt}\selectfont
-  \resizebox{\columnwidth}{!}{  % 不再超出列宽，只放大字体
+  \renewcommand{\arraystretch}{1.20}
+  \fontsize{10pt}{12pt}\selectfont
+  \resizebox{\textwidth}{!}{  % 不再超出列宽，只放大字体
     % 列结构：4个模块列（略小字） + 6个Performance列 + 3个Efficiency列（整体更大字体）
-    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash\LARGE}p{1.2em}}
-      >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
-      >{\centering\arraybackslash\LARGE}p{3.6em} >{\centering\arraybackslash\LARGE}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\LARGE}p{6.6em}
-      >{\LARGE}c >{\LARGE}c >{\LARGE}c @{}}
-      \toprule[3.6pt]
+    \begin{tabular}{@{}*{4}{>{\centering\arraybackslash\large}p{1.2em}}
+      >{\centering\arraybackslash\large}p{3.6em} >{\centering\arraybackslash\large}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\large}p{6.6em}
+      >{\centering\arraybackslash\large}p{3.6em} >{\centering\arraybackslash\large}p{3.6em} @{\hspace{3pt}} >{\centering\arraybackslash\large}p{6.6em}
+      >{\large}c >{\large}c >{\large}c @{}}
+      \toprule[1.5pt]
       % 表格第1行：模块列第一个字母 + Performance/Efficiency 一级标题
       \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
-      & \multicolumn{6}{c}{{\fontsize{21pt}{23pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{21pt}{23pt}\selectfont\textbf{Efficiency}}} \\[-2.5pt]
+      & \multicolumn{6}{c}{{\fontsize{14pt}{16pt}\selectfont\textbf{Performance}}} & \multicolumn{3}{c}{{\fontsize{14pt}{16pt}\selectfont\textbf{Efficiency}}} \\[-2.5pt]
       % 补充：Performance和Efficiency下方的横线（精准覆盖对应列）
       \cmidrule[1.25pt](lr){5-10} \cmidrule[1.25pt](lr){11-13}
       % 表格第2行：模块列第二个字母 + Val/Test 二级标题 + Efficiency列空
       \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
-      & \multicolumn{3}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{19pt}{21pt}\selectfont\textbf{Test}}} & & & \\[-2.5pt]
+      & \multicolumn{3}{c}{{\fontsize{14pt}{16pt}\selectfont\textbf{Val}}} & \multicolumn{3}{c}{{\fontsize{14pt}{16pt}\selectfont\textbf{Test}}} & & & \\[-2.5pt]
       % 补充：Val/Test下方的横线
       \cmidrule[1.15pt](lr){5-7} \cmidrule[1.15pt](lr){8-10}
       % 表格第3行：模块列第三个字母 + Val/Test具体指标 + Efficiency具体指标
       \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
-      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{mAP50}}
-      & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{14pt}{16pt}\selectfont\textbf{Model size/MB}} \\[-2.5pt]
-      \midrule[1.7pt]
+      & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{P}} & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{R}} & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{mAP50}}
+      & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{GFLOPs}} & \cellcolor{blue!5}{\fontsize{12pt}{14pt}\selectfont\textbf{Model size/MB}} \\[-2.5pt]
+      \midrule[1.20pt]
       % 表格第4行：所有模块禁用（全×）
       $\times$ & $\times$ & $\times$ & $\times$
       & 0.496 & 0.377 & \mapcellA{0.384}{} & 0.421 & 0.337 & \mapcellA{0.311}{} & 9.4 & 21.6 & 18.3 \\
@@ -714,11 +715,11 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
       % 表格第13行：DERNet-S版本
       \multicolumn{4}{c}{\textbf{DERNet-S}}
       & \cellcolor{blue!5}0.503 & \cellcolor{blue!5}0.382 & \cellcolor{blue!5}\mapcellA{0.398}{0.014} & \cellcolor{blue!5}0.420 & \cellcolor{blue!5}0.344 & \cellcolor{blue!5}\mapcellA{0.316}{0.005}       & \cellcolor{blue!5}1.3 & \cellcolor{blue!5}13.3 & \cellcolor{blue!5}3.4 \\
-      \bottomrule[3.6pt]
+      \bottomrule[1.5pt]
     \end{tabular}
   }
   \vspace{-0.3cm}
-\end{table}
+\end{table*}
 
 
 \noindent Table~\ref{tab:ablation} details the stepwise integration of our proposed modules into YOLOv11-S baseline ($0.384/0.311$ mAP$_{50}$ on val/test). Each component contributes consistent gains ($>0.013$), with FDHead yielding the most significant boost ($>0.03$). The full integration culminates in a peak performance of 0.458/0.370 mAP$_{50}$, validating the cumulative efficacy of our design. Notably, the DERNet-S variant, optimized with C3\_Faster and channel reduction, still outperforms the baseline while slashing parameters to just 1.3M.
@@ -726,57 +727,6 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
 
     
 \noindent As shown in Table~\ref{tab:across_arch}, for CNN-based models, YOLO-style detectors achieve comparable or superior performance to baseline while reducing parameters by over 85\%; RTMDet-R2 variants exceed original versions on most datasets, with RTMDet-R2-S\textsuperscript{\tiny +} achieving a notable 0.076 mAP$_{50}$ gain on TinyPerson test set and 0.04 on both TinyPerson and DOTAv1 val set. Transformer-based detectors also show significant improvements, with RT-DETR-R18\textsuperscript{\tiny +} reducing parameters by 31.3\% and achieving a 0.075 accuracy gain on UAVDT val set. These results indicate that our frequency-guided design offers consistent accuracy gains under tight parameter and GFLOPs budgets across both CNN and Transformer architectures.
-
-
-\subsection{Comparison with State-of-the-art}
-\vspace{-0.35cm}
-
-\noindent We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison}. DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our design.
-
-\begin{table}[H]
-  \centering
-  \caption{Comparison with state-of-the-art methods on VisDrone2019.}
-  \label{tab:sota_comparison}
-  \setlength{\tabcolsep}{6pt}
-  \renewcommand{\arraystretch}{0.85}
-  \fontsize{7.5pt}{8pt}\selectfont
-  \begin{tabular}{@{}l *{4}{c} @{}}
-    \toprule
-    \cellcolor{blue!5}{\textbf{Models}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{mAP50}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{APs}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{GFLOPs}} \\
-    \midrule
-    \textbf{ATSS-R50-FPN-DyHead} & 0.338 & 16.0 & 38.91 & 110 \\
-    \textbf{GFL} & 0.321 & 16.4 & 32.28 & 206 \\
-    \textbf{TOOD-R50} & 0.338 & 16.2 & 32.04 & 199 \\
-    \textbf{Cascade-RCNN-R50-FPN} & 0.326 & 14.9 & 69.29 & 236 \\
-    \textbf{Faster-RCNN-R50-FPN-CIOU} & 0.329 & 15.5 & 41.39 & 208 \\
-    \textbf{RetinaNet-R50-FPN} & 0.276 & 12.0 & 36.52 & 210 \\
-    \textbf{RT-DETR-R18} & 0.301 & 14.85 & 20.1 & 61.2 \\
-
-    \textbf{YOLOX-Tiny} & 0.278 & 11.6 & 5.035 & 7.578 \\
-    \textbf{YOLOv11-N} & 0.258 & 13.8 & 2.59 & 6.3 \\
-    \textbf{YOLOv11-S} & 0.311 & 14.57 & 9.4 & 21.6 \\
-    \textbf{YOLOV11-M} & 0.353 & 16.13 & 20.0 & 67.7 \\
-    \textbf{YOLOv12-N} & 0.259 & 13.5 & 2.56 & 6.3 \\
-    \textbf{YOLOv12-S} & 0.312 & 15.8 & 9.23 & 21.2 \\
-    \textbf{YOLOv12-M} & 0.336 & 17.4 & 9.23 & 21.2 \\
-    \textbf{YOLOv26-N} & 0.247 & 11.8 & 2.5 & 5.2 \\
-    \textbf{YOLOv26-S} & 0.304 & 14.57 & 10.0 & 20.5 \\
-    \textbf{YOLOv26-M} & 0.365 & 19.15 & 21.8 & 67.9 \\
-
-    \textbf{D-Fine-N} & 0.334 & 16.3 & 3.73 & 7.1238 \\
-    \textbf{DEIM-D-Fine-N} & 0.322 & 16.0 & 3.73 & 7.1238 \\
-    \textbf{DEIM-D-Fine-S} & 0.384 & 23.2 & 10.18 & 24.8595 \\
-    \textbf{FBRT-YOLO-N} & 0.265 & 12.2 & 0.8 & 6.7 \\
-    \textbf{FBRT-YOLO-S} & 0.323 & 16.2 & 2.9 & 22.9 \\
-    \textbf{FBRT-YOLO-M} & 0.344 & 17.5 & 7.36 & 58.7 \\
-
-    \midrule
-    \midrule
-    \cellcolor{green!5}{\textbf{DERNet-S}} & \cellcolor{green!5}0.316 & \cellcolor{green!5}15.72 & \cellcolor{green!5}1.3 & \cellcolor{green!5}13.3 \\
-    \cellcolor{green!5}{\textbf{DERNet-M}} & \cellcolor{green!5}0.362 & \cellcolor{green!5}18.40 & \cellcolor{green!5}2.9 & \cellcolor{green!5}29.4 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \begin{table*}[t]
   \caption{\textbf{TIDE error decomposition.} Values are reported as A/B for paired settings in each row.}
@@ -823,6 +773,57 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
       \vspace{-0.2cm}
   \end{table*}
 
+\subsection{Comparison with State-of-the-art}
+
+
+\noindent We benchmark DERNet against state-of-the-art detectors in Table~\ref{tab:sota_comparison}. DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms the recent FBRT-YOLO (AAAI 2025) across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our design.
+
+\begin{table}[h]
+  \centering
+  \caption{Comparison with state-of-the-art methods on VisDrone2019.}
+  \label{tab:sota_comparison}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.5}
+  \fontsize{7pt}{6pt}\selectfont
+  \begin{tabular}{@{}l *{4}{c} @{}}
+    \toprule
+    \cellcolor{blue!5}{\textbf{Models}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{mAP50}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{APs}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{Params/M}} & \cellcolor{blue!5}{\fontsize{6pt}{7pt}\selectfont\textbf{GFLOPs}} \\
+    \midrule
+    \textbf{ATSS-R50-FPN-DyHead}~{\fontsize{4.5pt}{5pt}\selectfont\cite{dai2021dyhead}} & 0.338 & 16.0 & 38.91 & 110 \\
+    \textbf{GFL}~{\fontsize{4.5pt}{5pt}\selectfont\cite{gfl}} & 0.321 & 16.4 & 32.28 & 206 \\
+    \textbf{TOOD-R50}~{\fontsize{4.5pt}{5pt}\selectfont\cite{tood}} & 0.338 & 16.2 & 32.04 & 199 \\
+    \textbf{Cascade-RCNN-R50-FPN}~{\fontsize{4.5pt}{5pt}\selectfont\cite{cascade-rcnn}} & 0.326 & 14.9 & 69.29 & 236 \\
+    \textbf{Faster-RCNN-R50-FPN-CIOU} & 0.329 & 15.5 & 41.39 & 208 \\
+    \textbf{RetinaNet-R50-FPN}~{\fontsize{4.5pt}{5pt}\selectfont\cite{RetinaNet}} & 0.276 & 12.0 & 36.52 & 210 \\
+    \textbf{RT-DETR-R18} & 0.301 & 14.85 & 20.1 & 61.2 \\
+
+    \textbf{YOLOX-Tiny}~{\fontsize{4.5pt}{5pt}\selectfont\cite{yolox}} & 0.278 & 11.6 & 5.035 & 7.578 \\
+    \textbf{YOLOv11-N} & 0.258 & 13.8 & 2.59 & 6.3 \\
+    \textbf{YOLOv11-S} & 0.311 & 14.57 & 9.4 & 21.6 \\
+    \textbf{YOLOv11-M} & 0.353 & 16.13 & 20.0 & 67.7 \\
+    \textbf{YOLOv12-N}~{\fontsize{4.5pt}{5pt}\selectfont\cite{yolov12}} & 0.259 & 13.5 & 2.56 & 6.3 \\
+    \textbf{YOLOv12-S} & 0.312 & 15.8 & 9.23 & 21.2 \\
+    \textbf{YOLOv12-M} & 0.336 & 17.4 & 9.23 & 21.2 \\
+    \textbf{YOLOv26-N} & 0.247 & 11.8 & 2.5 & 5.2 \\
+    \textbf{YOLOv26-S} & 0.304 & 14.57 & 10.0 & 20.5 \\
+    \textbf{YOLOv26-M} & 0.365 & 19.15 & 21.8 & 67.9 \\
+
+    \textbf{D-Fine-N}~{\fontsize{4.5pt}{5pt}\selectfont\cite{peng2024dfine}}& 0.334 & 16.3 & 3.73 & 7.1238 \\
+    \textbf{DEIM-D-Fine-N}~{\fontsize{4.5pt}{5pt}\selectfont\cite{huang2025deimdetrimprovedmatching}} & 0.322 & 16.0 & 3.73 & 7.1238 \\
+    \textbf{DEIM-D-Fine-S} & 0.384 & 23.2 & 10.18 & 24.8595 \\
+    \textbf{FBRT-YOLO-N} & 0.265 & 12.2 & 0.8 & 6.7 \\
+    \textbf{FBRT-YOLO-S} & 0.323 & 16.2 & 2.9 & 22.9 \\
+    \textbf{FBRT-YOLO-M} & 0.344 & 17.5 & 7.36 & 58.7 \\
+
+    \midrule
+    \midrule
+    \cellcolor{green!5}{\textbf{DERNet-S}} & \cellcolor{green!5}0.316 & \cellcolor{green!5}15.72 & \cellcolor{green!5}1.3 & \cellcolor{green!5}13.3 \\
+    \cellcolor{green!5}{\textbf{DERNet-M}} & \cellcolor{green!5}0.362 & \cellcolor{green!5}18.40 & \cellcolor{green!5}2.9 & \cellcolor{green!5}29.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
 \subsection{Real-world inference efficiency}
 
 \vspace{-0.15cm}
@@ -847,7 +848,7 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
   WDFS-DETR~{\scriptsize\cite{liu2025wdfs}} & 19.9 & 53.7 & 47.5 & 117 & 10 \\
   WCDB-YOLO~{\scriptsize\cite{luan2026wcdb}} & 19.8 & 60.1 & 45.5 & 114 & 9 \\
   FBRT-YOLO-S~{\scriptsize\cite{fbrt-yolo}} & 2.9 & 22.9 & 42.4 & 143 & 22 \\
-  D-FINE-S~{\scriptsize\cite{peng2024dfine}} & 10.18 & 24.86 & 45.4 & 140 & 20 \\
+  D-FINE-S & 10.18 & 24.86 & 45.4 & 140 & 20 \\
   \midrule[0.55pt]
   \rowcolor{green!5}
   \textbf{DERNet-S} & \textbf{1.3} & \textbf{13.3} & \textbf{39.8} & \textbf{162} & \textbf{22} \\
@@ -866,12 +867,8 @@ Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40
 
 We employ TIDE~\cite{tide} to decompose detection errors (Table~\ref{tab:tide}). Beyond substantial AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), the error distribution reveals a clear causal link: \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization errors}. Recovering faint spectral signatures helps distinguish tiny targets from background clutter (lowering \textbf{Miss/FalseNeg}), while sharpening boundary-aligned energy explicitly refines box regression (lowering \textbf{Loc}). This supports a causal interpretation: spectral recovery primarily reduces detection errors by restoring faint signatures and sharpening boundary evidence.
 
-
-\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
-
-We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace{-0.2cm}
 \addtocounter{figure}{1}
-\begin{figure*}[!b]
+\begin{figure*}[t]
   \centering
   \setlength{\tabcolsep}{0pt}%
   \renewcommand{\arraystretch}{0}%
@@ -900,16 +897,12 @@ We analyze high-frequency preservation across stages on VisDrone2019 and TinyPer
   \caption{Visualization comparison between baseline and improved models on VisDrone2019 (top row) and TinyPerson (bottom row).}
   \label{fig:visualization}
 \end{figure*}
-\addtocounter{figure}{-2}
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth,trim={22pt 18pt 22pt 18pt},clip]{frequency_ratio_new.pdf}
-  \vspace{-0.5em}
-  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
-  \label{fig:frequency_ratio}
-  \vspace{-0.55cm}
-\end{figure}
-\addtocounter{figure}{1}
+
+\subsection{Spectral Diagnostics: Layer-wise High-Frequency Preservation and Reconstruction}
+We analyze high-frequency preservation across stages on VisDrone2019 and TinyPerson via 2D FFT, averaging spectral magnitude, and partitioning frequency bands at \textbf{1/6} and \textbf{1/3} of the maximum frequency radius to compute the high-frequency energy ratio. Fig.~\ref{fig:frequency_ratio} shows that DER operator demonstrates a progressive high-frequency enrichment from Backbone-C3 to the Head, culminating in an energy ratio increase of over \textbf{0.05} at the final prediction stage, suggesting that DER prevents the spectral collapse phenomenon typically observed in deep CNNs.\vspace{-0.2cm}
+
+\balance
+
 %-------------Done
 \section{Conclusion}
 
@@ -919,7 +912,16 @@ Severely occluded, tightly clustered, and extremely small targets remain challen
 
 Future work will pursue system-aware implementations (e.g., operator fusion, re-parameterization, and kernel-level optimization) to better align DER-style modules with modern accelerators, and extend frequency-guided representation learning to broader \textbf{small-object-dense} vision tasks such as instance segmentation, tracking, and counting. We also view DER as a step toward a more principled spectral theory of detection, where architectural choices can be compared and optimized directly in terms of how they preserve, re-distribute, or destroy high-frequency evidence.
 %----------------------这个地方是热力图
-
+\addtocounter{figure}{-2}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth,trim={22pt 18pt 22pt 18pt},clip]{frequency_ratio_new.pdf}
+  \vspace{-0.5em}
+  \caption{High-Frequency Ratio Analysis on VisDrone2019 validation set (Left) and TinyPerson validation set (Right).}
+  \label{fig:frequency_ratio}
+  \vspace{-0.55cm}
+\end{figure}
+\addtocounter{figure}{1}
 
 
 
@@ -929,7 +931,6 @@ Future work will pursue system-aware implementations (e.g., operator fusion, re-
 \newpage
 \bibliography{example_paper}
 \bibliographystyle{icml2026}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % APPENDIX 下面是附录部分

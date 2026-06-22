@@ -423,3 +423,134 @@ author = {Jinjiang Liu and Yonghua Xie},
 keywords = {Transformer-based detector, Small object detection, Embedded platforms, Multi-scale Feature Fusion, Jetson Orin Nano},
 abstract = {With the growing adoption of Unmanned Aerial Vehicles (UAVs) in surveillance, emergency response, and environmental monitoring, accurate small object detection under resource constraints remains a critical challenge. To address this issue, we propose WDFS-DETR (Wavelet-based Dual-stage Feature-enhanced Detection Transformer), a Transformer-based detection framework built upon RT-DETR (Real-Time Detection Transformer). The framework integrates four custom-designed components to jointly enhance detection accuracy and efficiency. First, BasicBlock-WTCM (Wavelet-based Transform Coordinate Module) improves small object perception by modeling spatial and channel semantics across scales. Second, the Dual-Stage Adaptive Normalization (DSAN) dynamically selects appropriate normalization strategies during training and inference to improve convergence and runtime performance. Third, the Feature-Focused Diffusion Pyramid Network (FFDPN) enhances context modeling and robustness via hierarchical multi-scale feature alignment and fusion. Finally, the boundary-aware Slide-VarifocalLoss combines sliding window mechanisms with class-weighted reweighting to address class imbalance and improve boundary localization. Experiments show that WDFS-DETR improves mAP@0.5 by 2.2 % over RT-DETR-r18 on VisDrone2019. When deployed on Jetson Orin Nano, inference speed improves from 38.6 FPS to 50.1 FPS, highlighting its suitability for real-time deployment on lightweight platforms. The model also generalizes well to UAVDT and DOTA datasets, demonstrating its applicability to real-world UAV-based detection tasks in complex engineering settings. Source code is available at: https://github.com/liuliuliu2002/WDFS-DETR.}
 }
+
+@article{dai2021dyhead,
+  author       = {Xiyang Dai and
+                  Yinpeng Chen and
+                  Bin Xiao and
+                  Dongdong Chen and
+                  Mengchen Liu and
+                  Lu Yuan and
+                  Lei Zhang},
+  title        = {Dynamic Head: Unifying Object Detection Heads with Attentions},
+  journal      = {CoRR},
+  volume       = {abs/2106.08322},
+  year         = {2021},
+  url          = {https://arxiv.org/abs/2106.08322},
+  eprinttype   = {arXiv},
+  eprint       = {2106.08322},
+  timestamp    = {Tue, 18 Oct 2022 08:35:30 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-2106-08322.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{gfl,
+  author       = {Xiang Li and
+                  Wenhai Wang and
+                  Lijun Wu and
+                  Shuo Chen and
+                  Xiaolin Hu and
+                  Jun Li and
+                  Jinhui Tang and
+                  Jian Yang},
+  title        = {Generalized Focal Loss: Learning Qualified and Distributed Bounding
+                  Boxes for Dense Object Detection},
+  journal      = {CoRR},
+  volume       = {abs/2006.04388},
+  year         = {2020},
+  url          = {https://arxiv.org/abs/2006.04388},
+  eprinttype   = {arXiv},
+  eprint       = {2006.04388},
+  timestamp    = {Thu, 07 Apr 2022 09:00:24 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-2006-04388.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{tood,
+  author       = {Chengjian Feng and
+                  Yujie Zhong and
+                  Yu Gao and
+                  Matthew R. Scott and
+                  Weilin Huang},
+  title        = {{TOOD:} Task-aligned One-stage Object Detection},
+  journal      = {CoRR},
+  volume       = {abs/2108.07755},
+  year         = {2021},
+  url          = {https://arxiv.org/abs/2108.07755},
+  eprinttype   = {arXiv},
+  eprint       = {2108.07755},
+  timestamp    = {Fri, 20 Aug 2021 13:55:54 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-2108-07755.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{cascade-rcnn,
+  author       = {Zhaowei Cai and
+                  Nuno Vasconcelos},
+  title        = {Cascade {R-CNN:} Delving into High Quality Object Detection},
+  journal      = {CoRR},
+  volume       = {abs/1712.00726},
+  year         = {2017},
+  url          = {http://arxiv.org/abs/1712.00726},
+  eprinttype   = {arXiv},
+  eprint       = {1712.00726},
+  timestamp    = {Mon, 13 Aug 2018 16:47:49 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-1712-00726.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{RetinaNet,
+  author       = {Tsung{-}Yi Lin and
+                  Priya Goyal and
+                  Ross B. Girshick and
+                  Kaiming He and
+                  Piotr Doll{\'{a}}r},
+  title        = {Focal Loss for Dense Object Detection},
+  journal      = {CoRR},
+  volume       = {abs/1708.02002},
+  year         = {2017},
+  url          = {http://arxiv.org/abs/1708.02002},
+  eprinttype   = {arXiv},
+  eprint       = {1708.02002},
+  timestamp    = {Mon, 13 Aug 2018 16:46:12 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-1708-02002.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{yolox,
+  author       = {Zheng Ge and
+                  Songtao Liu and
+                  Feng Wang and
+                  Zeming Li and
+                  Jian Sun},
+  title        = {{YOLOX:} Exceeding {YOLO} Series in 2021},
+  journal      = {CoRR},
+  volume       = {abs/2107.08430},
+  year         = {2021},
+  url          = {https://arxiv.org/abs/2107.08430},
+  eprinttype   = {arXiv},
+  eprint       = {2107.08430},
+  timestamp    = {Tue, 05 Apr 2022 14:09:44 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-2107-08430.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@misc{yolov12,
+      title={YOLOv12: Attention-Centric Real-Time Object Detectors}, 
+      author={Yunjie Tian and Qixiang Ye and David Doermann},
+      year={2025},
+      eprint={2502.12524},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2502.12524}, 
+}
+
+@misc{huang2025deimdetrimprovedmatching,
+      title={DEIM: DETR with Improved Matching for Fast Convergence}, 
+      author={Shihua Huang and Zhichao Lu and Xiaodong Cun and Yongjun Yu and Xiao Zhou and Xi Shen},
+      year={2025},
+      eprint={2412.04234},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2412.04234}, 
+}
