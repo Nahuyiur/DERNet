@@ -1,0 +1,1306 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.10.13)  1 AUG 2026 12:40
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**Supplementary.tex
+(./Supplementary.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count187
+\c@section=\count188
+\c@subsection=\count189
+\c@subsubsection=\count190
+\c@paragraph=\count191
+\c@subparagraph=\count192
+\c@figure=\count193
+\c@table=\count194
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+) (./aaai2027.sty
+Package: aaai2027 2027/05/04 AAAI 2027 Submission format
+
+Conference Style for AAAI for LaTeX 2e
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/newtx/newtxtext.sty
+Package: newtxtext 2024/01/11 v1.737(Michael Sharpe) latex and unicode latex su
+pport for TeXGyreTermesX
+
+`newtxtext' v1.737, 2024/01/11 Text macros taking advantage of TeXGyre Termes a
+nd its extensions (msharpe)
+(/usr/share/texlive/texmf-dist/tex/latex/xpatch/xpatch.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2024-01-22 L3 programming layer (loader) 
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count195
+\l__pdf_internal_box=\box51
+))
+Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2023-10-10 L3 Experimental document command parser
+)
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count196
+))
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2022/06/20 v1.0f Color table columns (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen141
+\ar@mcellbox=\box52
+\extrarowheight=\dimen142
+\NC@list=\toks17
+\extratabsurround=\skip50
+\backup@length=\skip51
+\ar@cellbox=\box53
+)
+\everycr=\toks18
+\minrowclearance=\skip52
+\rownum=\count197
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks19
+\XKV@tempa@toks=\toks20
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/keyval.tex))
+\XKV@depth=\count198
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/generic/xstring/xstring.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xstring/xstring.tex
+\xs_counta=\count199
+\xs_countb=\count266
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/carlisle/scalefnt.sty)
+LaTeX Font Info:    Setting ntxLF sub-encoding to TS1/0 on input line 24.
+LaTeX Font Info:    Setting ntxTLF sub-encoding to TS1/0 on input line 24.
+LaTeX Font Info:    Setting ntxOsF sub-encoding to TS1/0 on input line 24.
+LaTeX Font Info:    Setting ntxTOsF sub-encoding to TS1/0 on input line 24.
+
+(/usr/share/texlive/texmf-dist/tex/generic/kastrup/binhex.tex)
+\ntx@tmpcnta=\count267
+\ntx@cnt=\count268
+
+(/usr/share/texlive/texmf-dist/tex/latex/fontaxes/fontaxes.sty
+Package: fontaxes 2020/07/21 v1.0e Font selection axes
+LaTeX Info: Redefining \upshape on input line 29.
+LaTeX Info: Redefining \itshape on input line 31.
+LaTeX Info: Redefining \slshape on input line 33.
+LaTeX Info: Redefining \swshape on input line 35.
+LaTeX Info: Redefining \scshape on input line 37.
+LaTeX Info: Redefining \sscshape on input line 39.
+LaTeX Info: Redefining \ulcshape on input line 41.
+LaTeX Info: Redefining \textsw on input line 47.
+LaTeX Info: Redefining \textssc on input line 48.
+LaTeX Info: Redefining \textulc on input line 49.
+)
+\tx@sixem=\dimen143
+\tx@y=\dimen144
+\tx@x=\dimen145
+\tx@tmpdima=\dimen146
+\tx@tmpdimb=\dimen147
+\tx@tmpdimc=\dimen148
+\tx@tmpdimd=\dimen149
+\tx@tmpdime=\dimen150
+\tx@tmpdimf=\dimen151
+\tx@dimA=\dimen152
+\tx@dimAA=\dimen153
+\tx@dimB=\dimen154
+\tx@dimBB=\dimen155
+\tx@dimC=\dimen156
+LaTeX Info: Redefining \oldstylenums on input line 893.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/helvet.sty
+Package: helvet 2020/03/25 PSNFSS-v9.3 (WaS) 
+)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/courier.sty
+Package: courier 2020/03/25 PSNFSS-v9.3 (WaS) 
+)
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
+\titlebox=\skip53
+\aaai@thanksins=\insert252
+\aaai@copyrightins=\insert251
+)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+)
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+)
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip54
+\bibsep=\skip55
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count269
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen159
+\captionmargin=\dimen160
+\caption@leftmargin=\dimen161
+\caption@rightmargin=\dimen162
+\caption@width=\dimen163
+\caption@indent=\dimen164
+\caption@parindent=\dimen165
+\caption@hangindent=\dimen166
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count270
+\c@continuedfloat=\count271
+)
+(./algorithm.sty
+Package: algorithm 
+
+Document Style `algorithm' - floating environment
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count272
+\float@exts=\toks21
+\float@box=\box54
+\@float@everytoks=\toks22
+\@floatcapt=\box55
+)
+\@float@every@algorithm=\toks23
+\c@algorithm=\count273
+) (./algorithmic.sty
+Package: algorithmic 
+
+Document Style `algorithmic' - environment
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count274
+\calc@Bcount=\count275
+\calc@Adimen=\dimen167
+\calc@Bdimen=\dimen168
+\calc@Askip=\skip56
+\calc@Bskip=\skip57
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count276
+\calc@Cskip=\skip58
+)
+\c@ALC@line=\count277
+\c@ALC@rem=\count278
+\ALC@tlm=\skip59
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen169
+\lightrulewidth=\dimen170
+\cmidrulewidth=\dimen171
+\belowrulesep=\dimen172
+\belowbottomsep=\dimen173
+\aboverulesep=\dimen174
+\abovetopsep=\dimen175
+\cmidrulesep=\dimen176
+\cmidrulekern=\dimen177
+\defaultaddspace=\dimen178
+\@cmidla=\count279
+\@cmidlb=\count280
+\@aboverulesep=\dimen179
+\@belowrulesep=\dimen180
+\@thisruleclass=\count281
+\@lastruleclass=\count282
+\@thisrulewidth=\dimen181
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count283
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count284
+)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip60
+\multirow@cntb=\count285
+\multirow@dima=\skip61
+\bigstrutjot=\dimen182
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+\TX@col@width=\dimen183
+\TX@old@table=\dimen184
+\TX@old@col=\dimen185
+\TX@target=\dimen186
+\TX@delta=\dimen187
+\TX@cols=\count286
+\TX@ftn=\toks24
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks25
+\pgfutil@tempdima=\dimen188
+\pgfutil@tempdimb=\dimen189
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box56
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks26
+\pgfkeys@temptoks=\toks27
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex
+\pgfkeys@tmptoks=\toks28
+))
+\pgf@x=\dimen190
+\pgf@y=\dimen191
+\pgf@xa=\dimen192
+\pgf@ya=\dimen193
+\pgf@xb=\dimen194
+\pgf@yb=\dimen195
+\pgf@xc=\dimen196
+\pgf@yc=\dimen197
+\pgf@xd=\dimen198
+\pgf@yd=\dimen199
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count287
+\c@pgf@countb=\count288
+\c@pgf@countc=\count289
+\c@pgf@countd=\count290
+\t@pgf@toka=\toks29
+\t@pgf@tokb=\toks30
+\t@pgf@tokc=\toks31
+\pgf@sys@id@count=\count291
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count292
+\pgfsyssoftpath@bigbuffer@items=\count293
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen256
+\pgfmath@count=\count294
+\pgfmath@box=\box57
+\pgfmath@toks=\toks32
+\pgfmath@stack@operand=\toks33
+\pgfmath@stack@operation=\toks34
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count295
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen257
+\pgf@picmaxx=\dimen258
+\pgf@picminy=\dimen259
+\pgf@picmaxy=\dimen260
+\pgf@pathminx=\dimen261
+\pgf@pathmaxx=\dimen262
+\pgf@pathminy=\dimen263
+\pgf@pathmaxy=\dimen264
+\pgf@xx=\dimen265
+\pgf@xy=\dimen266
+\pgf@yx=\dimen267
+\pgf@yy=\dimen268
+\pgf@zx=\dimen269
+\pgf@zy=\dimen270
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen271
+\pgf@path@lasty=\dimen272
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen273
+\pgf@shorten@start@additional=\dimen274
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box58
+\pgf@hbox=\box59
+\pgf@layerbox@main=\box60
+\pgf@picture@serial@count=\count296
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen275
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen276
+\pgf@pt@y=\dimen277
+\pgf@pt@temp=\dimen278
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen279
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen280
+\pgf@sys@shading@range@num=\count297
+\pgf@shadingcount=\count298
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box61
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box62
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen281
+\pgf@nodesepend=\dimen282
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip62
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks35
+\ex@=\dimen283
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen284
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count299
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count300
+\leftroot@=\count301
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count302
+\DOTSCASE@=\count303
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box63
+\strutbox@=\box64
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen285
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count304
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count305
+\dotsspace@=\muskip17
+\c@parentequation=\count306
+\dspbrk@lvl=\count307
+\tag@help=\toks36
+\row@=\count308
+\column@=\count309
+\maxfields@=\count310
+\andhelp@=\toks37
+\eqnshift@=\dimen286
+\alignsep@=\dimen287
+\tagshift@=\dimen288
+\tagwidth@=\dimen289
+\totwidth@=\dimen290
+\lineht@=\dimen291
+\@envbody=\toks38
+\multlinegap=\skip63
+\multlinetaggap=\skip64
+\mathdisplay@stack=\toks39
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2022/06/29 v1.29 mathematical typesetting tools
+
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count311
+\l_MT_multwidth_dim=\dimen292
+\origjot=\skip65
+\l_MT_shortvdotswithinadjustabove_dim=\dimen293
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen294
+\l_MT_above_intertext_sep=\dimen295
+\l_MT_below_intertext_sep=\dimen296
+\l_MT_above_shortintertext_sep=\dimen297
+\l_MT_below_shortintertext_sep=\dimen298
+\xmathstrut@box=\box65
+\xmathstrut@dim=\dimen299
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks40
+\thm@bodyfont=\toks41
+\thm@headfont=\toks42
+\thm@notefont=\toks43
+\thm@headpunct=\toks44
+\thm@preskip=\skip66
+\thm@postskip=\skip67
+\thm@headsep=\skip68
+\dth@everypar=\toks45
+)
+(/usr/share/texlive/texmf-dist/tex/latex/units/nicefrac.sty
+Package: nicefrac 1998/08/04 v0.9b Nice fractions
+\L@UnitsRaiseDisplaystyle=\skip69
+\L@UnitsRaiseTextstyle=\skip70
+\L@UnitsRaiseScriptstyle=\skip71
+)
+
+Package array Warning: Redefining primitive column m on input line 99.
+
+\c@theorem=\count312
+LaTeX Font Info:    Trying to load font information for T1+ntxtlf on input line
+ 125.
+(/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtlf.fd
+File: t1ntxtlf.fd 2021/05/24 v1.1 font definition file for T1/ntx/tlf
+)
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+
+(./Supplementary.aux)
+\openout1 = `Supplementary.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 125.
+LaTeX Font Info:    ... okay on input line 125.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count313
+\scratchdimen=\dimen300
+\scratchbox=\box66
+\nofMPsegments=\count314
+\nofMParguments=\count315
+\everyMPshowfont=\toks46
+\MPscratchCnt=\count316
+\MPscratchDim=\dimen301
+\MPnumerator=\count317
+\makeMPintoPDFobject=\count318
+\everyMPtoPDFconversion=\toks47
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+\c@mv@tabular=\count319
+\c@mv@boldtabular=\count320
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\c@aaai@eqfn=\count321
+\c@aaai@corrfn=\count322
+\titlearea=\box67
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 14.4pt on input line 126.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 14.4pt on input line 126.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 12.0pt on input line 126.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 12.0pt on input line 126.
+\actualheight=\skip72
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 9.0pt on input line 126.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 128.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 138
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 138
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.95pt on input line 165.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.95pt on input line 165.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 9.0pt on input line 190.
+
+Overfull \vbox (25.60144pt too high) has occurred while \output is active []
+
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 7.0pt on input line 275.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 7.0pt on input line 289.
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
+dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
+
+
+
+]
+<images/0000001_02999_d_0000005_original_image.png, id=12, 843.15pt x 474.77374
+pt>
+File: images/0000001_02999_d_0000005_original_image.png Graphic file (type png)
+
+<use images/0000001_02999_d_0000005_original_image.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_original_image.png  use
+d on input line 302.
+(pdftex.def)             Requested size: 106.2403pt x 59.81746pt.
+<images/0000001_02999_d_0000005_fft_magnitude_spectrum.png, id=13, 960.58875pt 
+x 484.81125pt>
+File: images/0000001_02999_d_0000005_fft_magnitude_spectrum.png Graphic file (t
+ype png)
+<use images/0000001_02999_d_0000005_fft_magnitude_spectrum.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_fft_magnitude_spectrum.
+png  used on input line 303.
+(pdftex.def)             Requested size: 121.41637pt x 61.27443pt.
+<images/0000001_02999_d_0000005_loggabor_final_enhanced.png, id=14, 960.58875pt
+ x 484.81125pt>
+File: images/0000001_02999_d_0000005_loggabor_final_enhanced.png Graphic file (
+type png)
+<use images/0000001_02999_d_0000005_loggabor_final_enhanced.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_loggabor_final_enhanced
+.png  used on input line 304.
+(pdftex.def)             Requested size: 121.41637pt x 61.27443pt.
+<images/0000001_02999_d_0000005_wavelet_high_freq_energy.png, id=15, 960.58875p
+t x 492.84125pt>
+File: images/0000001_02999_d_0000005_wavelet_high_freq_energy.png Graphic file 
+(type png)
+<use images/0000001_02999_d_0000005_wavelet_high_freq_energy.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_wavelet_high_freq_energ
+y.png  used on input line 305.
+(pdftex.def)             Requested size: 121.41637pt x 62.28932pt.
+<images/0000001_02999_d_0000005_loggabor_orient_0.png, id=16, 965.6075pt x 484.
+81125pt>
+File: images/0000001_02999_d_0000005_loggabor_orient_0.png Graphic file (type p
+ng)
+<use images/0000001_02999_d_0000005_loggabor_orient_0.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_loggabor_orient_0.png  
+used on input line 317.
+(pdftex.def)             Requested size: 121.41637pt x 60.95633pt.
+<images/0000001_02999_d_0000005_loggabor_orient_45.png, id=17, 965.6075pt x 484
+.81125pt>
+File: images/0000001_02999_d_0000005_loggabor_orient_45.png Graphic file (type 
+png)
+<use images/0000001_02999_d_0000005_loggabor_orient_45.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_loggabor_orient_45.png 
+ used on input line 318.
+(pdftex.def)             Requested size: 121.41637pt x 60.95633pt.
+<images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png, id=18, 960
+.58875pt x 484.81125pt>
+File: images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png Graphi
+c file (type png)
+<use images/0000001_02999_d_0000005_loggabor_orientation_aggregated.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_loggabor_orientation_ag
+gregated.png  used on input line 319.
+(pdftex.def)             Requested size: 121.41637pt x 61.27443pt.
+File: images/0000001_02999_d_0000005_wavelet_high_freq_energy.png Graphic file 
+(type png)
+<use images/0000001_02999_d_0000005_wavelet_high_freq_energy.png>
+Package pdftex.def Info: images/0000001_02999_d_0000005_wavelet_high_freq_energ
+y.png  used on input line 320.
+(pdftex.def)             Requested size: 121.41637pt x 62.28932pt.
+LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input lin
+e 321.
+
+(/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
+File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
+)
+LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
+(Font)              scaled to size 7.0pt on input line 321.
+LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 339.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 5.0pt on input line 388.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.0pt on input line 418.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 6.0pt on input line 418.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 4.2pt on input line 418.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 4.2pt on input line 418.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 41
+8.
+
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 5.0pt on input line 418.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 3.8pt on input line 418.
+<images/good_case/visdrone_2_0000063_08000_d_0000009.jpg, id=19, 963.6pt x 542.
+025pt>
+File: images/good_case/visdrone_2_0000063_08000_d_0000009.jpg Graphic file (typ
+e jpg)
+<use images/good_case/visdrone_2_0000063_08000_d_0000009.jpg>
+Package pdftex.def Info: images/good_case/visdrone_2_0000063_08000_d_0000009.jp
+g  used on input line 427.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/visdrone_7_0000087_00299_d_0000002.jpg, id=20, 963.6pt x 542.
+025pt>
+File: images/good_case/visdrone_7_0000087_00299_d_0000002.jpg Graphic file (typ
+e jpg)
+<use images/good_case/visdrone_7_0000087_00299_d_0000002.jpg>
+Package pdftex.def Info: images/good_case/visdrone_7_0000087_00299_d_0000002.jp
+g  used on input line 428.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/visdrone_9_9999947_00000_d_0000008.jpg, id=21, 963.6pt x 542.
+025pt>
+File: images/good_case/visdrone_9_9999947_00000_d_0000008.jpg Graphic file (typ
+e jpg)
+<use images/good_case/visdrone_9_9999947_00000_d_0000008.jpg>
+Package pdftex.def Info: images/good_case/visdrone_9_9999947_00000_d_0000008.jp
+g  used on input line 429.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/visdrone_10_0000320_04050_d_0000012.jpg, id=22, 963.6pt x 542
+.025pt>
+File: images/good_case/visdrone_10_0000320_04050_d_0000012.jpg Graphic file (ty
+pe jpg)
+<use images/good_case/visdrone_10_0000320_04050_d_0000012.jpg>
+Package pdftex.def Info: images/good_case/visdrone_10_0000320_04050_d_0000012.j
+pg  used on input line 430.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg, id=23, 963.6pt x 542.025pt>
+File: images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg Graphic file (type jpg)
+<use images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg>
+Package pdftex.def Info: images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg  used
+ on input line 431.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/uavdt_6_dji5400701_6.jpg, id=24, 963.6pt x 542.025pt>
+File: images/good_case/uavdt_6_dji5400701_6.jpg Graphic file (type jpg)
+<use images/good_case/uavdt_6_dji5400701_6.jpg>
+Package pdftex.def Info: images/good_case/uavdt_6_dji5400701_6.jpg  used on inp
+ut line 432.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf.395f1133e50b8ab6808b7f0
+fb824b32a.jpg, id=25, 963.6pt x 542.025pt>
+File: images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf.395f1133e50b8ab680
+8b7f0fb824b32a.jpg Graphic file (type jpg)
+<use images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf.395f1133e50b8ab6808
+b7f0fb824b32a.jpg>
+Package pdftex.def Info: images/good_case/tinyperson_2_bb_V0000_I0001240_jpg.rf
+.395f1133e50b8ab6808b7f0fb824b32a.jpg  used on input line 433.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/tinyperson_4_youtube_V0005_I0001760_jpg.rf.b12f1ea40906cf1e8e
+a6d3d90c4bf384.jpg, id=26, 963.6pt x 542.025pt>
+File: images/good_case/tinyperson_4_youtube_V0005_I0001760_jpg.rf.b12f1ea40906c
+f1e8ea6d3d90c4bf384.jpg Graphic file (type jpg)
+<use images/good_case/tinyperson_4_youtube_V0005_I0001760_jpg.rf.b12f1ea40906cf
+1e8ea6d3d90c4bf384.jpg>
+Package pdftex.def Info: images/good_case/tinyperson_4_youtube_V0005_I0001760_j
+pg.rf.b12f1ea40906cf1e8ea6d3d90c4bf384.jpg  used on input line 434.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be8c9b7
+3748661b8313f5.jpg, id=27, 963.6pt x 542.025pt>
+File: images/good_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be
+8c9b73748661b8313f5.jpg Graphic file (type jpg)
+<use images/good_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be8
+c9b73748661b8313f5.jpg>
+Package pdftex.def Info: images/good_case/tinyperson_7_youtube_V0006_I0000760_j
+pg.rf.4effac69592be8c9b73748661b8313f5.jpg  used on input line 435.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636bf2732dd59b1
+9e8c6059e.jpg, id=28, 963.6pt x 542.025pt>
+File: images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636bf2732d
+d59b19e8c6059e.jpg Graphic file (type jpg)
+<use images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636bf2732dd
+59b19e8c6059e.jpg>
+Package pdftex.def Info: images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf
+.646a2285636bf2732dd59b19e8c6059e.jpg  used on input line 436.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/a2_append/gt_1.jpg, id=29, 963.6pt x 542.025pt>
+File: images/a2_append/gt_1.jpg Graphic file (type jpg)
+<use images/a2_append/gt_1.jpg>
+Package pdftex.def Info: images/a2_append/gt_1.jpg  used on input line 448.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/a2_append/gt_2.jpg, id=30, 1365.1pt x 767.86874pt>
+File: images/a2_append/gt_2.jpg Graphic file (type jpg)
+<use images/a2_append/gt_2.jpg>
+Package pdftex.def Info: images/a2_append/gt_2.jpg  used on input line 449.
+(pdftex.def)             Requested size: 96.12033pt x 54.06093pt.
+<images/a2_append/gt_3.jpg, id=31, 963.6pt x 542.025pt>
+File: images/a2_append/gt_3.jpg Graphic file (type jpg)
+<use images/a2_append/gt_3.jpg>
+Package pdftex.def Info: images/a2_append/gt_3.jpg  used on input line 450.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/a2_append/gt_4.jpg, id=32, 1365.1pt x 767.86874pt>
+File: images/a2_append/gt_4.jpg Graphic file (type jpg)
+<use images/a2_append/gt_4.jpg>
+Package pdftex.def Info: images/a2_append/gt_4.jpg  used on input line 451.
+(pdftex.def)             Requested size: 96.12033pt x 54.06093pt.
+<images/a2_append/gt_5.jpg, id=33, 1365.1pt x 767.86874pt>
+File: images/a2_append/gt_5.jpg Graphic file (type jpg)
+<use images/a2_append/gt_5.jpg>
+Package pdftex.def Info: images/a2_append/gt_5.jpg  used on input line 452.
+(pdftex.def)             Requested size: 96.12033pt x 54.06093pt.
+<images/a2_append/pred_1.jpg, id=34, 963.6pt x 542.025pt>
+File: images/a2_append/pred_1.jpg Graphic file (type jpg)
+<use images/a2_append/pred_1.jpg>
+Package pdftex.def Info: images/a2_append/pred_1.jpg  used on input line 453.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/a2_append/pred_2.jpg, id=35, 1365.1pt x 767.86874pt>
+File: images/a2_append/pred_2.jpg Graphic file (type jpg)
+<use images/a2_append/pred_2.jpg>
+Package pdftex.def Info: images/a2_append/pred_2.jpg  used on input line 454.
+(pdftex.def)             Requested size: 96.12033pt x 54.06093pt.
+<images/a2_append/pred_3.jpg, id=36, 963.6pt x 542.025pt>
+File: images/a2_append/pred_3.jpg Graphic file (type jpg)
+<use images/a2_append/pred_3.jpg>
+Package pdftex.def Info: images/a2_append/pred_3.jpg  used on input line 455.
+(pdftex.def)             Requested size: 96.12033pt x 54.06506pt.
+<images/a2_append/pred_4.jpg, id=37, 1365.1pt x 767.86874pt>
+File: images/a2_append/pred_4.jpg Graphic file (type jpg)
+<use images/a2_append/pred_4.jpg>
+Package pdftex.def Info: images/a2_append/pred_4.jpg  used on input line 456.
+(pdftex.def)             Requested size: 96.12033pt x 54.06093pt.
+<images/a2_append/pred_5.jpg, id=38, 1365.1pt x 767.86874pt>
+File: images/a2_append/pred_5.jpg Graphic file (type jpg)
+<use images/a2_append/pred_5.jpg>
+Package pdftex.def Info: images/a2_append/pred_5.jpg  used on input line 457.
+(pdftex.def)             Requested size: 96.12033pt x 54.06093pt.
+ [2]
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 8.0pt on input line 539.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 8.0pt on input line 605.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
+(Font)              scaled to size 7.0pt on input line 652.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3]
+[4] [5{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./images/0000001_0
+2999_d_0000005_original_image.png> <./images/0000001_02999_d_0000005_fft_magnit
+ude_spectrum.png> <./images/0000001_02999_d_0000005_loggabor_final_enhanced.png
+> <./images/0000001_02999_d_0000005_wavelet_high_freq_energy.png> <./images/000
+0001_02999_d_0000005_loggabor_orient_0.png> <./images/0000001_02999_d_0000005_l
+oggabor_orient_45.png> <./images/0000001_02999_d_0000005_loggabor_orientation_a
+ggregated.png>]
+
+LaTeX Font Warning: Command \scriptsize invalid in math mode on input line 774.
+
+
+
+Overfull \hbox (18.93796pt too wide) detected at line 777
+[][]
+ []
+
+
+Overfull \hbox (1.72995pt too wide) detected at line 892
+[][][]
+ []
+
+[6]
+Underfull \vbox (badness 3323) has occurred while \output is active []
+
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
+(Font)              scaled to size 10.0pt on input line 997.
+
+Underfull \vbox (badness 1460) has occurred while \output is active []
+
+ [7 <./images/good_case/visdrone_2_0000063_08000_d_0000009.jpg> <./images/good_
+case/visdrone_7_0000087_00299_d_0000002.jpg> <./images/good_case/visdrone_9_999
+9947_00000_d_0000008.jpg> <./images/good_case/visdrone_10_0000320_04050_d_00000
+12.jpg> <./images/good_case/uavdt_4_DJI_0958(6_57)_n302.jpg> <./images/good_cas
+e/uavdt_6_dji5400701_6.jpg> <./images/good_case/tinyperson_2_bb_V0000_I0001240_
+jpg.rf.395f1133e50b8ab6808b7f0fb824b32a.jpg> <./images/good_case/tinyperson_4_y
+outube_V0005_I0001760_jpg.rf.b12f1ea40906cf1e8ea6d3d90c4bf384.jpg> <./images/go
+od_case/tinyperson_7_youtube_V0006_I0000760_jpg.rf.4effac69592be8c9b73748661b83
+13f5.jpg> <./images/good_case/tinyperson_8_bb_V0033_I0000200_jpg.rf.646a2285636
+bf2732dd59b19e8c6059e.jpg>]
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 3.4pt on input line 1013.
+LaTeX Font Info:    Calculating math sizes for size <3.4> on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <3.4> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <2.37997> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <1.7> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.4> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <2.37997> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <1.7> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.4> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <2.37997> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <1.7> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <3.4> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <2.37997> not available
+(Font)              size <5> substituted on input line 1098.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <1.7> not available
+(Font)              size <5> substituted on input line 1098.
+
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 3.4pt on input line 1098.
+
+Underfull \hbox (badness 1533) in paragraph at lines 1122--1129
+[]\T1/ntxtlf/b/n/10 Architectural Over-head (Ex-tra Branches): \T1/ntxtlf/m/n/1
+0 Many
+ []
+
+<images/perclass_vis.png, id=86, 3252.15pt x 4696.04437pt>
+File: images/perclass_vis.png Graphic file (type png)
+<use images/perclass_vis.png>
+Package pdftex.def Info: images/perclass_vis.png  used on input line 1142.
+(pdftex.def)             Requested size: 505.89pt x 730.45898pt.
+
+LaTeX Warning: Float too large for page by 101.02899pt on input line 1145.
+
+[8 <./images/a2_append/gt_1.jpg> <./images/a2_append/gt_2.jpg> <./images/a2_app
+end/gt_3.jpg> <./images/a2_append/gt_4.jpg> <./images/a2_append/gt_5.jpg> <./im
+ages/a2_append/pred_1.jpg> <./images/a2_append/pred_2.jpg> <./images/a2_append/
+pred_3.jpg> <./images/a2_append/pred_4.jpg> <./images/a2_append/pred_5.jpg>]
+<images/perclass_tp.png, id=91, 3252.15pt x 4696.04437pt>
+File: images/perclass_tp.png Graphic file (type png)
+<use images/perclass_tp.png>
+Package pdftex.def Info: images/perclass_tp.png  used on input line 1150.
+(pdftex.def)             Requested size: 505.89pt x 730.45898pt.
+
+
+LaTeX Warning: Float too large for page by 101.02899pt on input line 1153.
+
+<images/perclass_uavdt.png, id=92, 3252.15pt x 4696.04437pt>
+File: images/perclass_uavdt.png Graphic file (type png)
+<use images/perclass_uavdt.png>
+Package pdftex.def Info: images/perclass_uavdt.png  used on input line 1158.
+(pdftex.def)             Requested size: 505.89pt x 730.45898pt.
+
+LaTeX Warning: Float too large for page by 101.02899pt on input line 1161.
+
+<images/perclass_dotav1.png, id=93, 3458.42062pt x 2480.51718pt>
+File: images/perclass_dotav1.png Graphic file (type png)
+<use images/perclass_dotav1.png>
+Package pdftex.def Info: images/perclass_dotav1.png  used on input line 1166.
+(pdftex.def)             Requested size: 505.89pt x 362.82622pt.
+<images/distribution/overall-vis.png, id=94, 308.352pt x 231.264pt>
+File: images/distribution/overall-vis.png Graphic file (type png)
+<use images/distribution/overall-vis.png>
+Package pdftex.def Info: images/distribution/overall-vis.png  used on input lin
+e 1180.
+(pdftex.def)             Requested size: 212.47287pt x 159.35707pt.
+<images/distribution/overall-tp.png, id=95, 308.352pt x 231.264pt>
+File: images/distribution/overall-tp.png Graphic file (type png)
+<use images/distribution/overall-tp.png>
+Package pdftex.def Info: images/distribution/overall-tp.png  used on input line
+ 1181.
+(pdftex.def)             Requested size: 212.47287pt x 159.35707pt.
+<images/distribution/overall-uavdt.png, id=96, 308.352pt x 231.264pt>
+File: images/distribution/overall-uavdt.png Graphic file (type png)
+<use images/distribution/overall-uavdt.png>
+Package pdftex.def Info: images/distribution/overall-uavdt.png  used on input l
+ine 1182.
+(pdftex.def)             Requested size: 212.47287pt x 159.35707pt.
+<images/distribution/overall-dotav1.png, id=97, 308.352pt x 231.264pt>
+File: images/distribution/overall-dotav1.png Graphic file (type png)
+<use images/distribution/overall-dotav1.png>
+Package pdftex.def Info: images/distribution/overall-dotav1.png  used on input 
+line 1183.
+(pdftex.def)             Requested size: 212.47287pt x 159.35707pt.
+<images/frequency_ratio_new.pdf, id=98, 963.6pt x 542.025pt>
+File: images/frequency_ratio_new.pdf Graphic file (type pdf)
+<use images/frequency_ratio_new.pdf>
+Package pdftex.def Info: images/frequency_ratio_new.pdf  used on input line 125
+8.
+(pdftex.def)             Requested size: 505.89pt x 284.55911pt.
+<images/gt_vis_clip.png, id=99, 1949.2825pt x 1097.09875pt>
+File: images/gt_vis_clip.png Graphic file (type png)
+<use images/gt_vis_clip.png>
+Package pdftex.def Info: images/gt_vis_clip.png  used on input line 1269.
+(pdftex.def)             Requested size: 56.18568pt x 50.58936pt.
+<images/heatmap_vis_baseline.png, id=100, 642.4pt x 361.35pt>
+File: images/heatmap_vis_baseline.png Graphic file (type png)
+<use images/heatmap_vis_baseline.png>
+Package pdftex.def Info: images/heatmap_vis_baseline.png  used on input line 12
+70.
+(pdftex.def)             Requested size: 56.20593pt x 50.58865pt.
+<images/heatmap_vis_improved.png, id=101, 642.4pt x 361.35pt>
+File: images/heatmap_vis_improved.png Graphic file (type png)
+<use images/heatmap_vis_improved.png>
+Package pdftex.def Info: images/heatmap_vis_improved.png  used on input line 12
+71.
+(pdftex.def)             Requested size: 56.20593pt x 50.58865pt.
+<images/e_feature_shallow_vis.png, id=102, 240.9pt x 135.50626pt>
+File: images/e_feature_shallow_vis.png Graphic file (type png)
+<use images/e_feature_shallow_vis.png>
+Package pdftex.def Info: images/e_feature_shallow_vis.png  used on input line 1
+272.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/f_feature_deep_vis.png, id=103, 240.9pt x 135.50626pt>
+File: images/f_feature_deep_vis.png Graphic file (type png)
+<use images/f_feature_deep_vis.png>
+Package pdftex.def Info: images/f_feature_deep_vis.png  used on input line 1273
+.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/g_spectrum_shallow_vis.png, id=104, 240.9pt x 135.50626pt>
+File: images/g_spectrum_shallow_vis.png Graphic file (type png)
+<use images/g_spectrum_shallow_vis.png>
+Package pdftex.def Info: images/g_spectrum_shallow_vis.png  used on input line 
+1274.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/h_spectrum_deep_vis.png, id=105, 240.9pt x 135.50626pt>
+File: images/h_spectrum_deep_vis.png Graphic file (type png)
+<use images/h_spectrum_deep_vis.png>
+Package pdftex.def Info: images/h_spectrum_deep_vis.png  used on input line 127
+5.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/prediction_vis_baseline_clip.png, id=106, 1362.08875pt x 770.88pt>
+File: images/prediction_vis_baseline_clip.png Graphic file (type png)
+<use images/prediction_vis_baseline_clip.png>
+Package pdftex.def Info: images/prediction_vis_baseline_clip.png  used on input
+ line 1276.
+(pdftex.def)             Requested size: 56.19933pt x 50.59122pt.
+<images/prediction_vis_improved_clip.png, id=107, 1362.08875pt x 767.86874pt>
+File: images/prediction_vis_improved_clip.png Graphic file (type png)
+<use images/prediction_vis_improved_clip.png>
+Package pdftex.def Info: images/prediction_vis_improved_clip.png  used on input
+ line 1277.
+(pdftex.def)             Requested size: 56.19933pt x 50.58107pt.
+<images/gt_tp_clip.png, id=108, 1947.275pt x 1947.275pt>
+File: images/gt_tp_clip.png Graphic file (type png)
+<use images/gt_tp_clip.png>
+Package pdftex.def Info: images/gt_tp_clip.png  used on input line 1278.
+(pdftex.def)             Requested size: 56.18726pt x 50.57149pt.
+<images/heatmap_tp_baseline.png, id=109, 642.4pt x 642.4pt>
+File: images/heatmap_tp_baseline.png Graphic file (type png)
+<use images/heatmap_tp_baseline.png>
+Package pdftex.def Info: images/heatmap_tp_baseline.png  used on input line 127
+9.
+(pdftex.def)             Requested size: 56.20593pt x 50.58926pt.
+<images/heatmap_tp_improved.png, id=110, 642.4pt x 642.4pt>
+File: images/heatmap_tp_improved.png Graphic file (type png)
+<use images/heatmap_tp_improved.png>
+Package pdftex.def Info: images/heatmap_tp_improved.png  used on input line 128
+0.
+(pdftex.def)             Requested size: 56.20593pt x 50.58926pt.
+<images/e_feature_shallow_tp.png, id=111, 240.9pt x 135.50626pt>
+File: images/e_feature_shallow_tp.png Graphic file (type png)
+<use images/e_feature_shallow_tp.png>
+Package pdftex.def Info: images/e_feature_shallow_tp.png  used on input line 12
+81.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/f_feature_deep_tp.png, id=112, 240.9pt x 135.50626pt>
+File: images/f_feature_deep_tp.png Graphic file (type png)
+<use images/f_feature_deep_tp.png>
+Package pdftex.def Info: images/f_feature_deep_tp.png  used on input line 1282.
+
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/g_spectrum_shallow_tp.png, id=113, 240.9pt x 135.50626pt>
+File: images/g_spectrum_shallow_tp.png Graphic file (type png)
+<use images/g_spectrum_shallow_tp.png>
+Package pdftex.def Info: images/g_spectrum_shallow_tp.png  used on input line 1
+283.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/h_spectrum_deep_tp.png, id=114, 240.9pt x 135.50626pt>
+File: images/h_spectrum_deep_tp.png Graphic file (type png)
+<use images/h_spectrum_deep_tp.png>
+Package pdftex.def Info: images/h_spectrum_deep_tp.png  used on input line 1284
+.
+(pdftex.def)             Requested size: 56.21083pt x 50.5914pt.
+<images/prediction_tp_baseline_clip.png, id=115, 1364.09625pt x 1369.115pt>
+File: images/prediction_tp_baseline_clip.png Graphic file (type png)
+<use images/prediction_tp_baseline_clip.png>
+Package pdftex.def Info: images/prediction_tp_baseline_clip.png  used on input 
+line 1285.
+(pdftex.def)             Requested size: 56.19888pt x 50.57707pt.
+<images/prediction_tp_improved_clip.png, id=116, 1361.085pt x 1363.0925pt>
+File: images/prediction_tp_improved_clip.png Graphic file (type png)
+<use images/prediction_tp_improved_clip.png>
+Package pdftex.def Info: images/prediction_tp_improved_clip.png  used on input 
+line 1286.
+(pdftex.def)             Requested size: 56.19945pt x 50.58337pt.
+
+Package caption Warning: Unused \captionsetup[subfigure] on input line 22.
+See the caption package documentation for explanation.
+
+[9] [10] [11] [12 <./images/perclass_vis.png>] [13 <./images/perclass_tp.png>]
+[14 <./images/perclass_uavdt.png>] [15 <./images/perclass_dotav1.png (PNG copy)
+>] [16 <./images/distribution/overall-vis.png> <./images/distribution/overall-t
+p.png> <./images/distribution/overall-uavdt.png> <./images/distribution/overall
+-dotav1.png>] [17 <./images/frequency_ratio_new.pdf> <./images/gt_vis_clip.png>
+ <./images/heatmap_vis_baseline.png> <./images/heatmap_vis_improved.png> <./ima
+ges/e_feature_shallow_vis.png (PNG copy)> <./images/f_feature_deep_vis.png (PNG
+ copy)> <./images/g_spectrum_shallow_vis.png (PNG copy)> <./images/h_spectrum_d
+eep_vis.png (PNG copy)> <./images/prediction_vis_baseline_clip.png> <./images/p
+rediction_vis_improved_clip.png> <./images/gt_tp_clip.png> <./images/heatmap_tp
+_baseline.png> <./images/heatmap_tp_improved.png> <./images/e_feature_shallow_t
+p.png (PNG copy)> <./images/f_feature_deep_tp.png (PNG copy)> <./images/g_spect
+rum_shallow_tp.png (PNG copy)> <./images/h_spectrum_deep_tp.png (PNG copy)> <./
+images/prediction_tp_baseline_clip.png> <./images/prediction_tp_improved_clip.p
+ng>] (./Supplementary.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2020/03/25>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 3.3pt have occurred.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 16646 strings out of 475662
+ 319527 string characters out of 5784441
+ 1996975 words of memory out of 5000000
+ 38458 multiletter control sequences out of 15000+600000
+ 643989 words of font info for 113 fonts, out of 8000000 for 9000
+ 264 hyphenation exceptions out of 8191
+ 95i,15n,117p,1196b,686s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cmextra/cmmib7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sy
+mbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/sha
+re/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri
+.pfb>
+Output written on Supplementary.pdf (17 pages, 12142913 bytes).
+PDF statistics:
+ 354 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 283 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,4 @@
+# pointer to native model config
+# model: ultralytics/cfg/models/yolo11l-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml
+# data: configs/datasets/visdrone.yaml
+# script: scripts/run_train_l_visdrone.sh

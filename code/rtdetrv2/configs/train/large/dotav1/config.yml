@@ -1,0 +1,105 @@
+__include__: [
+  '../dataset/dotav1_detection.yml',
+  '../runtime.yml',
+  './include/dataloader.yml',
+  './include/optimizer.yml',
+  './include/rtdetrv2_r50vd.yml',
+]
+
+accum_steps: 4
+
+output_dir: ./output/rtdetrv2_yolo11p2_w150_edheavy_dw_lgt_s3_postproj_lite_small_area_bias_weak_sqrt_12x_dotav1
+
+epoches: 144
+eval_spatial_size: [640, 640]
+
+RTDETR:
+  backbone: YOLO11P2DWBackbone
+  encoder: HybridEncoderWithLGTInProj
+  decoder: RTDETRTransformerv2
+
+YOLO11P2DWBackbone:
+  in_chans: 3
+  width_mult: 1.50
+  depth_mult: 1.0
+  stage_depths: {p2: 1, p3: 1, p4: 2, p5: 3, psa: 1}
+  return_stages: ['p3', 'p4', 'p5']
+
+HybridEncoderWithLGTInProj:
+  in_channels: [480, 480, 768]
+  feat_strides: [8, 16, 32]
+  hidden_dim: 320
+  expansion: 0.65
+  depth_mult: 1.0
+  dim_feedforward: 2048
+  num_encoder_layers: 2
+  enable_lgt: True
+  lgt_indices: [1]
+  lgt_trainable_loggabor: False
+  lgt_residual_alpha_init: 0.0
+  lgt_kernel_size: 3
+  lgt_num_orientations: 1
+  lgt_num_scales: 1
+
+RTDETRTransformerv2:
+  hidden_dim: 320
+  feat_channels: [320, 320, 320]
+  feat_strides: [8, 16, 32]
+  dim_feedforward: 2048
+  num_layers: 6
+  num_queries: 500
+  enable_query_hf_gate: False
+  query_select_method: 'small_area_bias'
+  query_small_area_bias_alpha: 0.15
+  query_small_area_bias_beta: 10.0
+  query_small_area_bias_area_transform: 'sqrt'
+
+RTDETRPostProcessor:
+  num_top_queries: 500
+
+train_dataloader:
+  total_batch_size: 8
+  dataset:
+    transforms:
+      ops:
+        - {type: RandomPhotometricDistort, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.3}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [640, 640]}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+      policy:
+        name: stop_epoch
+        epoch: 130
+        ops: ['RandomPhotometricDistort', 'RandomZoomOut', 'RandomIoUCrop']
+  collate_fn:
+    type: BatchImageCollateFunction
+    scales: [640]
+    stop_epoch: 130
+
+val_dataloader:
+  dataset:
+    transforms:
+      ops:
+        - {type: Resize, size: [640, 640]}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*(?:norm|bn)).*$'
+      weight_decay: 0.
+    -
+      params: '^(?=.*encoder)(?=.*lgt)(?!.*(?:norm|bn)).*$'
+      lr: 0.00005
+      weight_decay: 0.0001
+    -
+      params: '^(?=.*backbone)(?!.*(?:norm|bn)).*$'
+      lr: 0.00015
+  lr: 0.0001
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001

@@ -1,0 +1,86 @@
+_BASE_: [
+  '../datasets/visdrone_custom.yml',
+  '../runtime.yml',
+  '../picodet/_base_/picodet_v2.yml',
+  '../picodet/_base_/optimizer_300e.yml',
+  '../picodet/_base_/picodet_640_reader.yml',
+]
+
+# PicoDet-L 640 Ultra-Lite 配置（GFLOPs 低于官方 L 版）
+# 轻量化策略：保持通道数和 backbone scale 不变，通过以下方式降低 GFLOPs：
+# - Backbone: LCNet(scale=2.0，保持不变) + WDCBlockLite(P2/P3)
+# - Neck: LCPAN(160 通道，保持不变) + P2: LGTConvLiteWT, P3: LGTConvLite, 其余层不增强
+# - Head: PicoHeadV2(160 通道，3 层卷积，3 个尺度) + DWTP2GateLite(仅 P2 回归分支，轻量化 gate)
+
+# 数据集类别数（VisDrone 自定义为 10 类，如有需要按实际修改）
+num_classes: 10
+
+pretrain_weights: ../pretrained/01_coco_picodet_l_640_lcnet.pdparams
+weights: output/picodet_l_640_ultra_lite_visdrone/best_model.pdparams
+find_unused_parameters: True
+use_ema: true
+epoch: 300
+snapshot_epoch: 10
+
+LCNet:
+  scale: 2.0            # 保持与原版一致，确保预训练权重完全匹配
+  feature_maps: [3, 4, 5]
+
+LCPAN:
+  out_channels: 160   # 保持 160 通道，确保预训练权重可加载
+
+PicoHeadV2:
+  conv_feat:
+    name: PicoFeat
+    feat_in: 160
+    feat_out: 160
+    num_convs: 3       # 从 4 层减到 3 层，降低 head 计算量
+    num_fpn_stride: 3  # 只用 3 个尺度（P2, P3, P4），减少 1 个尺度
+    norm_type: bn
+    share_cls_reg: True
+    use_se: True
+  feat_in_chan: 160
+  fpn_stride: [8, 16, 32]  # 对应 3 个尺度
+  # DWT 高频门控仅作用于 P2 回归分支，轻量化 gate 参数
+  dwt_p2_gate:
+    name: DWTP2GateLite
+    in_channels: 160
+    gate_channels: 64   # 从 96 降到 64，降低 gate 计算量
+    gate_ratio: 0.2      # 从 0.25 降到 0.2，进一步轻量化
+
+TrainReader:
+  batch_size: 12
+
+LearningRate:
+  base_lr: 0.06
+  schedulers:
+  - !CosineDecay
+    max_epochs: 300
+  - !LinearWarmup
+    start_factor: 0.1
+    steps: 300
+
+metric: COCO
+num_classes: 10
+
+TrainDataset:
+  name: COCODataSet
+  image_dir: images/train
+  anno_path: annotations/instances_train.json
+  dataset_dir: ../../dataset/visdrone
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+EvalDataset:
+  name: COCODataSet
+  image_dir: images/val
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../dataset/visdrone
+  allow_empty: true
+
+TestDataset:
+  name: ImageFolder
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../dataset/visdrone
+
+save_dir: output/picodet_l_640_ultra_lite_visdrone
+print_flops: true

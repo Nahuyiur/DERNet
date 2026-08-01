@@ -1,0 +1,17 @@
+metric: COCO
+num_classes: 10
+
+# 测试集配置
+EvalDataset:
+  name: COCODataSet
+  image_dir: images/test
+  anno_path: annotations/instances_test.json
+  dataset_dir: ../../dataset/visdrone
+  allow_empty: true
+
+
+
+
+
+
+

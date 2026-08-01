@@ -1,0 +1,74 @@
+_BASE_: [
+  '../datasets/visdrone_custom.yml',
+  '../runtime.yml',
+  '../picodet/_base_/picodet_v2.yml',
+  '../picodet/_base_/optimizer_300e.yml',
+  '../picodet/_base_/picodet_416_reader.yml',
+]
+
+# PicoDet-M 416×416 模型配置
+# 只包含模型架构和训练参数，不包含数据集配置
+
+# 使用官方 PicoDet-M 416 训练权重（COCO 预训练）
+pretrain_weights: ../pretrained/01_coco_picodet_m_416_lcnet.pdparams
+weights: output/picodet_m_416_visdrone/best_model.pdparams
+find_unused_parameters: True
+use_ema: true
+epoch: 300
+snapshot_epoch: 10
+
+LCNet:
+  scale: 1.5
+  feature_maps: [3, 4, 5]
+
+LCPAN:
+  out_channels: 128
+
+PicoHeadV2:
+  conv_feat:
+    name: PicoFeat
+    feat_in: 128
+    feat_out: 128
+    num_convs: 4
+    num_fpn_stride: 4
+    norm_type: bn
+    share_cls_reg: True
+    use_se: True
+  feat_in_chan: 128
+
+TrainReader:
+  batch_size: 24
+
+LearningRate:
+  base_lr: 0.24
+  schedulers:
+  - !CosineDecay
+    max_epochs: 300
+  - !LinearWarmup
+    start_factor: 0.1
+    steps: 300
+
+metric: COCO
+num_classes: 10
+
+TrainDataset:
+  name: COCODataSet
+  image_dir: images/train
+  anno_path: annotations/instances_train.json
+  dataset_dir: ../../dataset/visdrone
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+EvalDataset:
+  name: COCODataSet
+  image_dir: images/val
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../dataset/visdrone
+  allow_empty: true
+
+TestDataset:
+  name: ImageFolder
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../dataset/visdrone
+
+save_dir: output/picodet_m_416_visdrone
+print_flops: true

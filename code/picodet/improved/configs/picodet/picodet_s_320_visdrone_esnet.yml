@@ -1,0 +1,65 @@
+_BASE_: [
+  '../datasets/visdrone_custom.yml',
+  '../runtime.yml',
+  '_base_/picodet_v2.yml',
+  '_base_/optimizer_300e.yml',
+  '_base_/picodet_320_reader.yml',
+]
+
+# 注意：这里使用的是本地路径的 mmdet 格式预训练模型
+# PaddleDetection 可能不支持直接加载 mmdet 格式，需要转换为 .pdparams 格式
+# 如果需要转换，可以使用转换脚本
+pretrain_weights: ../pretrained/ESNet_x1_25_pretrained_mmdet_format.pth
+weights: output/picodet_s_320_visdrone_esnet/best_model
+find_unused_parameters: True
+use_ema: true
+epoch: 300
+snapshot_epoch: 10
+
+# ESNet backbone 配置 (scale=1.25 对应 ESNet_x1_25)
+ESNet:
+  scale: 1.25
+  feature_maps: [4, 11, 14]  # 根据实际需要调整
+  act: hard_swish
+  # ESNet_x1_25 的 channel_ratio (需要根据实际模型调整)
+  channel_ratio: [0.875, 0.5, 1.0, 0.625, 0.5, 0.75, 0.625, 0.625, 0.5, 0.625, 1.0, 0.625, 0.75]
+
+# CSPPAN neck 配置
+# 注意：ESNet_x1_25 的输出通道需要根据实际模型调整
+CSPPAN:
+  out_channels: 160  # 根据 ESNet_x1_25 的输出通道调整
+  use_depthwise: True
+  num_csp_blocks: 1
+  num_features: 4
+
+# PicoHeadV2 配置
+PicoHeadV2:
+  conv_feat:
+    name: PicoFeat
+    feat_in: 160  # 需要匹配 CSPPAN 的 out_channels
+    feat_out: 160
+    num_convs: 2
+    num_fpn_stride: 4
+    norm_type: bn
+    share_cls_reg: True
+    use_se: True
+  feat_in_chan: 160
+
+TrainReader:
+  batch_size: 64
+
+LearningRate:
+  base_lr: 0.32
+  schedulers:
+  - !CosineDecay
+    max_epochs: 300
+  - !LinearWarmup
+    start_factor: 0.1
+    steps: 300
+
+
+
+
+
+
+

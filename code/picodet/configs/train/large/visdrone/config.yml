@@ -1,0 +1,78 @@
+_BASE_: [
+  '../datasets/visdrone_custom.yml',
+  '../runtime.yml',
+  '../picodet/_base_/picodet_v2.yml',
+  '../picodet/_base_/optimizer_300e.yml',
+  '../picodet/_base_/picodet_640_reader.yml',
+]
+
+# PicoDet-L 640×640 模型配置
+# 只包含模型架构和训练参数，不包含数据集配置
+
+# 使用官方 PicoDet-L 640 训练权重（COCO 预训练）
+pretrain_weights: ../pretrained/01_coco_picodet_l_640_lcnet.pdparams
+weights: output/picodet_l_640_visdrone/best_model.pdparams
+find_unused_parameters: True
+use_ema: true
+epoch: 300
+snapshot_epoch: 10
+
+LCNet:
+  scale: 2.0
+  feature_maps: [3, 4]  # 只保留 P2 和 P3，移除 P4 和 P5
+
+LCPAN:
+  out_channels: 160
+  num_features: 2  # 只输出 2 个特征层（P2 和 P3）
+  spatial_scales: [0.125, 0.0625]  # P2 (1/8) 和 P3 (1/16) 的空间尺度
+  kernel_size: 3  # 从5改为3，减少参数量和FLOPs
+
+PicoHeadV2:
+  conv_feat:
+    name: PicoFeat
+    feat_in: 160
+    feat_out: 160
+    num_convs: 3  # 从4减少到3，减少参数量和FLOPs
+    num_fpn_stride: 2  # 只使用 2 个 FPN 层（P2 和 P3）
+    norm_type: bn
+    share_cls_reg: True
+    use_se: True
+  feat_in_chan: 160
+  fpn_stride: [8, 16]  # 只使用 P2 (stride=8) 和 P3 (stride=16)，移除 P4 (stride=32) 和 P5 (stride=64)
+
+TrainReader:
+  batch_size: 12
+
+LearningRate:
+  base_lr: 0.06
+  schedulers:
+  - !CosineDecay
+    max_epochs: 300
+  - !LinearWarmup
+    start_factor: 0.1
+    steps: 300
+
+metric: COCO
+num_classes: 10
+
+TrainDataset:
+  name: COCODataSet
+  image_dir: images/train
+  anno_path: annotations/instances_train.json
+  dataset_dir: ../../dataset/visdrone
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+EvalDataset:
+  name: COCODataSet
+  image_dir: images/val
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../dataset/visdrone
+  allow_empty: true
+
+TestDataset:
+  name: ImageFolder
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../dataset/visdrone
+
+save_dir: output/picodet_l_640_visdrone
+print_flops: true

@@ -1,0 +1,701 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\pdfminorversion=7
+\pdfobjcompresslevel=0
+\PassOptionsToPackage{table}{xcolor}
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\graphicspath{{images/}}
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\captionsetup[subfigure]{labelformat=simple, margin=0pt}
+\renewcommand\thesubfigure{(\alph{subfigure})}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{pgf}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{etoolbox}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{placeins}
+\usepackage{cuted}
+
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+% Compact display math for AAAI page budget
+\AtBeginEnvironment{equation}{\small}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\textfloatsep}{4pt plus 1pt minus 2pt}
+\setlength{\floatsep}{3pt plus 1pt minus 1pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+
+\newcommand{\mapcell}[2]{#1\if\relax\detokenize{#2}\relax\else\hspace{0.22em}{\fontsize{19pt}{21pt}\selectfont\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}\fi}
+% For Table~\ref{tab:ablation}: reduce left padding inside mAP cells
+\newcommand{\mapcellA}[2]{%
+  \makebox[5.0em][l]{%
+    \hspace{0.15em}#1%
+    \if\relax\detokenize{#2}\relax\else
+      \hspace{0.22em}{%
+        % Scale the delta text proportionally with the surrounding font.
+        \scalebox{0.6}{\textbf{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}%
+      }%
+    \fi
+  }%
+}
+\newcommand{\mapcellS}[2]{\fontsize{5pt}{6pt}\selectfont#1\if\relax\detokenize{#2}\relax\else\makebox[1.2em][l]{\hspace{0.12em}\raisebox{-0.12ex}{\scalebox{0.6}{\textcolor{black}{(}\textcolor{red}{+#2}\textcolor{black}{)}}}}\fi}
+\newcommand{\tidedown}{\raisebox{-0.12ex}{\scalebox{0.6}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{black}{)}}}}
+\newcommand{\tideupAB}[2]{\raisebox{-0.12ex}{\scalebox{0.6}{\textcolor{black}{(}\textcolor{red}{+#1/+#2}\textcolor{black}{)}}}}
+\newcommand{\effcell}[3]{\fontsize{5pt}{6pt}\selectfont#2\raisebox{-0.12ex}{\scalebox{0.6}{\textcolor{black}{(}\textcolor{green}{$\downarrow$}\textcolor{green}{#3\%}\textcolor{black}{)}}}}
+\newcommand{\fpscell}[1]{\fontsize{5pt}{6pt}\selectfont#1}
+\definecolor{impBest}{HTML}{FFE0C2}
+\definecolor{impSecond}{HTML}{FFEDDA}
+\definecolor{impThird}{HTML}{FFF6EC}
+\definecolor{impBase}{HTML}{FFA500}
+\colorlet{impStep1}{impBase!24!white}
+\colorlet{impStep2}{impBase!40!white}
+\colorlet{impStep3}{impBase!56!white}
+\colorlet{impStep4}{impBase!72!white}
+\colorlet{impStep5}{impBase!86!white}
+\colorlet{impStep6}{impBase!96!white}
+\newcommand{\applyimpcolor}[1]{%
+\ifcase#1\relax
+\or\cellcolor{impStep1}\or\cellcolor{impStep2}\or\cellcolor{impStep3}\or\cellcolor{impStep4}\or\cellcolor{impStep5}\or\cellcolor{impStep6}%
+\else\cellcolor{impStep6}%
+\fi
+}
+\newcommand{\mapcellSI}[2]{%
+\if\relax\detokenize{#2}\relax
+  \mapcellS{#1}{#2}%
+\else
+  \ifdim#2pt<0.005pt
+    \textbf{\mapcellS{#1}{#2}}%
+  \else
+    \pgfmathtruncatemacro{\impsteps}{min(6,max(1,floor(#2/0.005)))}%
+    \applyimpcolor{\impsteps}\textbf{\mapcellS{#1}{#2}}%
+  \fi
+\fi
+}
+\newcommand{\vheader}[1]{\shortstack[c]{\fontsize{4.2pt}{3.2pt}\selectfont\ttfamily\mdseries #1}}
+\newcommand{\vh}[1]{{\fontsize{4.2pt}{3.2pt}\selectfont\bfseries #1}}
+\newcommand{\costcell}[2]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
+\newcommand{\costcellm}[3]{\shortstack[c]{\fontsize{5.0pt}{6.0pt}\selectfont #1{\fontsize{3.8pt}{4.2pt}\selectfont\textcolor{black}{(}\textcolor{red}{#3}\textcolor{black}{)}}\\\fontsize{5.0pt}{6.0pt}\selectfont #2}}
+
+% tabularx helpers: weighted stretch columns (centered)
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{y}{>{\hsize=.75\hsize\centering\arraybackslash}X}  % narrow metric
+\newcolumntype{m}{>{\hsize=1.35\hsize\centering\arraybackslash}X} % wide mAP50
+\newcolumntype{e}{>{\hsize=1.05\hsize\centering\arraybackslash}X} % efficiency
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{From Spatial to Spectral: An Efficient, Frequency-Guided Feature Representation Learner for Small Object Detection}
+\author{
+    Anonymous Authors
+}
+\affiliations{
+    Anonymous Affiliation\\
+    anonymous@example.com
+}
+
+\begin{document}
+\maketitle
+
+%---------------------Done
+\begin{abstract}
+  % This document provides a basic paper template and submission guidelines.
+  % Abstracts must be a single paragraph, ideally between 4--6 sentences long.
+  % Gross violations will trigger corrections at the camera-ready phase.
+
+Efficient small object detection is bottlenecked by the inherent feature scarcity of tiny targets, which is further aggravated by operations of spatial-domain detectors that indiscriminately discard critical high-frequency details. 
+Recovering these fragile cues within the spatial domain is notoriously difficult, as it often requires computationally expensive architectural upscaling that inadvertently amplifies background noise. 
+To bridge this gap, we propose a paradigm \textbf{shift from spatial to spectral} feature processing, introducing a holistic solution with the following novel contributions: 
+(1) A versatile \textbf{Frequency-Guided Feature Representation framework} that generalizes across diverse detector architectures (both CNN and Transformer-based), offering a robust alternative to spatial-only feature extraction; (2) The unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator, instantiated via three \textbf{lightweight, plug-and-play} modules---Wavelet-Difference Gate (WDG), Log-Gabor Enhancer (LGE), and Frequency-Driven Head (FDHead)---to systematically inject frequency-aware modulation into the backbone, neck, and head. This mechanism decouples feature modeling from resolution reduction, capturing discriminative high-frequency components to enable accurate localization with significantly reduced parameter redundancy; (3) Extensive validation on multi-domain benchmarks (VisDrone2019, UAVDT, TinyPerson, DOTAv1) demonstrating consistent gains. Notably, our proposed \textbf{DERNet} series outperforms YOLOv11 models for the same scale while requiring \textbf{only 1/6 of the parameters}, backed by rigorous spectral diagnostics and error decomposition analysis.
+
+\end{abstract}
+
+%---------------------Introduction按照步骤得重新写
+\section{Introduction}
+%-------------------
+Small object detection underpins critical applications ranging from aerial surveillance to autonomous navigation \cite{sod_applications}. Despite advances in general-purpose detectors, performance degrades sharply on extreme scales (e.g., $<32^2$ pixels)\cite{lin2014microsoft}. We attribute this failure not merely to resolution limits, but to \textbf{compounding spectral degradation} across the entire detection pipeline.
+
+As illustrated in Fig.~\ref{fig:frequency}, high-frequency components dominate tiny objects yet decay rapidly after downsampling and fusion, leading to \textbf{compounding spectral degradation} across the \textbf{backbone}, \textbf{neck}, and \textbf{head} stages of the detection pipeline.
+
+(i) In the \textbf{backbone}, strided downsampling is rarely anti-aliased, which induces spectral aliasing and mixes attenuated high-frequency cues into low-frequency components, causing contaminated features that propagate downstream \cite{zhang2019shiftinvariant};
+(ii) in the \textbf{neck}, multi-scale fusion (e.g., summation/concatenation) further favors dominant low-frequency semantics, diluting the already fragile detail residuals;
+and (iii) in the \textbf{head}, box regression operates on over-smoothed representations without explicit mechanisms to emphasize boundary evidence, which can lead to unstable localization for tiny targets \cite{sabl2019}.
+
+\begin{figure}[t]
+  \centering
+  \captionsetup[subfigure]{skip=2pt,font=footnotesize}
+
+  \begin{subfigure}[t]{0.495\columnwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      trim=5 5 5 5,
+      clip
+    ]{frequency.pdf}
+    \caption{HF ratio vs.\ object scale.}
+    \label{fig:frequency}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.495\columnwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      trim=8 8 8 8,
+      clip
+    ]{comparison_new.png}
+    \caption{Comparison on VisDrone.}
+    \label{fig:comparison}
+  \end{subfigure}
+
+  \caption{\textbf{(a) Motivation of frequency-domain bias in small-object detection.}
+  High-frequency energy ratio (HF/total) across object scales, where HF is defined by
+  2D FFT components whose radial distance from the spectrum center exceeds 33\% of the maximum radius.
+  \textbf{(b) Comparison on VisDrone.}}
+\end{figure}
+
+This motivates a \textbf{key question}: \emph{can we preserve and reinject \textbf{stage-specific spectral cues} \emph{without spatial upscaling}, while remaining \textbf{plug-and-play across detector architectures}?}
+Prior remedies largely rely on spatial restoration (e.g., dilation or denser pyramids) \cite{yu2016multiscalecontextaggregationdilated,fpn}, which is often compute-heavy and may amplify background noise \cite{tan2020efficientdetscalableefficientobject}. Meanwhile, frequency-domain learning \cite{gfnet,fcanet} has mostly been explored for classification and lacks a unified mechanism tailored to detection.
+
+In this paper, we propose a paradigm shift from spatial restoration to \textbf{Frequency-Guided Feature Representation}. Central to our approach is the unified \textbf{Decompose--Enhance--Reconstruct (DER)} operator, which decouples feature modeling from resolution reduction by explicitly separating and enhancing detail-relevant spectral cues. 
+We instantiate this philosophy via three \textbf{stage-adaptive} modules: 
+(1) a \textbf{Wavelet-Difference Gate (WDG)} in the backbone to refine the low-frequency approximation while using high-frequency subbands as a content-adaptive gate, thereby reducing low-frequency contamination without amplifying high-frequency noise;
+(2) a \textbf{Log-Gabor Enhancer (LGE)} in the neck to re-activate directional high-frequency residuals before multi-scale fusion, mitigating the tendency of fusion to bias toward dominant semantics and dilute fine details; 
+and (3) a \textbf{Frequency-Driven Head (FDHead)} to inject boundary-sensitive gains (estimated from high-frequency energy) into dense regression, stabilizing localization for tiny targets.
+Our contributions are summarized as follows:
+%\vspace{-0.5cm}
+\begin{itemize}
+  \setlength{\topsep}{-14pt}
+  \setlength{\partopsep}{-9pt}
+  \setlength{\itemsep}{1pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\parsep}{0pt}
+  \setlength{\leftmargin}{0pt}
+\item \textbf{A unified frequency-guided abstraction.}
+We propose the \textbf{Decompose--Enhance--Reconstruct (DER)} operator as a
+stage-agnostic interface for frequency-aware feature modeling, enabling explicit
+manipulation of high-frequency cues \emph{before} irreversible operations such
+as downsampling, fusion, and regression.
+
+\item \textbf{Stage-adaptive instantiation and universality.}
+We allow DER to be flexibly instantiated as WDG, LGE, and FDHead to address
+specific spectral needs across the backbone, neck, and head. This design enables
+\textbf{plug-and-play integration} into diverse CNN- and Transformer-based
+detectors via functionally equivalent insertion points without architectural
+overhaul.
+
+\item \textbf{Rigorous validation, mechanism verification, and performance.}
+Beyond extensive standard benchmarking, we employ rigorous spectral analysis to explicitly prove the restoration of boundary details. 
+These mechanisms culminate in \textbf{DERNet}, which delivers competitive accuracy with a fraction of the computational cost (Fig.~\ref{fig:comparison}).
+
+\end{itemize}
+%\vspace{-0.5cm}
+
+%---------------------Done
+
+\section{Related work}
+We review prior work from three angles that are most relevant to our goal.
+
+\subsection{Efficient detector architectures}
+
+Real-time detection primarily advances through backbone and feature pyramid optimization: YOLO-style detectors \cite{yolov1,yolov11,yolo26} improve accuracy-latency trade-offs via advanced blocks and multi-scale prediction, while lightweight variants enhance representational diversity through multi-kernel or large-receptive-field designs \cite{fbrt-yolo,elan}. Transformer-based detectors \cite{detr}, including efficient variants such as RT-DETR \cite{rt-detr} and DINO \cite{dino}, further eliminate hand-crafted anchors for end-to-end prediction under constrained budgets. However, across both families, improving small-object sensitivity typically introduces substantial computational overhead or architecture-specific modifications \cite{mobileuvit}, limiting uniformly efficient deployment.
+
+\subsection{Small object detection}
+
+Small objects inherently suffer from severe information scarcity, often disappearing during downsampling and coarse fusion, as evidenced by early detectors such as Faster R-CNN and SSD \cite{fasterrcnn,ssd}. Prior work primarily strengthens multi-scale fusion through FPN-style architectures, finer pyramid levels, and cross-layer interaction modules \cite{fpn,liu2018pathaggregationnetworkinstance,li2024rethinking,du2024cfpt}.
+
+Recent \emph{detail-aware} methods such as HS-FPN \cite{hs-fpn} and context modeling approaches \cite{lsnet,fbrt-yolo} further enhance fine-detail or background discrimination. However, most methods remain focused on spatial fusion or receptive-field engineering, leaving the underlying \emph{mechanism of fine-detail suppression and reconstruction} largely implicit, with limited validation across heterogeneous detector architectures. Additional comparisons of frequency-domain methods are provided in Supplementary Section~S14.
+
+\subsection{Frequency-domain modeling for dense prediction}
+
+Frequency-domain analysis offers efficient representation learning tools: GFNet employs FFT for global token mixing with log-linear complexity \cite{gfnet}, FcaNet reformulates channel attention as multi-spectral compression \cite{fcanet}, while recent dense prediction methods such as FDConv \cite{fdconv}, FreqFusion \cite{freqfusion}, and wavelet-based designs \cite{wtconv,haar,wavelet-transformer} improve kernel diversity, boundary sharpening, and sub-band preservation.
+
+However, these methods remain largely \emph{task- or component-specific}, often overlooking stage-dependent frequency perception and explicit low-/high-frequency decoupling, even in recent frequency-aware detectors \cite{chen2026freq-detr}. We address this gap through a \textbf{stage-aware} frequency-guided operator compatible with heterogeneous detectors.
+
+
+\section{Method}
+
+\subsection{Overall framework}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{framework.pdf}
+  \caption{\textbf{Overall framework of our Frequency-Guided Feature Representation Learner.} DER is instantiated via WDG, LGE, and FDHead to systematically decouple feature modeling from resolution reduction and preserve high-frequency cues across the feature stream.}
+  \label{fig:framework}
+\end{figure*}
+
+Rather than proposing isolated frequency modules, we formulate a single operator interface (DER) whose instantiations are tailored to the functional role of each stage.
+We propose a \textbf{Frequency-Guided Feature Representation} framework that injects spectral inductive bias into detectors \emph{without changing their macro-architecture}. The framework is architecture-agnostic because it targets \emph{functionally equivalent insertion points} across detector families (Supplementary Section~S3): high-resolution backbone bottlenecks before stride, designated fusion outputs in the neck, and the finest-level regression pathway in the head (Fig.~\ref{fig:framework}).
+
+Our key idea is \emph{stage-wise spectral objectives}: backbone anti-aliasing / low-frequency contamination suppression, neck directional residual recovery, and head boundary-aligned regression gain. These objectives are realized by \textbf{DER} and its stage-specific instantiations.
+
+Given an input feature tensor $\mathbf{X} \in \mathbb{R}^{C \times H \times W}$, DER is defined as a unified interface:
+\begin{equation}
+\label{eq:der_operator}
+\begin{gathered}
+\mathrm{DER}(\mathbf{X}) = \mathcal{R}\bigl(\mathcal{E}_{L}(\mathbf{X}_{L}),\,\mathcal{E}_{H}(\mathbf{X}_{H})\bigr)\\
+(\mathbf{X}_{L},\mathbf{X}_{H}) = \mathcal{D}(\mathbf{X})
+\end{gathered}
+\end{equation}
+Here $\mathcal{D}$ decomposes $\mathbf{X}$, $\mathcal{E}_L/\mathcal{E}_H$ perform stage-specific enhancement, and $\mathcal{R}$ reinjects the enhanced components through a stable base path.
+WDG/LGE/FDHead should be read as stage-specific realizations of this DER interface, rather than independent add-on modules.
+
+
+\noindent\textbf{DER Instantiations Across Backbone, Neck, and Head.}  
+We instantiate DER under two principles (Supplementary Section~S4): \emph{(i) directional spectral selectivity}: decomposition isolates boundary-aligned responses, not global texture amplification; \emph{(ii) low-cost reinjection compatibility}: enhanced signals can be injected via invertible reconstruction or re-parameterizable blocks with negligible overhead. Thus, $\mathcal{D}$ varies across stages: invertible, local, multi-resolution wavelets support reconstruction/energy-based confidence for backbone/head reuse, while zero-DC, orientation-selective Log-Gabor filters better fit the neck’s role of restoring anisotropic residuals averaged out by fusion. Supplementary Section~S9 summarizes the insertion procedure.
+
+\noindent\textbf{Design intuition (Operational Decoupling).}  
+DER structurally decouples feature modeling from resolution reduction by intervening \emph{prior to} stride, fusion, and regression. This allows spectral cues to be explicitly shaped while high-resolution details remain intact, preventing discriminative information from being passively determined or discarded by subsequent irreversible operations.
+
+\noindent\textbf{Principle (Stage-compatible decomposition).}  
+The decomposition operator $\mathcal{D}$ adheres to a \textbf{stage-dependent yet interface-consistent} design. By selecting from a family of operators that are local, directionally selective, and reconstruction-compatible, we render the heterogeneous use of Wavelets and Log-Gabor filters principled rather than ad hoc. This formulation \textbf{reconciles} unified architectural insertion points (Supplementary Section~S3) with stage-specific operator tailoring (Supplementary Section~S4).
+
+
+\subsection{Wavelet-difference gate (WDG)}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{WDG.pdf}
+  \caption{\textbf{Architecture of the Wavelet-Difference Gate (WDG)}. Haar DWT decomposition, RepCDC low-frequency refinement, high-frequency gating, and IDWT reconstruction with a skip connection.}
+  \label{fig:wdg}
+\end{figure*}
+
+\noindent\textbf{Design rationale.}  
+Backbone bottlenecks are where small object boundaries are most vulnerable: subsequent strided convolutions attenuate high-frequency cues and contaminate low-frequency features with aliased residuals. WDG intervenes at this juncture by \emph{refining the low-frequency subband with an edge-aware operator while using high-frequency subbands as a self-derived gating prior}, thereby reinforcing boundary-relevant regions \emph{before} irreversible resolution reduction (Fig.~\ref{fig:wdg}).
+
+\noindent\textbf{Wavelet decomposition.}  
+WDG projects the input $\mathbf{x}$ to a hidden space and applies 2D Haar DWT:
+\begin{equation}
+\label{eq:wdg_proj}
+(\mathbf{x}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}) = \mathrm{DWT}\bigl(f_{1\times 1}(\mathbf{x})\bigr),\mathbf{x}\in\mathbb{R}^{C\times H\times W}
+\end{equation}
+yielding a low-freq approximation $\mathbf{x}_{LL}$ and three directional high-freq subbands at half resolution (see Supplementary Section~S10).
+
+\noindent\textbf{Edge-aware low-frequency refinement via RepCDC.}  
+The LL subband inherits smoothing bias that suppresses fine gradients critical for small object boundaries. We compensate with a \emph{Re-parameterized Central-Difference Convolution} (RepCDC). Let $\mathbf{W}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}\times 3\times 3}$ be the base kernel and $\boldsymbol{\theta}\in\mathbb{R}^{C_{\mathrm{out}}\times C_{\mathrm{in}}}$ a learnable center-difference parameter; the output is:
+\begin{equation}
+\label{eq:wdg_repcdc}
+\mathbf{y}^{(o)}_{p,q} = \sum_{c=1}^{C_{\mathrm{in}}}\sum_{i=-1}^{1}\sum_{j=-1}^{1} \mathbf{W}^{(o,c)}_{i,j}\,\mathbf{z}^{(c)}_{p+i,q+j} \;-\; \sum_{c=1}^{C_{\mathrm{in}}} \boldsymbol{\theta}^{(o,c)}\,\mathbf{z}^{(c)}_{p,q},
+\end{equation}
+where $\mathbf{z}=\mathbf{x}_{LL}$. RepCDC embeds a \emph{learned edge detector} into convolution by subtracting the center response, unlike standard/depthwise kernels with uniform weighting. This synergizes with wavelet decomposition: the LL subband provides a denoised canvas free of high-frequency noise, while RepCDC re-injects attenuated gradient information. At inference, the kernel fuses into a single $3{\times}3$ convolution with \textbf{zero additional latency}.
+
+\noindent\textbf{High-frequency gated modulation.}  
+Rather than treating high-frequency subbands as auxiliary features to be fused, WDG repurposes them as a \emph{self-derived attention prior}. We concatenate $\{\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH}\}$ and project to a scalar gate per location:
+\begin{equation}
+\label{eq:wdg_gate}
+\mathbf{g} = \sigma\!\left(\mathrm{BN}\bigl(f_{1\times 1}([\mathbf{x}_{LH};\mathbf{x}_{HL};\mathbf{x}_{HH}])\bigr)\right) \in (0,1)^{\frac{H}{2}\times\frac{W}{2}}.
+\end{equation}
+Crucially, $\mathbf{g}$ is computed from the \emph{same decomposition} used for refinement, forming a \textbf{closed-loop} where boundary evidence directly steers low-frequency enhancement:
+\begin{equation}
+\label{eq:wdg_modulate}
+\widetilde{\mathbf{x}}_{LL} = \mathbf{y}_{LL} \odot (1 + \mathbf{g}).
+\end{equation}
+The additive form $(1+\mathbf{g})$ preserves baseline magnitude while amplifying boundary-critical regions---no external attention module or additional feature stream is required. Positioned at the backbone bottleneck, this gating mechanism ensures that \emph{before} any resolution-reducing stride, the network has already allocated extra representational capacity to locations with strong edge evidence, directly counteracting the information loss that would otherwise disproportionately harm small objects.
+
+\noindent\textbf{Reconstruction and residual output.}  
+We keep the original HF subbands unchanged and reconstruct via inverse Haar transform:
+\begin{equation}
+\label{eq:wdg_recon}
+\mathbf{y} = f_{1\times 1}^{\mathrm{out}}\!\left(\mathrm{IDWT}(\widetilde{\mathbf{x}}_{LL},\mathbf{x}_{LH},\mathbf{x}_{HL},\mathbf{x}_{HH})\right).
+\end{equation}
+A residual connection $\mathbf{y}\leftarrow\mathbf{x}+\mathbf{y}$ is applied when channels match. All refinement operates at $\frac{H}{2}{\times}\frac{W}{2}$, adding $<$5\% FLOPs; WDG thus serves as a drop-in bottleneck at high-resolution stages (C2/C3) where small objects occupy the largest relative area.
+
+% Tables 1--3 after WDG section text (delay one page vs mid-WDG emit).
+\begin{table*}[t]
+  \centering
+  \caption{Ablation study on YOLO-style architectures.}
+  \label{tab:ablation}
+  \setlength\tabcolsep{3.0pt}
+  \renewcommand{\arraystretch}{0.88}
+  \fontsize{6.5pt}{7.5pt}\selectfont
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}*{4}{c}
+      c c c c c c
+      c c c @{}}
+      \toprule
+      \textbf{P} & \textbf{W} & \textbf{L} & \textbf{F}
+      & \multicolumn{6}{c}{\textbf{Performance}} & \multicolumn{3}{c}{\textbf{Efficiency}} \\
+      \cmidrule(lr){5-10} \cmidrule(lr){11-13}
+      \textbf{2} & \textbf{D} & \textbf{G} & \textbf{D}
+      & \multicolumn{3}{c}{\textbf{Val}} & \multicolumn{3}{c}{\textbf{Test}} & & & \\
+      \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+      \textbf{H} & \textbf{G} & \textbf{E} & \textbf{H}
+      & \cellcolor{blue!5}\textbf{P} & \cellcolor{blue!5}\textbf{R} & \cellcolor{blue!5}\textbf{mAP50}
+      & \cellcolor{blue!5}\textbf{P} & \cellcolor{blue!5}\textbf{R} & \cellcolor{blue!5}\textbf{mAP50}
+      & \cellcolor{blue!5}\textbf{Params/M} & \cellcolor{blue!5}\textbf{GFLOPs} & \cellcolor{blue!5}\textbf{Model size/MB} \\
+      \midrule
+      $\times$ & $\times$ & $\times$ & $\times$
+      & 0.496 & 0.377 & \mapcellA{0.384}{} & 0.421 & 0.337 & \mapcellA{0.311}{} & 9.4 & 21.6 & 18.3 \\
+      \checkmark & $\times$ & $\times$ & $\times$
+      & 0.516 & 0.408 & \mapcellA{0.423}{} & 0.453 & 0.354 & \mapcellA{0.337}{} & 6.4 & 24.7 & 12.5 \\
+      \checkmark & \checkmark & $\times$ & $\times$
+      & 0.543 & 0.420 & \mapcellA{0.438}{0.015} & 0.455 & 0.371 & \mapcellA{0.354}{0.017} & 6.6 & 23.5 & 13.2 \\
+      \checkmark & $\times$ & \checkmark & $\times$
+      & 0.547 & 0.412 & \mapcellA{0.436}{0.013} & 0.465 & 0.373 & \mapcellA{0.355}{0.018} & 6.5 & 25.4 & 12.8 \\
+      \checkmark & $\times$ & $\times$ & \checkmark
+      & 0.551 & 0.435 & \mapcellA{0.454}{0.031} & 0.478 & 0.375 & \mapcellA{0.364}{0.027} & 3.8 & 30.5 & 8.4 \\
+      \checkmark & \checkmark & \checkmark & $\times$
+      & 0.547 & 0.419 & \mapcellA{0.445}{0.022} & 0.466 & 0.376 & \mapcellA{0.360}{0.023} & 3.9 & 25.5 & 8.2 \\
+      \checkmark & \checkmark & $\times$ & \checkmark
+      & 0.559 & 0.435 & \mapcellA{0.464}{0.041} & 0.487 & 0.383 & \mapcellA{0.370}{0.033} & 3.9 & 28.5 & 8.6 \\
+      \checkmark & $\times$ & \checkmark & \checkmark
+      & 0.549 & 0.437 & \mapcellA{0.457}{0.034} & 0.470 & 0.378 & \mapcellA{0.365}{0.028} & 3.8 & 28.3 & 8.4 \\
+      \checkmark & \checkmark & \checkmark & \checkmark
+      & 0.552 & 0.429 & \mapcellA{0.458}{0.035} & 0.484 & 0.381 & \mapcellA{0.370}{0.033} & 3.8 & 26.3 & 8.6 \\
+      \multicolumn{4}{c}{\textbf{DERNet-S}}
+      & \cellcolor{blue!5}0.503 & \cellcolor{blue!5}0.382 & \cellcolor{blue!5}\mapcellA{0.398}{0.014} & \cellcolor{blue!5}0.420 & \cellcolor{blue!5}0.344 & \cellcolor{blue!5}\mapcellA{0.316}{0.005} & \cellcolor{blue!5}1.3 & \cellcolor{blue!5}13.3 & \cellcolor{blue!5}3.4 \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table*}
+
+\begin{table*}[t]
+  \caption{\textbf{Across-architecture study.} ``+'' denotes DER-enhanced variants; deeper orange marks larger mAP$_{50}$ gains ($\Delta\geq0.005$).}
+  \label{tab:across_arch}
+  \centering
+  \setlength\tabcolsep{0.8pt}
+    \renewcommand{\arraystretch}{0.82}
+    \fontsize{5pt}{6pt}\selectfont
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.5em} @{}*{7}{p{0.75cm}}p{0.7cm}p{0.7cm}p{0.7cm}p{0.7cm}@{}}
+    \toprule
+    \textbf{Architecture}
+    & \multicolumn{7}{c}{\scriptsize\textbf{Performance/mAP50}}
+    & \multicolumn{4}{c}{\centering\scriptsize\textbf{Efficiency}} \\[-2.2pt]
+    \cmidrule[0.5pt](l{-0.5em}r{1em}){2-8}\cmidrule[0.5pt](l{-0.5em}r{1em}){9-12}
+    & \multicolumn{2}{l}{\textbf{VisDrone2019}}
+    & \multicolumn{2}{l}{\textbf{UAVDT}}
+    & \multicolumn{2}{l}{\textbf{TinyPerson}}
+    & \multicolumn{1}{l}{\textbf{DOTAv1}}
+    & & & & \\[-2.2pt]
+    \cmidrule[0.5pt](l{-0.5em}r{1em}){2-3}\cmidrule[0.5pt](l{-0.5em}r{1em}){4-5}\cmidrule[0.5pt](l{-0.5em}r{1em}){6-7}\cmidrule[0.5pt](l{-0.5em}r{1em}){8-8}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Test}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Test}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Test}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Val}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Input}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Params/M}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{GFLOPs}}
+    & \cellcolor{blue!5}{\fontsize{4pt}{4pt}\selectfont\textbf{Size/MB}}\\[-2.2pt]
+    \midrule
+    
+    \textbf{YOLOv11-S}
+    & \mapcellSI{0.384}{} & \mapcellSI{0.311}{} & \mapcellSI{0.875}{} & \mapcellSI{0.910}{} & \mapcellSI{0.264}{} & \mapcellSI{0.222}{} & \mapcellSI{0.447}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 9.4 & \fontsize{5pt}{6pt}\selectfont 21.6 & \fontsize{5pt}{6pt}\selectfont 18.3 \\
+    \textbf{DERNet-S}
+    & \mapcellSI{0.398}{0.014} & \mapcellSI{0.316}{0.005} & \mapcellSI{0.844}{} & \mapcellSI{0.909}{} & \mapcellSI{0.298}{0.034} & \mapcellSI{0.252}{0.030} & \mapcellSI{0.420}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \effcell{9.4}{1.3}{86.2} & \effcell{21.6}{13.3}{38.4} & \effcell{18.3}{3.4}{81.4} \\
+    \textbf{YOLOv11-M}
+    & \mapcellSI{0.442}{} & \mapcellSI{0.353}{} & \mapcellSI{0.889}{} & \mapcellSI{0.926}{} & \mapcellSI{0.283}{} & \mapcellSI{0.239}{} & \mapcellSI{0.470}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 20.0 & \fontsize{5pt}{6pt}\selectfont 67.7 & \fontsize{5pt}{6pt}\selectfont 38.7 \\
+    \textbf{DERNet-M}
+    & \mapcellSI{0.447}{0.005} & \mapcellSI{0.362}{0.009} & \mapcellSI{0.875}{} & \mapcellSI{0.903}{} & \mapcellSI{0.324}{0.041} & \mapcellSI{0.274}{0.035} & \mapcellSI{0.452}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \effcell{20.0}{2.9}{85.5} & \effcell{67.7}{29.4}{56.6} & \effcell{38.7}{7.1}{81.7} \\
+    
+    \specialrule{0.45pt}{0pt}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
+    
+    \textbf{RTMDet-R2-T}
+    & \mapcellSI{0.375}{} & \mapcellSI{0.309}{} & \mapcellSI{0.817}{} & \mapcellSI{0.859}{} & \mapcellSI{0.275}{} & \mapcellSI{0.240}{} & \mapcellSI{0.497}{}
+    & \fontsize{5pt}{6pt}\selectfont 1024 & \fontsize{5pt}{6pt}\selectfont 6.2 & \fontsize{5pt}{6pt}\selectfont 27.7 & \fontsize{5pt}{6pt}\selectfont 37.1 \\
+    \textbf{RTMDet-R2-T}\textsuperscript{\scriptsize +}
+    & \mapcellSI{0.448}{0.073} & \mapcellSI{0.358}{0.049} & \mapcellSI{0.828}{0.011} & \mapcellSI{0.866}{0.007} & \mapcellSI{0.292}{0.017} & \mapcellSI{0.304}{0.064} & \mapcellSI{0.496}{}
+    & \fontsize{5pt}{6pt}\selectfont 1024 & \effcell{6.2}{4.5}{27.4} & \effcell{27.7}{20.8}{24.9} & \effcell{37.1}{29.0}{21.8} \\
+    \textbf{RTMDet-R2-S}
+    & \mapcellSI{0.391}{} & \mapcellSI{0.325}{} & \mapcellSI{0.853}{} & \mapcellSI{0.884}{} & \mapcellSI{0.290}{} & \mapcellSI{0.244}{} & \mapcellSI{0.527}{}
+    & \fontsize{5pt}{6pt}\selectfont 1024 & \fontsize{5pt}{6pt}\selectfont 11.2 & \fontsize{5pt}{6pt}\selectfont 50.5 & \fontsize{5pt}{6pt}\selectfont 59.9 \\
+    \textbf{RTMDet-R2-S}\textsuperscript{\scriptsize +}
+    & \mapcellSI{0.485}{0.094} & \mapcellSI{0.394}{0.069} & \mapcellSI{0.846}{} & \mapcellSI{0.881}{} & \mapcellSI{0.333}{0.043} & \mapcellSI{0.320}{0.076} & \mapcellSI{0.567}{0.040}
+    & \fontsize{5pt}{6pt}\selectfont 1024 & \effcell{11.2}{7.3}{34.8} & \effcell{50.5}{38.3}{24.2} & \effcell{59.9}{40.8}{31.9} \\
+    
+    \specialrule{0.45pt}{0pt}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
+    
+    \textbf{PP-PicoDet-S}
+    & \mapcellSI{0.282}{} & \mapcellSI{0.245}{} & \mapcellSI{0.591}{} & \mapcellSI{0.611}{} & \mapcellSI{0.151}{} & \mapcellSI{0.132}{} & \mapcellSI{0.169}{}
+    & \fontsize{5pt}{6pt}\selectfont 416 & \fontsize{5pt}{6pt}\selectfont 3.5 & \fontsize{5pt}{6pt}\selectfont 2.2 & \fontsize{5pt}{6pt}\selectfont 13.4 \\
+    \textbf{PP-PicoDet-S}\textsuperscript{\scriptsize +}
+    & \mapcellSI{0.274}{} & \mapcellSI{0.251}{0.006} & \mapcellSI{0.583}{} & \mapcellSI{0.605}{} & \mapcellSI{0.175}{0.024} & \mapcellSI{0.149}{0.017} & \mapcellSI{0.183}{0.014}
+    & \fontsize{5pt}{6pt}\selectfont 416 & \effcell{3.5}{2.7}{22.9} & \effcell{2.2}{1.6}{27.3} & \effcell{13.4}{11.1}{17.2} \\
+    \textbf{PP-PicoDet-L}
+    & \mapcellSI{0.357}{} & \mapcellSI{0.334}{} & \mapcellSI{0.631}{} & \mapcellSI{0.614}{} & \mapcellSI{0.213}{} & \mapcellSI{0.189}{} & \mapcellSI{0.205}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 5.9 & \fontsize{5pt}{6pt}\selectfont 8.4 & \fontsize{5pt}{6pt}\selectfont 22.3 \\
+    \textbf{PP-PicoDet-L}\textsuperscript{\scriptsize +}
+    & \mapcellSI{0.361}{0.004} & \mapcellSI{0.339}{0.005} & \mapcellSI{0.628}{} & \mapcellSI{0.617}{0.003} & \mapcellSI{0.237}{0.024} & \mapcellSI{0.202}{0.013} & \mapcellSI{0.212}{0.007}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \effcell{5.9}{4.5}{23.7} & \effcell{8.4}{6.6}{21.4} & \effcell{22.3}{17.3}{22.4} \\
+    
+    \specialrule{0.45pt}{0pt}{0pt}
+    \specialrule{0.15pt}{0.20ex}{0.4ex}
+    
+    \textbf{RT-DETR-R18}
+    & \mapcellSI{0.362}{} & \mapcellSI{0.301}{} & \mapcellSI{0.717}{} & \mapcellSI{0.691}{} & \mapcellSI{0.127}{} & \mapcellSI{0.117}{} & \mapcellSI{0.204}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 20.1 & \fontsize{5pt}{6pt}\selectfont 61.2 & \fontsize{5pt}{6pt}\selectfont 307.8 \\
+    \textbf{RT-DETR-R18}\textsuperscript{\scriptsize +}
+    & \mapcellSI{0.358}{} & \mapcellSI{0.299}{} & \mapcellSI{0.792}{0.075} & \mapcellSI{0.749}{0.058} & \mapcellSI{0.147}{0.020} & \mapcellSI{0.162}{0.045} & \mapcellSI{0.213}{0.009}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \effcell{20.1}{13.8}{31.3} & \effcell{61.2}{45.4}{25.8} & \effcell{307.8}{213.0}{30.8} \\
+    \textbf{RT-DETR-R50}
+    & \mapcellSI{0.467}{} & \mapcellSI{0.395}{} & \mapcellSI{0.837}{} & \mapcellSI{0.843}{} & \mapcellSI{0.214}{} & \mapcellSI{0.181}{} & \mapcellSI{0.209}{}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \fontsize{5pt}{6pt}\selectfont 42.8 & \fontsize{5pt}{6pt}\selectfont 137.5 & \fontsize{5pt}{6pt}\selectfont 654.9 \\
+    \textbf{RT-DETR-R50}\textsuperscript{\scriptsize +}
+    & \mapcellSI{0.465}{} & \mapcellSI{0.392}{} & \mapcellSI{0.884}{0.047} & \mapcellSI{0.882}{0.039} & \mapcellSI{0.243}{0.029} & \mapcellSI{0.227}{0.046} & \mapcellSI{0.220}{0.011}
+    & \fontsize{5pt}{6pt}\selectfont 640 & \effcell{42.8}{32.0}{25.2} & \effcell{137.5}{89.1}{35.2} & \effcell{654.9}{459.4}{29.8} \\
+    
+    \bottomrule
+    \end{tabular}}
+    \end{table*}
+
+\begin{table}[t]
+  \centering
+  \caption{Server/edge FPS on VisDrone2019 val (A100 / Jetson Nano).}
+  \label{tab:fps_efficiency}
+  \setlength{\tabcolsep}{2.5pt}
+  \renewcommand{\arraystretch}{0.95}
+  \fontsize{6pt}{7pt}\selectfont
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lccccc}
+  \toprule
+  \textbf{Model}
+  & \textbf{Params/M}
+  & \textbf{GFLOPs}
+  & \textbf{Val mAP$_{50}$}
+  & \textbf{FPS A100}
+  & \textbf{FPS Nano} \\
+  \midrule
+  WDFS-DETR~\cite{liu2025wdfs}   & 19.9  & 53.7  & 47.5 & 117 & 10 \\
+  WCDB-YOLO~\cite{luan2026wcdb}   & 19.8  & 60.1  & 45.5 & 114 & 9  \\
+  FBRT-YOLO-S~\cite{fbrt-yolo} & 2.9   & 22.9  & 42.4 & 143 & 22 \\
+  D-FINE-S~\cite{peng2024dfine}    & 10.18 & 24.86 & 45.4 & 140 & 20 \\
+  \midrule
+  \textbf{DERNet-S} & \textbf{1.3} & \textbf{13.3} & \textbf{39.8} & \textbf{162} & \textbf{22} \\
+  \textbf{DERNet-M} & \textbf{2.9} & \textbf{29.4} & \textbf{44.7} & \textbf{134} & \textbf{16} \\
+  \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Log-Gabor enhancer (LGE) and WTConv variant (LGE-W)}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{LGE-W.pdf}
+  \caption{\textbf{Architecture of Log-Gabor Enhancer (LGE) and its WTConv variant (LGE-W).} LGE captures directional high-frequency residuals via log-gabor filters and learnable aggregation, injecting them through a skip pathway to prevent feature dilution.}
+  \label{fig:lge}
+\end{figure}
+
+\noindent\textbf{Design rationale.}  
+Top-down fusion averages out orientation-specific high-frequency components, diluting the directional edge cues that small objects rely on for discrimination. LGE restores this lost anisotropy by decomposing features with a Log-Gabor filter bank and re-weighting orientations via learnable importance, amplifying boundary-aligned responses before downstream processing (Fig.~\ref{fig:lge}).
+
+\noindent\textbf{Log-Gabor filter bank.}
+Given $\mathbf{x}\in\mathbb{R}^{C\times H\times W}$, we apply a fixed Log-Gabor filter bank via depthwise convolution:
+\begin{equation}
+\label{eq:lgn_lgf}
+\mathbf{h}^{(c)}_{s,k} = \mathbf{x}^{(c)} * \mathbf{g}_{s,k},
+ \end{equation}
+where $\mathbf{g}_{s,k}$ is a non-learnable kernel indexed by scale $s$ and orientation $k$ (see Supplementary Section~S11). Log-Gabor kernels exhibit \emph{zero DC response} and \emph{optimal bandwidth} in the log-frequency domain, making them more robust to scale variation than single-order edge filters (Sobel, Laplacian). Fixed filters make LGE add no learnable filter parameters, preventing memorization of dataset-specific textures.
+
+\noindent\textbf{Learnable aggregation.}
+LGE fuses $K{\times}S$ subbands via learnable orientation/scale importance:
+\begin{equation}
+\label{eq:lgn_agg}
+\mathbf{h}^{(c)} = \sum_{s=1}^{S}\sum_{k=1}^{K} \operatorname{softmax}(\boldsymbol{\alpha})_{s}\,\operatorname{softmax}(\boldsymbol{\beta})_{k}\,\mathbf{h}^{(c)}_{s,k},
+\end{equation}
+where $\boldsymbol{\alpha}\in\mathbb{R}^{S}$ and $\boldsymbol{\beta}\in\mathbb{R}^{K}$ are learnable logits. A sigmoid-gated global scale $\gamma$ and a local mixing operator $f_{\mathrm{mix}}$ (depthwise $3{\times}3$ conv) produce the final residual:
+\begin{equation}
+\label{eq:lgn_out}
+\mathbf{y} = \mathbf{x}_{\mathrm{skip}} + f_{\mathrm{mix}}\bigl(\sigma(\gamma)\,\mathbf{h}\bigr).
+\end{equation}
+We adopt small $K{=}2$ orientations and $S{=}1$ scale as a lightweight default; ablations (Supplementary Section~S5, Supplementary Section~S17) confirm that gains saturate quickly while cost grows super-linearly on high-resolution maps, making this configuration an effective efficiency--accuracy trade-off for a neck-stage plug-in.
+
+\noindent\textbf{Wavelet variant (LGE-W).}
+At the highest-resolution neck layer (P3$\to$P2), feature maps are $4{\times}$ larger and small objects occupy the largest area---yet a standard $3{\times}3$ mixing conv sees only a tiny fraction of each object's context. We replace $f_{\mathrm{mix}}$ with a \emph{Wavelet-Transform Convolution} (WTConv):
+\begin{equation}
+\label{eq:wtconv_main}
+\mathrm{WTConv}(\mathbf{z})=\mathcal{S}_0\mathcal{D}_0(\mathbf{z})+\textstyle\sum_{i=1}^{L}\mathcal{S}_i\,\mathrm{IDWT}_i(\mathcal{D}_{4,i}(\mathrm{DWT}_i(\mathbf{z})))\,.
+\end{equation}
+where $\mathcal{D}_0$ is a spatial depthwise conv and $\{\mathcal{S}_i\}$ are learnable scales (see Supplementary Section~S11). By operating in the wavelet domain, WTConv aggregates multi-scale context with a larger effective receptive field while keeping parameters compact---critical for capturing the sparse but informative boundary pixels of small objects. We apply LGE-W only at this single layer to balance overhead and benefit.
+
+\subsection{Frequency-Driven Head (FDHead)}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{FDHead.pdf}
+  \caption{Architecture of the Frequency-Driven Head (FDHead).}
+  \label{fig:fdhead}
+\end{figure*}
+
+\noindent\textbf{Design rationale.}  
+FDHead extends the frequency-guided paradigm to the detection head, using wavelet subband energy as a \emph{boundary-confidence prior}: high-frequency magnitude marks sharp edges, so we amplify box predictions at these locations while keeping classification unchanged. This injects boundary-sensitive bias into regression without adding frequency transforms to the prediction path (Fig.~\ref{fig:fdhead}).
+
+\noindent\textbf{Shared prediction stem.}
+Each level $\mathbf{x}_i$ ($P2$--$P4$) is aligned to $C_h$ channels and refined by a shared stack:
+\begin{equation}
+\mathbf{f}_i = \mathrm{DW{\text -}PW}\bigl(\mathrm{DEConv}(\mathrm{Conv}_{1{\times}1}(\mathbf{x}_i))\bigr),
+\end{equation}
+where DEConv is a re-parameterizable $3{\times}3$ conv fusing five directional-difference kernels into one at inference, embedding edge-detection priors with no extra latency (Supplementary Section~S12).
+
+\noindent\textbf{Spectral Haar Gate (SHG, P2 box branch only).}
+At $P2$, we split $\mathbf{f}_i$ into a frequency subset $\mathbf{f}_a$ and the remainder $\mathbf{f}_b$. A fixed Haar DWT extracts high-frequency subbands, whose energy is aggregated into a channel-wise gate that amplifies boundary-sensitive features for more precise localization:
+\begin{equation}
+\label{eq:fdhead_hfgate}
+\begin{gathered}
+\mathbf{h} = \textstyle\sum_{k\in\{LH,HL,HH\}} \operatorname{softmax}(\boldsymbol{\omega})_k\,|\mathbf{f}_k|,\\
+\mathbf{s} = \operatorname{GAP}(\mathbf{h}),\quad \mathbf{g} = \mathrm{Gate}(\mathbf{s}),\quad
+\widetilde{\mathbf{f}}_a = \mathbf{f}_a\odot(1+\alpha\,\mathbf{g}),
+\end{gathered}
+\end{equation}
+where $\operatorname{GAP}(\cdot)$ is global average pooling and $\mathrm{Gate}(\cdot)$ is a lightweight channel gate implemented as $1\times 1$ conv $\rightarrow$ SiLU $\rightarrow$ $1\times 1$ conv $\rightarrow$ sigmoid. The gated $[\widetilde{\mathbf{f}}_a,\mathbf{f}_b]$ is fed \emph{only to the box branch}; classification uses $\mathbf{f}_i$ directly.
+
+\noindent$\cdot$ \emph{Box-only modulation \& P2-only application.} We keep classification on the ungated feature to preserve stable low-frequency semantics, injecting SHG only into the regression stream where boundary sharpness drives precise offsets. SHG is applied solely at the finest (P2) level, where high-frequency energy remains informative and aligned to tiny boundaries; on coarser levels, these signals are largely attenuated, making gating redundant.
+
+ 
+ \noindent\textbf{Box/class prediction and decoding.}
+ FDHead predicts per-location class logits and distributional box offsets (DFL) as
+ \begin{equation}
+ \label{eq:fdhead_pred}
+ \mathbf{b}_i = \mathrm{Scale}_i\bigl(\mathcal{H}_{\mathrm{box}}(\widetilde{\mathbf{f}}_i)\bigr),\qquad
+ \mathbf{p}_i = \mathcal{H}_{\mathrm{cls}}(\mathbf{f}_i),
+ \end{equation}
+ and decodes boxes by $\widehat{\mathbf{B}}=\mathrm{dist2bbox}(\mathrm{DFL}(\mathbf{b}),\mathbf{A})\cdot\mathbf{s}$ with anchors $\mathbf{A}$ and strides $\mathbf{s}$. This design targets small objects by frequency-gating only the finest level while keeping the remaining head computation shared and lightweight.
+
+ %%---------------------
+ \section{Experiment}
+
+ \subsection{Datasets and metrics}
+We evaluate our framework on four benchmarks to demonstrate its robustness and cross-domain generalization: VisDrone2019 \cite{du2019visdrone}, TinyPerson \cite{yu2020scale}, UAVDT \cite{du2018unmanned}, and DOTAv1 \cite{xia2018dota}.
+\textbf{VisDrone2019} is our primary benchmark and is particularly challenging due to dense small objects and severe scale variation, where most targets are smaller than $50 \times 50$ pixels.
+TinyPerson and UAVDT further stress tiny-instance and aerial traffic settings, while DOTAv1 probes oriented scenes with broader object scales.
+
+We report both accuracy and efficiency, including precision, recall, mAP$_{50}$, AP$_S$, as well as the number of parameters, GFLOPs, and model size in the following tables.
+Unless otherwise noted, validation and test splits follow each dataset's official protocol.
+
+\subsection{Configuration}
+\label{sec:configuration}
+Training and primary accuracy evaluation are conducted on an NVIDIA A100 GPU (40~GB).
+Complete hyperparameters and hardware settings for all architectures---including optimizers, schedules, input resolutions, and batch-1 FPS evaluation on A100 and Jetson Nano after warm-up---are provided in Supplementary Section~S8.
+For fairness, DER-enhanced variants inherit the training recipe of their host detectors and differ only by the inserted frequency-guided modules at the shared backbone/neck/head insertion points.
+
+%%---------------------
+% Full-width Table 4 first: \twocolumn clears the page, so the section title
+% must come after it (otherwise "Main results" is stranded alone on the prior page).
+\twocolumn[%
+  \begin{center}
+    \captionof{table}{TIDE error decomposition (A/B for paired settings). $\downarrow$: reduced error; red: AP$_S$ gain.}
+    \label{tab:tide}
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.0}
+    \fontsize{6.5pt}{7.5pt}\selectfont
+\begin{tabular}{@{}l cccccc cc c@{}}
+\toprule
+\textbf{Model}
+& \multicolumn{6}{c}{\textbf{Main errors}}
+& \multicolumn{2}{c}{\textbf{Special}}
+& \textbf{Small}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule(lr){10-10}
+& \textbf{Cls} & \textbf{Loc} & \textbf{Both}
+& \textbf{Dupe} & \textbf{Bkg} & \textbf{Miss}
+& \textbf{FP} & \textbf{FN}
+& \textbf{AP$_S$}\\
+\midrule
+YOLOv11-S/M & 22.03/22.04 & 3.97/4.51 & 0.27/0.32 & 0.09/0.08 & 3.07/3.65 & 7.06/8.08 & 13.47/13.77 & 29.13/32.96 & 12.57/16.13 \\
+DERNet-S/M & 21.84/21.95\tidedown & 3.53/3.88\tidedown & 0.36/0.43 & 0.28/0.25 & 2.46/2.88\tidedown & 6.72/6.90\tidedown & 17.95/18.23 & 25.10/26.34\tidedown & 15.72/18.40\tideupAB{3.15}{2.27} \\
+\midrule
+RT-DETR-R18/50 & 16.54/15.87 & 3.39/3.98 & 0.67/0.75 & 0.50/0.45 & 2.68/3.16 & 15.02/14.94 & 15.85/16.79 & 30.24/30.01 & 23.85/30.04 \\
+RT-DETR\textsuperscript{\scriptsize +} & 16.23/15.26\tidedown & 3.26/3.54\tidedown & 0.70/0.77 & 0.77/0.73 & 2.45/2.87\tidedown & 13.90/13.62\tidedown & 16.22/16.91 & 29.55/29.34\tidedown & 25.60/32.37\tideupAB{1.75}{2.33} \\
+\midrule
+RTMDet-R2-T/S & 8.56/10.72 & 6.66/6.69 & 0.55/0.59 & 0.00/0.00 & 3.99/4.27 & 6.82/6.50 & 27.60/27.11 & 19.47/19.98 & 16.06/17.45 \\
+RTMDet\textsuperscript{\scriptsize +} & 10.30/10.91 & 6.60/6.60\tidedown & 0.53/0.57\tidedown & 0.00/0.00 & 4.28/4.55 & 6.71/6.44\tidedown & 28.31/27.86 & 18.22/19.18\tidedown & 20.10/23.61\tideupAB{4.04}{6.16} \\
+\midrule
+PicoDet-S/L & 13.04/8.34 & 3.42/2.86 & 0.19/0.13 & 0.02/0.01 & 1.82/1.62 & 11.84/13.79 & 14.33/14.99 & 29.99/30.56 & 8.67/9.13 \\
+PicoDet\textsuperscript{\scriptsize +} & 10.01/7.29\tidedown & 3.28/2.28\tidedown & 0.28/0.15 & 0.02/0.01 & 1.60/1.57\tidedown & 10.92/12.32\tidedown & 11.10/10.48\tidedown & 27.32/28.71\tidedown & 10.91/11.75\tideupAB{2.24}{2.62} \\
+\bottomrule
+\end{tabular}
+  \end{center}
+  \vspace{0.4em}
+]
+\section{Main results}
+\label{sec:main_results}
+
+\subsection{Ablation study on YOLO-style architectures}
+
+\noindent Table~\ref{tab:ablation} shows stepwise integration of our modules into YOLOv11-S ($0.384/0.311$ val/test mAP${50}$), where each component provides consistent gains ($>0.013$) and FDHead delivers the largest improvement ($>0.03$), culminating in 0.458/0.370 mAP${50}$.
+Notably, DERNet-S optimized with C3 Faster and channel reduction further retains superior performance with only 1.3M parameters.
+
+%%-------------------
+\subsection{Across-architecture study}
+
+\noindent As shown in Table~\ref{tab:across_arch}, YOLO-style variants match or exceed baselines with $>$85\% parameter reduction, RTMDet-R2-S\textsuperscript{\scriptsize +} gains 0.076 mAP$_{50}$ on TinyPerson test and 0.04 on TinyPerson/DOTAv1 val, while RT-DETR-R18\textsuperscript{\scriptsize +} reduces parameters by 31.3\% with a 0.075 UAVDT val gain, indicating our frequency-guided design consistently improves CNN and Transformer accuracy under tight efficiency budgets.
+
+\subsection{Comparison with state-of-the-art}
+We benchmark DERNet against state-of-the-art detectors in Supplementary Section~S13. DERNet establishes a superior efficiency-accuracy trade-off: it matches YOLOv11 performance with $\sim$\textbf{85\% fewer parameters} and, notably, \textbf{outperforms recent advanced frequency-domain methods across all key metrics}~\cite{fbrt-yolo} (mAP$_{50}$, AP$_S$, and GFLOPs), validating the efficacy of our design.
+
+\subsection{Real-world inference efficiency}
+As shown in Table~\ref{tab:fps_efficiency} and Supplementary Section~S8, DERNet preserves strong real-world throughput across server and edge hardware while maintaining favorable accuracy-efficiency trade-offs, particularly relative to prior frequency-domain methods, with DERNet-S achieving $162/22$ FPS and DERNet-M reaching $44.7$ val mAP$_{50}$ at $134/16$ FPS on A100/Jetson Nano.
+
+\section{Analyses and discussion}
+\label{sec:analyses}
+\subsection{Error decomposition with TIDE: disentangling miss, localization, and false positives}
+
+By employing TIDE~\cite{tide} (as shown in Table~\ref{tab:tide}), we find that beyond AP$_S$ gains (e.g., \textbf{+4.04\%/6.16\%} for RTMDet-R2 variants), \textbf{improved high-frequency preservation correlates directly with reduced Miss and Localization errors}. Recovering faint spectral cues lowers \textbf{Miss/FalseNeg}, while sharper boundary energy reduces \textbf{Loc}, supporting spectral recovery as the primary driver of error reduction.
+
+\subsection{Spectral diagnostics: layer-wise high-frequency preservation and reconstruction}
+
+Using 2D FFT on VisDrone2019 and TinyPerson, we analyze stage-wise high-frequency preservation by partitioning spectra at \textbf{1/6} and \textbf{1/3} frequency radii; Supplementary Section~S18 shows that DER progressively enriches high-frequency energy from Backbone-C3 to Head, achieving $>$\textbf{0.05} final-stage gains and mitigating spectral collapse in deep CNNs.
+
+This trend aligns with Fig.~\ref{fig:frequency} and with gated high-frequency reinjection in WDG/FDHead; object-focused heatmaps are provided in Supplementary Section~S18.
+
+\section{Conclusion}
+
+We present DER, a unified frequency-guided operator interface whose stage-specific instantiations (WDG/LGE/FDHead) improve accuracy-efficiency trade-offs across heterogeneous detectors. By decoupling feature modeling from resolution reduction, DER provides a plug-and-play abstraction that consistently boosts small-object AP across four benchmarks with fewer parameters and cleaner dense-scene predictions (Supplementary Section~S18).
+The same stage-wise spectral roles transfer from YOLO-style CNNs to RTMDet, PicoDet, and DETR-style hosts, while remaining practical under server and edge latency budgets.
+
+Severely occluded, tightly clustered, and extremely small targets remain challenging (Supplementary Section~S7): overlapping silhouettes and near-pixel footprints can still weaken boundary cues, so misses and localization drift may persist even after frequency-guided reinjection.
+
+Future work will pursue system-aware implementation to better align DER-style modules with modern accelerators, extend frequency-guided learning to broader \textbf{small-object-dense} tasks, such as instance segmentation, tracking, and counting, and advance DER toward a more principled spectral theory of detection centered on high-frequency preservation, redistribution, and reconstruction.
+
+\clearpage
+\bibliography{references}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

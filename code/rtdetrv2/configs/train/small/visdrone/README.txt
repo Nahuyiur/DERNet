@@ -1,0 +1,1 @@
+Native config: configs/rtdetrv2/rtdetrv2_yolo11p2_w1_mid_tail_light_dw_lgt_s3_postproj_lite_small_area_bias_weak_sqrt_6x_visdrone2019.yml

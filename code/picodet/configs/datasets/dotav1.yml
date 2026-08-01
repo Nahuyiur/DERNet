@@ -1,0 +1,21 @@
+metric: COCO
+num_classes: 15
+
+TrainDataset:
+  name: COCODataSet
+  image_dir: images/train
+  anno_path: annotations/instances_train.json
+  dataset_dir: ../../../dataset/dotav1
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+EvalDataset:
+  name: COCODataSet
+  image_dir: images/val
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../../dataset/dotav1
+  allow_empty: true
+
+TestDataset:
+  name: ImageFolder
+  anno_path: annotations/instances_val.json
+  dataset_dir: ../../../dataset/dotav1

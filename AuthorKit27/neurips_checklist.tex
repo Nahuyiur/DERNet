@@ -1,0 +1,85 @@
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The abstract and Introduction explicitly state the DER framework, its WDG/LGE/FDHead instantiations, plug-and-play scope, and empirical claims. The Method, Experiments, and Appendix sections provide corresponding architectural details, benchmarks, ablations, and analyses supporting these claims.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The Conclusion discusses remaining challenges for severely occluded, tightly clustered, and extremely small targets, and Appendix~\ref{sec:appendix_g_error_analysis} provides qualitative error analysis. The paper also discusses efficiency and deployment-related considerations in the experiments and future work.
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper proposes an empirical detector framework and does not present formal theoretical results requiring theorem assumptions or complete proofs. Mathematical formulations of the modules are provided in the Method section and Appendices~\ref{sec:appendix_wdg_details}--\ref{sec:appendix_fdhead_details}.
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The paper describes the architecture, insertion points, training setup, evaluation protocol, and hardware details in the Method, Experiments, and Appendix~\ref{sec:appendix_h_training_configs}. It also provides an anonymized core-code link in the Introduction and reports stability over multiple seeds in Appendix~\ref{sec:appendix_a_stability}.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The Introduction provides an anonymized URL for the core code, and the experiments use standard public object-detection benchmarks cited in the paper. Reproduction-relevant settings are summarized in Appendix~\ref{sec:appendix_h_training_configs}.
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The Experiments section specifies the evaluated datasets, model families, metrics, and inference-speed protocol. Appendix~\ref{sec:appendix_h_training_configs} lists hardware, software, input sizes, batch sizes, optimizers, schedules, augmentations, and workers.
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendix~\ref{sec:appendix_a_stability} reports the mean and standard deviation over three independent runs with different random seeds for key YOLOv11 and DERNet metrics on VisDrone2019. These results quantify run-to-run variability for the central efficiency--accuracy claims, while the remaining multi-dataset comparisons are evaluated under the same fixed protocols.
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The paper reports training and inference hardware in the Experiments section and Appendix~\ref{sec:appendix_h_training_configs}, including A100 GPU memory, CPU/RAM/software details, and Jetson Nano edge-inference hardware. Efficiency tables report parameters, GFLOPs, and FPS.
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The research uses standard public vision benchmarks and develops a methodological detector component without introducing new human-subject data, unsafe data collection, deception, or intervention on people. The submission is anonymized and reports the experimental setup, limitations, and reproducibility information needed for ethical review.
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The paper discusses that improved small-object detection may benefit applications such as autonomous driving, surveillance, and robotics. As a general feature-representation method, societal impacts depend on downstream deployment contexts.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This question is not applicable because the submission does not release a high-risk generative model, pretrained language model, scraped dataset, or dataset of sensitive content. The released material is limited to method code/model components for object detection evaluated on established public benchmarks.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Existing datasets, detector families, and related code/model lines are cited throughout the paper and references. The paper uses established public benchmarks rather than introducing or repackaging proprietary datasets. All datasets and referenced detector baselines follow their original public licenses and usage terms.
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The paper introduces new model components and provides their mathematical definitions, insertion rules, training settings, and an anonymized core-code link. The documentation needed to understand and reproduce the method appears in the Method section and appendices.
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This question is not applicable because the study does not recruit participants, use crowdsourcing workers, collect new annotations from humans, or conduct user studies. All experiments evaluate object-detection models on existing public benchmarks.
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This question is not applicable because no human-subject experiment, participant interaction, intervention, or newly collected participant data is involved. Therefore there are no study-participant risks or consent procedures requiring IRB or equivalent approval.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This question is not applicable because LLMs are not used as part of the proposed DER framework, model architecture, training pipeline, experiments, or analysis. Any ordinary writing or formatting assistance, if used, is outside the core methodology and does not require declaration under the checklist question.
+
+\end{enumerate}

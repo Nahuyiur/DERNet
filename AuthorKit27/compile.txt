@@ -1,0 +1,3 @@
+cd /mnt/c/ccode/An-Efficient-Frequency-Guided-Representation-Learner-for-Small-Object-Detection/AuthorKit27 && latexmk -pdf -interaction=nonstopmode AnonymousSubmission2027.tex
+
+cd /mnt/c/ccode/An-Efficient-Frequency-Guided-Representation-Learner-for-Small-Object-Detection/AuthorKit27 && latexmk -pdf -interaction=nonstopmode Supplementary.tex
