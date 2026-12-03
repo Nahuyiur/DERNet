@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/dernet-mark.svg" width="72" alt="DERNet">
+<img src="assets/dernet-mark.svg" width="76" alt="DERNet">
 
 # DERNet
 
@@ -8,31 +8,72 @@
 
 Yuhan Rui · Shihan Qiao · Yibin Lou · Mingxi Yu · Yutong Wan · Yanqiao Chen · Dongsheng Hou · Zhen Cao · Athena Zhuoming Zhong · Qi Hao
 
-[**arXiv:2606.23825**](https://arxiv.org/abs/2606.23825) · [**PDF**](https://arxiv.org/pdf/2606.23825) · [Highlights](#highlights) · [Results](#results) · [Quick Start](#quick-start) · [Detector Integrations](#detector-integrations) · [Citation](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2606.23825-b31b1b.svg)](https://arxiv.org/abs/2606.23825)
+[![PDF](https://img.shields.io/badge/Paper-PDF-2ea44f.svg)](https://arxiv.org/pdf/2606.23825)
+[![Frameworks](https://img.shields.io/badge/Detectors-YOLO%20%7C%20RTMDet%20%7C%20PicoDet%20%7C%20RT--DETR-4c8bf5.svg)](#detector-integrations)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+[Highlights](#highlights) · [Method & Modules](#core-modules) · [Results](#results) · [Qualitative Showcase](#qualitative-results) · [Quick Start](#quick-start) · [Citation](#citation)
+
+<br>
 
 <img src="paper/der-overview.png" alt="Overview of the DERNet frequency-guided framework with WDG, LGE, and FDHead modules" width="900">
 
-<sub>Overview of the Decompose–Enhance–Reconstruct (DER) framework across the backbone, neck, and detection head.</sub>
+<sub><b>Overall Framework.</b> The unified Decompose–Enhance–Reconstruct (DER) operator injects frequency-guided modulation across the backbone (WDG), neck (LGE / LGE-W), and detection head (FDHead).</sub>
 
 </div>
 
+---
+
 ## Highlights
 
-Small objects suffer from severe feature scarcity because standard spatial-domain downsampling and feature fusion discard fine boundaries and high-frequency textures. **DERNet** shifts small object detection from spatial-only processing to **frequency-guided representation learning** through a unified **Decompose–Enhance–Reconstruct (DER)** operator:
+Small objects suffer from severe feature scarcity because standard spatial-domain downsampling and feature fusion discard fine boundaries and high-frequency textures. **DERNet** shifts small object detection from spatial-only processing to **frequency-guided representation learning**:
 
 - **Ultra-lightweight efficiency**: **DERNet-S** and **DERNet-M** cut parameters by **85.5%–86.2%**, GFLOPs by **38.4%–56.6%**, and model size by **>81%** relative to YOLOv11-S/M while delivering higher small-object accuracy and real-time throughput (**162 FPS** on A100, **22 FPS** on Jetson Nano for DERNet-S).
 - **Consistent small-object gains**: Improves small-object $\text{AP}_s$ across every evaluated detector family (**+1.75 to +6.16 $\text{AP}_s$**) while simultaneously reducing localization, background, and missed-detection errors.
 - **Plug-and-play across paradigms**: Transfers cleanly across CNN, mobile, Transformer, and oriented detectors—including **YOLO**, **RTMDet-R2**, **PP-PicoDet**, and **RT-DETR**—achieving up to **+9.4% mAP50** on VisDrone2019, **+7.6% mAP50** on TinyPerson, **+7.5% mAP50** on UAVDT, and **+4.0% mAP50** on DOTAv1 with fewer parameters and FLOPs.
 
+<div align="center">
+  <img src="paper/frequency-motivation.png" alt="Frequency-domain motivation across object scales" width="880">
+  <br>
+  <sub><b>Spectral Motivation.</b> Tiny and small targets carry concentrated high-frequency energy that collapses under conventional spatial downsampling and is selectively recovered via frequency-guided fusion.</sub>
+</div>
+
+---
+
 ## Core Modules
 
 | Stage | Module | Role |
 | --- | --- | --- |
-| Backbone | **WDG** (Wavelet-Difference Gate) | Isolates and routes wavelet detail cues to preserve high-frequency information during downsampling. |
-| Neck | **LGE / LGE-W** (Log-Gabor Enhancer) | Enhances directional structural patterns before multi-scale feature fusion, with a lightweight WTConv variant. |
-| Head | **FDHead** (Frequency-Driven Head) | Leverages high-frequency cues to refine small-object localization and classification. |
+| Backbone | **WDG** (Wavelet-Difference Gate) | Decomposes features via Haar DWT, refines low-frequency structure with RepCDC, and gates refinement using high-frequency subbands. |
+| Neck | **LGE / LGE-W** (Log-Gabor Enhancer) | Extracts multi-scale, orientation-selective high-frequency cues via a Log-Gabor filter bank and lightweight WTConv pathway before fusion. |
+| Head | **FDHead** (Frequency-Driven Head) | Couples a shared difference-enhanced prediction stem with a Spectral Haar Gate on high-resolution P2 features to sharpen localization. |
+
+<div align="center">
+  <img src="paper/module-wdg.png" alt="Wavelet-Difference Gate (WDG) architecture" width="880">
+  <br>
+  <sub><b>Wavelet-Difference Gate (WDG)</b> — Backbone frequency-gated downsampling and refinement.</sub>
+  <br><br>
+  <img src="paper/module-lge.png" alt="Log-Gabor Enhancer (LGE and LGE-W) architecture" width="840">
+  <br>
+  <sub><b>Log-Gabor Enhancer (LGE / LGE-W)</b> — Directional spectral enhancement and wavelet-transform convolution in the neck.</sub>
+  <br><br>
+  <img src="paper/module-fdhead.png" alt="Frequency-Driven Head (FDHead) architecture" width="880">
+  <br>
+  <sub><b>Frequency-Driven Head (FDHead)</b> — Shared difference-enhanced stem with Spectral Haar Gate for small-object regression and classification.</sub>
+</div>
+
+---
 
 ## Results
+
+<div align="center">
+  <img src="paper/sota-comparison.jpg" alt="Accuracy-efficiency comparison on VisDrone2019 test set" width="860">
+  <br>
+  <sub><b>Accuracy–Efficiency Frontier on VisDrone2019 Test.</b> DERNet establishes a strong Pareto frontier, outperforming heavy spatial detectors with a fraction of the parameters.</sub>
+</div>
+
+<br>
 
 Across-architecture comparison on **VisDrone2019**, **UAVDT**, **TinyPerson**, and **DOTAv1** (mAP50 in %, small-object $\text{AP}_s$ from TIDE evaluation; superscript `+` denotes DER-enhanced detectors):
 
@@ -59,6 +100,32 @@ Additional highlights from [Section 5 of the paper](https://arxiv.org/html/2606.
 - **UAVDT**: RT-DETR-R18+ improves Test mAP50 from 69.1% to **74.9% (+5.8%)**, and RT-DETR-R50+ improves from 84.3% to **88.2% (+3.9%)**.
 - **DOTAv1**: RTMDet-R2-S+ improves Val mAP50 from 52.7% to **56.7% (+4.0%)**.
 - **Edge & GPU deployment**: DERNet-S runs at **162 FPS** on NVIDIA A100 and **22 FPS** on NVIDIA Jetson Nano (3.4 MB model size).
+
+---
+
+## Qualitative Results
+
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="paper/qual-visdrone.jpg" alt="DERNet-S detection on VisDrone2019">
+      <br>
+      <sub><b>VisDrone2019</b> — Dense aerial crowd</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="paper/qual-uavdt.jpg" alt="DERNet-S detection on UAVDT">
+      <br>
+      <sub><b>UAVDT</b> — High-altitude traffic</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="paper/qual-tinyperson.jpg" alt="DERNet-S detection on TinyPerson">
+      <br>
+      <sub><b>TinyPerson</b> — Distant marine targets</sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Quick Start
 
