@@ -53,4 +53,4 @@ python tools/train.py "$CONFIG"
 python tools/test.py "$CONFIG" /absolute/path/to/checkpoint.pth
 ```
 
-The examples document repository entry points. See the root README for the checks performed on each framework. RTMDet-R2 forward execution requires an environment with the compiled MMCV operators. The [paper's across-architecture study](https://arxiv.org/html/2606.23825#S5.SS2) and training appendix give the experimental model labels and settings. Match the actual native config before comparing numbers.
+RTMDet-R2 requires an environment with compiled MMCV operators. See [Section 5 of the paper](https://arxiv.org/html/2606.23825#S5) and the training appendix for full experimental protocols and hyperparameters.
