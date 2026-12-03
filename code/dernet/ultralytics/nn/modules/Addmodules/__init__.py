@@ -1,7 +1,5 @@
 from .WTConv import *
-from .WTConv1 import *
 from .WTConv_original import *
-from .WTConv_original1 import *
 from .LGConv import *
 from .LGTConv import *
 from .LoGConv import *

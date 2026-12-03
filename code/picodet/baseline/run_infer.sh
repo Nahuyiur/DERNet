@@ -2,8 +2,6 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-[ -f "${HOME}/.bashrc" ] && source "${HOME}/.bashrc"
-command -v conda &>/dev/null && conda activate picodet  # set your env name
 
 export CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
 export PATH=$CUDA_HOME/bin:$PATH
@@ -17,7 +15,7 @@ if [ -n "$CONDA_PREFIX" ]; then
 fi
 export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$CUDA_HOME/extras/CUPTI/lib64:$LD_LIBRARY_PATH
 
-export CUDA_VISIBLE_DEVICES=0
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
 CONFIG="configs/picodet/picodet_l_640_visdrone.yml"
 INFER_DIR="${INFER_DIR:-${SCRIPT_DIR}/../../dataset/visdrone/images/val}"

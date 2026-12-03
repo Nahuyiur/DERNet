@@ -2,8 +2,6 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-[ -f "${HOME}/.bashrc" ] && source "${HOME}/.bashrc"
-command -v conda &>/dev/null && conda activate picodet  # set your env name
 
 export CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
 export PATH=$CUDA_HOME/bin:$PATH
@@ -19,7 +17,7 @@ fi
 export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$CUDA_HOME/extras/CUPTI/lib64:$LD_LIBRARY_PATH
 
 # 设置使用的 GPU（单卡）
-export CUDA_VISIBLE_DEVICES=0
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
 usage() {
     echo "用法:"

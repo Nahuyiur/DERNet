@@ -8,13 +8,13 @@
 - `LGTConv_NeckLite_WTConv.py`
 - `WTConv_original.py`
 - `Detect_LSDECD_DWTP2GateLite.py`
-- `yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC.yaml`
+- `yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml`
 
 ---
 
 ## 1. 你在 YAML 里做了什么改动（相对普通 YOLO）
 
-当前 YAML（`yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC.yaml`）体现的主要差异：
+当前 YAML（`yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml`）体现的主要差异：
 
 ### 1.1 Backbone：用 `C3k2_WDC` 替换部分 `C3k2`
 在 Backbone 的部分 stage 里：

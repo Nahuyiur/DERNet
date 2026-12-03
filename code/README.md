@@ -1,221 +1,56 @@
-# Code Usage Guide
+# Reproduction guide
 
-## Important notice (read first)
+The repository bundles four detector integrations. Use one Python environment per subproject and run commands from the stated directory, since native configs and dataset paths are resolved by each framework.
 
-**Datasets and weights cannot be uploaded due to file-size limits; they will be added later.**
+| Integration | Environment entry point | Model and dataset configurations |
+| --- | --- | --- |
+| DERNet | [Editable install instructions](dernet/DERNET_README.md) | [Model YAMLs](dernet/ultralytics/cfg/models/) and [VisDrone data YAML](dernet/configs/datasets/visdrone.yaml) |
+| RT-DETRv2-based integration | [requirements.txt](rtdetrv2/requirements.txt) | [Native config index](rtdetrv2/MODEL_INDEX.json) |
+| PicoDet | [Baseline requirements](picodet/baseline/requirements.txt) / [improved requirements](picodet/improved/requirements.txt), plus a suitable PaddlePaddle installation (CPU check used 3.2.2) | [PicoDet guide](picodet/README.md) |
+| RTMDet-R2 | [requirements.txt](rtmdet/requirements.txt), plus matching PyTorch, MMCV and MMDetection versions | [Native configs](rtmdet/configs/rtmdet-r2/) |
 
-This release currently contains code and configs only.
+## Data and weights
 
----
+Download the datasets separately. The paper evaluates VisDrone2019-DET, UAVDT, TinyPerson and DOTAv1. For DERNet, provide a YOLO detection dataset YAML and matching YOLO labels. RT-DETRv2 and PicoDet expect COCO-style JSON for the examples below. For RTMDet-R2, follow the dataset class, annotation format and split specified by its native config. Check whether that config uses horizontal or rotated boxes before converting annotations.
 
-This directory contains four small-object detection methods. Model scales and dataset names are aligned for fair comparison.
+The examples assume you have edited the dataset paths in the selected native config or supplied a dataset YAML. Preserve the class ordering and dataset splits for the experiment you want to reproduce. Use your own checkpoint for evaluation. No checkpoint downloads are bundled.
 
-## Layout
+## Framework entry points
 
-```text
-├── dataset/          # shared data root (used by all methods; empty for now)
-├── dernet/           # DERNet 
-├── rtdetrv2/         # RT-DETRv2
-├── picodet/          # PicoDet
-└── rtmdet/           # RTMDet-R2
-```
+### DERNet
 
+Follow the [quick start](dernet/DERNET_README.md) for a no-data model check and a VisDrone training and evaluation recipe.
 
----
+### RT-DETRv2-based integration
 
-## Naming convention
-
-| Name | Meaning |
-|------|---------|
-| `small` / `large` | Two model scales |
-| `visdrone` / `uavdt` / `tinyperson` / `dotav1` | Four datasets |
-
-Scale mapping per method:
-
-| Method | small | large |
-|--------|-------|-------|
-| dernet | YOLO11s | YOLO11l |
-| rtdetrv2 | 6x configs | 12x configs |
-| picodet | `m_416` | `l_640` |
-| rtmdet | `s-3x` | `rtmdet-r-l-3x` |
-
-See each method's `SCALE_DATASET.md`, or:
-
-```text
-<method>/configs/train/{small,large}/{visdrone,uavdt,tinyperson,dotav1}/
-```
-
----
-
-## Prepare data
-
-Put data **only** under `dataset/` with these directory names:
-
-```text
-dataset/
-├── visdrone/
-├── uavdt/
-├── tinyperson/
-└── dotav1/
-```
-
-Recommended layout per dataset:
-
-```text
-<name>/
-├── images/{train,val,test}/
-├── annotations/instances_{train,val,test}.json   # COCO (picodet / rtdetrv2)
-└── labels/{train,val,test}/                      # YOLO txt (dernet, optional)
-```
-
----
-
-## Environment
-
-Each method needs its own environment:
-
-| Method | Suggested env | Dependency entry |
-|--------|---------------|------------------|
-| dernet | your conda env | `dernet/pyproject.toml` / Ultralytics |
-| rtdetrv2 | your PyTorch env | `rtdetrv2/requirements.txt` |
-| picodet | your conda env | `picodet/*/requirements.txt` (PaddleDetection) |
-| rtmdet | your mmrotate / mmdet env | `rtmdet/requirements.txt`, `setup.py` |
-
-Configure CUDA for the corresponding framework, then run commands from that method's root directory.
-
----
-
-## 1. DERNet
+From `code/rtdetrv2`, choose the native config using [MODEL_INDEX.json](rtdetrv2/MODEL_INDEX.json). Set its referenced dataset config to point to your data. The example uses a fixed 640 × 640 evaluation resolution. See the [VisDrone-to-COCO converter](rtdetrv2/tools/convert_visdrone_to_coco.py) if starting with raw VisDrone annotations.
 
 ```bash
-cd dernet
-# Train: scripts/run_train_{s|l}_{visdrone|uavdt|tinyperson|dota}.sh
-bash scripts/run_train_s_visdrone.sh
-
-# Or call directly
-python train.py \
-  --data VisDrone2019 \
-  --model_cfg ultralytics/cfg/models/yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml \
-  --name dernet_s_visdrone
-
-# Eval
-bash scripts/run_test_visdrone.sh
-# or: python val.py --data VisDrone2019 ...
+CONFIG=configs/rtdetrv2/rtdetrv2_yolo11p2_w1_mid_tail_light_dw_lgt_s3_postproj_lite_small_area_bias_weak_sqrt_6x_visdrone2019.yml
+python tools/train.py -c "$CONFIG"
+python tools/train.py -c "$CONFIG" -r /absolute/path/to/checkpoint.pth --test-only
 ```
 
-- `--data`: `VisDrone2019` / `UAVDT` / `Tinyperson` / `Dotav1`
-- Data YAML: `configs/datasets/*.yaml` (paths to `../../../dataset/<name>`)
-- Scale: `s` / `l` in script names = small / large (`m` = medium)
+### PicoDet
 
----
-
-## 2. RT-DETRv2
+From `code/picodet/improved`, edit the [VisDrone dataset config](picodet/improved/configs/datasets/visdrone_custom.yml). Set `pretrain_weights` in the model YAML to a compatible local Paddle checkpoint, or set it to null to train from scratch. The baseline has its own matching configs in `code/picodet/baseline`.
 
 ```bash
-cd rtdetrv2
-pip install -r requirements.txt
-
-# Train (example: small + visdrone)
-python tools/train.py \
-  -c configs/rtdetrv2/rtdetrv2_yolo11p2_w1_mid_tail_light_dw_lgt_s3_postproj_lite_small_area_bias_weak_sqrt_6x_visdrone2019.yml
-
-# Eval only (provide your own weights)
-python tools/train.py \
-  -c configs/rtdetrv2/rtdetrv2_yolo11p2_w1_mid_tail_light_dw_lgt_s3_postproj_lite_small_area_bias_weak_sqrt_6x_visdrone2019.yml \
-  -r /path/to/ema_inference.pth \
-  --test-only
+CONFIG=configs/picodet/picodet_m_416_visdrone.yml
+python tools/train.py -c "$CONFIG" --eval
+python tools/eval.py -c "$CONFIG" -o weights=/absolute/path/to/best_model.pdparams
 ```
 
-- Data paths in `configs/dataset/*.yml` point to `../dataset/<name>/...`
-- Eight experiment configs match `SCALE_DATASET.md` / `MODEL_INDEX.json`
-- Weight slots: `weights/{small,large}/<dataset>/`
+The Bash wrappers remain available for batch jobs. The training wrapper requires Bash 4 or newer.
 
----
+### RTMDet-R2
 
-## 3. PicoDet
-
-Two code variants:
-
-- `baseline/`: vanilla PicoDet
-- `improved/`: frequency-enhanced (main paper variant)
+From `code/rtmdet`, install the bundled project in its own environment with the versions in [requirements/mminstall.txt](rtmdet/requirements/mminstall.txt), then set the dataset fields in the selected config (including inherited configs).
 
 ```bash
-cd picodet/improved   # or baseline
-# activate your picodet conda env
-
-# Recommended: select scale + dataset via script
-./run_train.sh --model picodet_m_416 --dataset visdrone    # small
-./run_train.sh --model picodet_l_640 --dataset visdrone    # large
-
-# Dataset keys: visdrone | tinyperson | dotav1 | uavdt
-
-# Batch eval
-./run_test.sh --datasets visdrone
+CONFIG=configs/rtmdet-r2/visdrone/s-3x.py
+python tools/train.py "$CONFIG"
+python tools/test.py "$CONFIG" /absolute/path/to/checkpoint.pth
 ```
 
-- Data configs: `configs/datasets/*_custom.yml` etc., with `../../dataset/...`
-- Or pass a combined config: `-c configs/.tmp/picodet_m_416_visdrone.yml`
-- Packaged weights (when available): `{baseline,improved}/{small,large}/{visdrone,uavdt,tinyperson,dotav1}.pdparams`
-
----
-
-## 4. RTMDet-R2
-
-```bash
-cd rtmdet
-# install mmrotate / repo deps first
-
-# Train small + visdrone
-python tools/train.py configs/rtmdet-r2/visdrone/s-3x.py
-
-# Train large + visdrone
-python tools/train.py configs/rtmdet-r2/visdrone/rtmdet-r-l-3x.py
-
-# Eval
-python tools/test.py configs/rtmdet-r2/visdrone/s-3x.py /path/to/checkpoint.pth
-```
-
-- `data_root` is set to `../dataset/<name>/`
-- For other datasets, replace `visdrone` with `uavdt` / `tinyperson` / `dotav1`
-- Extra `t-3x` (tiny) configs exist outside the main small/large table
-
----
-
-## Quick reference: train entrypoints
-
-| Method | Example: small + visdrone |
-|--------|---------------------------|
-| dernet | `bash scripts/run_train_s_visdrone.sh` |
-| rtdetrv2 | `python tools/train.py -c configs/rtdetrv2/..._6x_visdrone2019.yml` |
-| picodet | `cd improved && ./run_train.sh --model picodet_m_416 --dataset visdrone` |
-| rtmdet | `python tools/train.py configs/rtmdet-r2/visdrone/s-3x.py` |
-
-Swap `s` / `m_416` / `6x` / `s-3x` for the large counterparts, and swap `visdrone` for other dataset names, to cover all 2×4 combinations.
-
----
-
-## Weight slots
-
-Each method reserves:
-
-```text
-<method>/weights/{small,large}/{visdrone,uavdt,tinyperson,dotav1}/
-```
-
-Place checkpoints there to match `SCALE_DATASET.md`. Weights will be released later due to file-size limits.
-
----
-
-## FAQ
-
-1. **Data not found**  
-   Ensure files are under `dataset/<name>/` and you launch commands from the method root (relative paths depend on cwd).
-
-2. **PicoDet paths**  
-   Run from `picodet/baseline` or `picodet/improved` (not `picodet/` root); configs use `../../dataset/...`.
-
-3. **DERNet labels**  
-   YOLO training needs `labels/`. If you only have COCO JSON, convert to YOLO txt or set `path/train/val` in `configs/datasets/*.yaml`.
-
-4. **Scale / dataset mapping**  
-   Use each method's `SCALE_DATASET.md` and `configs/train/`.
+The examples document repository entry points. See the root README for the checks performed on each framework. RTMDet-R2 forward execution requires an environment with the compiled MMCV operators. The [paper's across-architecture study](https://arxiv.org/html/2606.23825#S5.SS2) and training appendix give the experimental model labels and settings. Match the actual native config before comparing numbers.
