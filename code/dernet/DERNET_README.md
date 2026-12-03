@@ -1,44 +1,45 @@
-# DERNet
+# DERNet quick start
 
-Standalone release package. Dataset and weight paths are left empty; fill them in before use.
+DERNet is the YOLO-style implementation. Use the bundled Ultralytics fork because it registers the frequency-guided blocks used by the model YAMLs.
 
-## Models
+## Install
 
-`head2 + LSDECD-DWTP2GateLite + LGTConv-Neck-Lite + WTConv-Internal + WDC-lite2`
-
-| Scale | Config |
-|-------|--------|
-| small (s) | `ultralytics/cfg/models/yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml` |
-| medium (m) | `ultralytics/cfg/models/yolo11m-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml` |
-| large (l) | `ultralytics/cfg/models/yolo11l-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml` |
-| large alt (P2/P3/P4) | `...-WDC-lite2-P2P3P4.yaml` |
-
-## Before use
-
-1. **Dataset paths**: edit `configs/datasets/*.yaml` (`path` / `train` / `val` / `test`)
-2. **Weight paths**: set `WEIGHT=` in `scripts/run_test_*.sh`, or pass `--model_path` to `val.py`
-
-Supported dataset names: `VisDrone2019` / `UAVDT` / `Tinyperson` / `Dotav1` / `SIMD`
-
-## Train
+From the repository root, in a dedicated Python environment with the PyTorch build appropriate for your hardware:
 
 ```bash
-sbatch scripts/run_train_s_visdrone.sh
-sbatch scripts/run_train_l_visdrone.sh
-sbatch scripts/run_train_m_uavdt.sh
+cd code/dernet
+python -m pip install -e .
 ```
 
-Or:
+## Check model construction
+
+Run these commands from `code/dernet`. This check builds DERNet-S from its YAML and runs a CPU forward pass with synthetic input. It requires neither data nor weights.
 
 ```bash
-python train.py --data VisDrone2019 \
-  --model_cfg ultralytics/cfg/models/yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml \
-  --name dernet_s_visdrone
+MODEL=ultralytics/cfg/models/yolo11s-head2-LSDECD-DWTP2GateLite-LGTConv-Neck-Lite-WTConv-Internal-WDC-lite2.yaml
+python - "$MODEL" <<'PY'
+import sys
+import torch
+from ultralytics import YOLO
+
+model = YOLO(sys.argv[1]).model.eval()
+with torch.inference_mode():
+    prediction, _ = model(torch.zeros(1, 3, 256, 256))
+assert torch.isfinite(prediction).all()
+print(tuple(prediction.shape))
+PY
 ```
 
-## Test
+## Train and evaluate on VisDrone2019
+
+1. Extract the original VisDrone2019-DET train and val archives into one directory. Optionally extract the labeled test-dev archive for `--split test`. Run `python scripts/prepare_visdrone.py /path/to/extracted /path/to/converted` to write YOLO images and labels.
+2. Copy [the dataset YAML](configs/datasets/visdrone.yaml) and set its `path` to the absolute dataset directory. Adjust split paths to match your conversion.
+3. After defining `MODEL` above, run:
 
 ```bash
-# set WEIGHT=... in the script first
-sbatch scripts/run_test_visdrone.sh
+DATA=/absolute/path/to/visdrone.yaml
+python train.py --data "$DATA" --model_cfg "$MODEL" --name dernet_s_visdrone
+python val.py --data "$DATA" --model_path runs/train/dernet_s_visdrone/weights/best.pt --split val
 ```
+
+Training and evaluation use local datasets and checkpoints. If a run directory with the same name exists, use the checkpoint path printed by training. For DERNet-M, use the corresponding `yolo11m-…-WDC-lite2.yaml` in [model configurations](ultralytics/cfg/models/). To use another dataset, supply its own YOLO dataset YAML with the correct splits and class order.

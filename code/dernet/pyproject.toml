@@ -74,6 +74,13 @@ dependencies = [
     "tqdm>=4.64.0", # progress bars
     "psutil", # system utilization
     "py-cpuinfo", # display CPU info
+    "dill",
+    "efficientnet-pytorch",
+    "einops",
+    "prettytable",
+    "PyWavelets",
+    "timm>=1.0",
+    "torch-dct",
     "pandas>=1.1.4",
     "seaborn>=0.11.0", # plotting
     "ultralytics-thop>=2.0.0", # FLOPs computation https://github.com/ultralytics/thop

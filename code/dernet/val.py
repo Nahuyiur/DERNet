@@ -16,13 +16,14 @@ def get_weight_size(path):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--data', type=str, help='Dataset name or YAML path')
-    parser.add_argument('--model_path', type=str, help='Path to model weights')
+    parser.add_argument('--data', type=str, required=True, help='Dataset name or YAML path')
+    parser.add_argument('--model_path', type=str, required=True, help='Path to model weights')
     parser.add_argument('--split', type=str, default='test', help='Dataset split to evaluate')
     parser.add_argument('--imgsz', type=int, default=640, help='Input image size')
     parser.add_argument('--batch', type=int, default=1, help='Batch size')
     parser.add_argument('--project', type=str, default=None, help='Project directory')
     parser.add_argument('--name', type=str, default='exp', help='Experiment name')
+    parser.add_argument('--device', help='Device for execution, e.g. cpu or 0')
     args = parser.parse_args()
 
     dataset_map = {
@@ -33,12 +34,15 @@ if __name__ == '__main__':
         'SIMD': os.path.join(DERNET_ROOT, 'configs/datasets/simd.yaml'),
     }
     data_yaml = dataset_map.get(args.data, args.data)
+    if not os.path.isfile(data_yaml):
+        parser.error(f'dataset YAML not found: {data_yaml}; pass --data /path/to/dataset.yaml')
     project = args.project or os.path.join(DERNET_ROOT, 'runs/test')
 
     model_path = args.model_path
     model = YOLO(model_path)
     result = model.val(
         data=data_yaml,
+        device=args.device,
         split=args.split,
         imgsz=args.imgsz,
         batch=args.batch,

@@ -1,9 +1,7 @@
-#!/bin/bash
+#!/usr/bin/env bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-[ -f "${HOME}/.bashrc" ] && source "${HOME}/.bashrc"
-command -v conda &>/dev/null && conda activate picodet  # set your env name
 
 # Override with: export CUDA_HOME=...
 export CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
@@ -31,11 +29,15 @@ echo "LD_LIBRARY_PATH (first 500 chars): ${LD_LIBRARY_PATH:0:500}"
 command -v nvidia-smi &>/dev/null && nvidia-smi || true
 
 # 设置使用的 GPU（单卡）
-export CUDA_VISIBLE_DEVICES=0
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
 # ==========================================
 # 模型配置映射（模型名称 -> 配置文件路径）
 # ==========================================
+if (( BASH_VERSINFO[0] < 4 )); then
+    echo "This launcher requires Bash 4 or newer. You can also run tools/train.py with a native YAML." >&2
+    exit 2
+fi
 declare -A MODEL_MAP
 MODEL_MAP["picodet_l_640"]="configs/models/picodet_l_640.yml"
 MODEL_MAP["picodet_m_416_ultra_lite"]="configs/models/picodet_m_416ultra_lite.yml"
